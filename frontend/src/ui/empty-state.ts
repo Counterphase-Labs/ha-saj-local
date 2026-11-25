@@ -1,6 +1,11 @@
 import { css, html, nothing, type TemplateResult } from "lit";
 
-import { deviceDetailPath, fireNavigate, SETTINGS_PATH } from "../actions";
+import {
+    deviceDetailPath,
+    fireNavigate,
+    fireOpenUrl,
+    SETTINGS_PATH,
+} from "../actions";
 import "./icon";
 import { LocalizedElement } from "./localized-element";
 import { baseStyles } from "./styles";
@@ -9,6 +14,7 @@ export class SajEmptyState extends LocalizedElement {
     static override properties = {
         ...LocalizedElement.properties,
         locked: { type: Boolean },
+        modelUnverified: { type: Boolean },
         kind: { type: String },
         deviceId: { type: String },
         message: { type: String },
@@ -44,6 +50,7 @@ export class SajEmptyState extends LocalizedElement {
     ];
 
     declare locked: boolean;
+    declare modelUnverified: boolean;
     declare kind: string;
     declare deviceId: string | undefined;
     declare message: string;
@@ -51,6 +58,7 @@ export class SajEmptyState extends LocalizedElement {
     constructor() {
         super();
         this.locked = false;
+        this.modelUnverified = false;
         this.kind = "";
         this.message = "";
     }
@@ -61,13 +69,27 @@ export class SajEmptyState extends LocalizedElement {
             ? html`<div class="empty">
                   <span class="title"
                       ><saj-icon name="lock"></saj-icon>${text(
-                          "locked_message",
+                          this.modelUnverified
+                              ? "locked_model_unverified"
+                              : "locked_message",
                       )}</span
                   >
-                  ${this.renderLink({
-                      label: text("open_settings"),
-                      path: SETTINGS_PATH,
-                  })}
+                  ${
+                      this.modelUnverified
+                          ? this.renderButton({
+                                label: text("open_troubleshooting"),
+                                onClick: () => {
+                                    fireOpenUrl({
+                                        host: this,
+                                        url: text("troubleshooting_url"),
+                                    });
+                                },
+                            })
+                          : this.renderLink({
+                                label: text("open_settings"),
+                                path: SETTINGS_PATH,
+                            })
+                  }
               </div>`
             : html`<div class="empty">
                   <span class="title">${text("empty_title")}</span>
@@ -96,14 +118,22 @@ export class SajEmptyState extends LocalizedElement {
         label: string;
         path: string;
     }): TemplateResult {
-        return html`<button
-            type="button"
-            @click=${() => {
+        return this.renderButton({
+            label,
+            onClick: () => {
                 fireNavigate({ host: this, path });
-            }}
-        >
-            ${label}
-        </button>`;
+            },
+        });
+    }
+
+    private renderButton({
+        label,
+        onClick,
+    }: {
+        label: string;
+        onClick: () => void;
+    }): TemplateResult {
+        return html`<button type="button" @click=${onClick}>${label}</button>`;
     }
 }
 

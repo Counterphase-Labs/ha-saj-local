@@ -73,3 +73,37 @@ def test_every_option_of_every_enumerated_setting_has_a_label(path):
     ]
 
     assert unlabelled == []
+
+
+ONE_PHASE_PATH = SCENARIO_DIRECTORY / "hs3-one-phase.yaml"
+UNSUPPORTED_PATH = SCENARIO_DIRECTORY / "hs3-unsupported.yaml"
+UNSUPPORTED_DEVICE_TYPE = 0xF0F0
+
+
+def test_the_unsupported_scenario_reports_a_device_type_no_profile_recognises():
+    machine = build_machine(path=UNSUPPORTED_PATH)
+    words = machine.device.peek_fields()
+
+    assert machine.scenario.device.model.phases == 3
+    assert words["device_type"] == [UNSUPPORTED_DEVICE_TYPE]
+
+
+def test_the_one_phase_scenario_reports_type_0x1410_at_5000_w():
+    words = build_machine(path=ONE_PHASE_PATH).device.peek_fields()
+
+    assert words["device_type"] == [0x1410]
+    assert words["rated_power"] == [5000]
+
+
+def test_the_one_phase_scenario_has_two_strings_on_one_phase():
+    machine = build_machine(path=ONE_PHASE_PATH)
+    words = machine.device.peek_fields()
+
+    assert machine.scenario.device.model.phases == 1
+    assert machine.scenario.site.pv_strings == (3000, 3000)
+    assert words["R_grid_voltage"] != [0]
+    assert words["S_grid_voltage"] == [0]
+    assert words["T_grid_voltage"] == [0]
+    assert words["meter_a_voltage_1"] != [0]
+    assert words["meter_a_voltage_2"] == [0]
+    assert words["meter_a_voltage_3"] == [0]

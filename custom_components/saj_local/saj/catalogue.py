@@ -888,6 +888,23 @@ def absent_keys(*, fit: Fit) -> frozenset[str]:
     )
 
 
+def phase_absent_keys(*, fit: Fit) -> frozenset[str]:
+    catalogue = catalogue_of(profile=fit.profile)
+    shape = fit.profile.shape_of(device_type=fit.device_type)
+    widest = replace(shape, phases=max(shape.phases, fit.profile.maximum_shape.phases))
+    return frozenset(
+        register.key
+        for register in catalogue.registers_for(
+            shape=widest, equipment=fit.equipment, pack_limit=fit.pack_limit
+        )
+    ) - frozenset(
+        register.key
+        for register in catalogue.registers_for(
+            shape=shape, equipment=fit.equipment, pack_limit=fit.pack_limit
+        )
+    )
+
+
 def pack_maximum(*, profile: Profile) -> int:
     return catalogue_of(profile=profile).pack_maximum
 

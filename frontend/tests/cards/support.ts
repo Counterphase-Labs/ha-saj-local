@@ -28,6 +28,7 @@ export interface MountOptions {
     entities?: readonly SystemEntity[];
     dimmed?: boolean;
     locked?: boolean;
+    modelUnverified?: boolean;
     hass?: ReturnType<typeof createFakeHass>;
 }
 
@@ -40,6 +41,7 @@ export const mountCard = async ({
     entities = [],
     dimmed = false,
     locked = false,
+    modelUnverified = false,
     hass = createFakeHass(),
 }: MountOptions): Promise<CardUnderTest> => {
     const card = createCard(tag);
@@ -53,7 +55,7 @@ export const mountCard = async ({
         hass,
         deviceId: DEFAULT_DEVICE_ID,
         entities: entityMap(entities),
-        lock: { locked, entity: null },
+        lock: { locked, modelUnverified, entity: null },
         tracker: card.tracker,
         dimmed,
     } satisfies CardContext;

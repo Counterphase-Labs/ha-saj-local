@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Three settings choose which inverter the simulator plays:
+
+- **The scenario `hs3-one-phase.yaml`** plays a one-phase HS3 of 5 kW with device type `0x1410`, as a real HS3-5K-S2 does. It has one phase, two solar strings and a battery, so a developer can check automatic detection and the entities of a one-phase HS3.
+- **The scenario `hs3-unsupported.yaml`** plays a three-phase HS3 of 12 kW with device type `0xF0F0`, which SAJ Local does not recognise. SAJ Local reads the data of the simulator, but the controls stay locked. The Compose service `mock-unsupported` runs the scenario on the host port 5023 for Modbus and the host port 5083 for the simulator page.
+- **The `device.device_type` scenario setting** sets the device type that the simulated controller reports. Without the setting, the device type of the model applies. Set a device type that SAJ Local does not recognise, then choose the model by hand and switch on Allow control, to check the locked controls, the repair issue and the message that the inverter is not supported.
+
 A wrong key or an impossible combination stops the simulator at start and names the key. The simulator writes the line to the error output and exits:
 
 ```text

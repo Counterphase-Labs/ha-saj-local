@@ -19,3 +19,9 @@ lovelace:
       icon: mdi:solar-power
       show_in_sidebar: true
       filename: dashboards/saj-h2.yaml
+    saj-unsupported:
+      mode: yaml
+      title: SAJ unsupported HS3
+      icon: mdi:solar-power
+      show_in_sidebar: true
+      filename: dashboards/saj-unsupported.yaml

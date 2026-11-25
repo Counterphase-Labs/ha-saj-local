@@ -81,7 +81,11 @@ beforeEach(() => {
         key: "charge_slot_1_days",
     });
     vi.mocked(systemEntities).mockReturnValue(entityMap([daysEntity]));
-    vi.mocked(controlLock).mockReturnValue({ locked: false, entity: null });
+    vi.mocked(controlLock).mockReturnValue({
+        locked: false,
+        modelUnverified: false,
+        entity: null,
+    });
 });
 
 afterEach(() => {
@@ -248,7 +252,11 @@ describe("saj-local-weekdays-feature", () => {
     ])(
         "disables the buttons: $disabled when $name",
         async ({ locked, unavailable, disabled }) => {
-            vi.mocked(controlLock).mockReturnValue({ locked, entity: null });
+            vi.mocked(controlLock).mockReturnValue({
+                locked,
+                modelUnverified: false,
+                entity: null,
+            });
             vi.mocked(isUnavailable).mockReturnValue(unavailable);
 
             const feature = await mountFeature();
@@ -256,6 +264,31 @@ describe("saj-local-weekdays-feature", () => {
             expect(controlLock).toHaveBeenCalledWith(entityMap([daysEntity]));
             expect(firstIn(feature, "saj-weekday-buttons").disabled).toBe(
                 disabled,
+            );
+        },
+    );
+
+    it.each([
+        { locked: false, modelUnverified: false, reason: "" },
+        { locked: true, modelUnverified: false, reason: "locked_message" },
+        {
+            locked: true,
+            modelUnverified: true,
+            reason: "locked_model_unverified",
+        },
+    ])(
+        "gives the reason '$reason' for locked: $locked and model unverified: $modelUnverified",
+        async ({ locked, modelUnverified, reason }) => {
+            vi.mocked(controlLock).mockReturnValue({
+                locked,
+                modelUnverified,
+                entity: null,
+            });
+
+            const feature = await mountFeature();
+
+            expect(firstIn(feature, "saj-weekday-buttons").lockReason).toBe(
+                reason,
             );
         },
     );

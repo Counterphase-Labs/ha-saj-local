@@ -222,7 +222,7 @@ def settings_fields(*, scenario: Scenario) -> list[Field]:
         fixed(
             address=0x366C,
             name="machine_model",
-            value=scenario.device.model.device_type,
+            value=scenario.device.device_type,
         ),
         fixed(address=0x366D, name="power_rated", value=scenario.device.rated_power_w),
         _bounded(

@@ -13,7 +13,7 @@ La pagina Schede pianificazione spiega le tre schede pianificazione. Ogni scheda
 - Una fascia disattivata è un contorno nel colore della fascia, senza riempimento. La barra di una fascia attivata nasconde la parte di un contorno che attraversa. Dove due o più fasce attivate si sovrappongono in un giorno, la linea temporale disegna la sovrapposizione come strisce nei colori delle fasce sovrapposte. Una fascia disattivata non crea alcuna sovrapposizione. Tocca una sovrapposizione per aprire la fascia sovrapposta con il numero più basso.
 - Una fascia aperta ha un editor per l'inizio, la fine, la potenza, i giorni e le altre impostazioni della fascia.
 - Una fascia compare solo quando ogni entità della fascia è abilitata, e la scheda conta le fasce che esclude. Attivare [Consenti controllo](../changing-settings.md#linsieme-dei-controlli) abilita le entità delle fasce.
-- Finché il controllo non è consentito per il sistema, ogni controllo della scheda è disabilitato e un lucchetto rimanda alle impostazioni dell'integrazione. Vedi [Consenti controllo](../changing-settings.md#consentire-il-controllo).
+- Finché il controllo non è consentito per il sistema, ogni controllo della scheda è disabilitato e un lucchetto rimanda alle impostazioni dell'integrazione. Quando il lucchetto c'è perché l'inverter non è supportato, il lucchetto lo dice e rimanda invece alla [risoluzione dei problemi](../troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato). Vedi [Consenti controllo](../changing-settings.md#consentire-il-controllo).
 
 I pulsanti dei giorni di una fascia sono i pulsanti della [funzione giorni della settimana per la scheda tile](weekdays-feature.md).
 

@@ -4,7 +4,7 @@
 
 La pagina Controllo della potenza spiega come mantenere la batteria, il punto di collegamento alla rete o l'inverter a una potenza impostata, a mano o con una pianificazione di Home Assistant. L'elenco completo è nella sezione [Controllo della potenza](../../../custom_components/saj_local/docs/features.md#power-control) dell'elenco delle funzionalità dell'integrazione. Gli interruttori e gli obiettivi sono nelle [entità aggiunte dall'integrazione](entities/added-by-the-integration.md) del riferimento delle entità.
 
-Il controllo della potenza funziona in un solo modo su ogni modello che offre una funzione. Il controllo della potenza non fa nulla finché [Consenti controllo](changing-settings.md#consentire-il-controllo) è disattivato o il modello non è verificato.
+Il controllo della potenza funziona in un solo modo su ogni modello che offre una funzione. Il controllo della potenza non fa nulla finché [Consenti controllo](changing-settings.md#consentire-il-controllo) è disattivato o il modello non è verificato. Su un inverter non supportato, gli interruttori e gli obiettivi compaiono ma restano bloccati, vedi la [risoluzione dei problemi](troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato).
 
 | Funzione | Che cosa la funzione mantiene alla potenza impostata | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Un blocco dell'aiutante di pianificazione può portare il dato aggiuntivo `power
 
 - Ogni funzione segue una sola pianificazione, e un aiutante di pianificazione comanda una sola funzione di un sistema.
 - La pianificazione segue la ridenominazione dell'aiutante. Un aiutante che non è nel registro delle entità viene rifiutato, quindi scegli un aiutante che hai creato nell'interfaccia.
-- SAJ Local rifiuta una pianificazione mentre Consenti controllo è disattivato.
+- SAJ Local rifiuta una pianificazione mentre Controllo consentito è spento. Questo include un inverter non supportato con Consenti controllo attivo, perché una pianificazione su un sistema bloccato non viene mai eseguita. Il messaggio indica il motivo.
 - Cambia o rimuovi una pianificazione dalla pagina dell'integrazione. Il sistema si ricarica quando lo fai.
 
 ### Che cosa fa una pianificazione

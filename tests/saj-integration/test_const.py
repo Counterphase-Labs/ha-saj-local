@@ -7,6 +7,23 @@ from custom_components.saj_local.saj.definitions import Combination, Operation
 
 
 @pytest.mark.parametrize(
+    ("allow_control", "verified", "reason"),
+    [
+        (False, True, const.ControlReason.CONTROL_OFF),
+        (False, False, const.ControlReason.CONTROL_OFF),
+        (True, False, const.ControlReason.MODEL_UNVERIFIED),
+        (True, True, const.ControlReason.ALLOWED),
+    ],
+)
+def test_the_control_reason_names_why_control_is_or_is_not_allowed(
+    allow_control, verified, reason
+):
+    assert (
+        const.control_reason(allow_control=allow_control, verified=verified) is reason
+    )
+
+
+@pytest.mark.parametrize(
     ("prefix", "key", "expected_object_id"),
     [
         ("", "pv_power", "saj_pv_power"),

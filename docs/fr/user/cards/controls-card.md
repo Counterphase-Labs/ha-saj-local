@@ -21,7 +21,7 @@ La page Carte de contrôle explique la carte de contrôle, qui rassemble les ré
 
 ## Quand le contrôle n'est pas autorisé
 
-Tant qu'[Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle) est désactivé pour le système, chaque commande est désactivée. Un cadenas au-dessus des commandes renvoie vers les paramètres de l'intégration, où vous activez Autoriser le contrôle.
+Tant qu'[Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle) est désactivé pour le système, chaque commande est désactivée. Un cadenas au-dessus des commandes renvoie vers les paramètres de l'intégration, où vous activez Autoriser le contrôle. Quand les commandes sont verrouillées parce que l'onduleur n'est pas pris en charge, le cadenas le dit et renvoie vers le [dépannage](../troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé) à la place, car les paramètres ne résolvent pas ce verrou.
 
 ![La carte de contrôle avec un cadenas qui indique que le contrôle est désactivé pour le système, et des commandes désactivées](../../../images/fr/cards-controls-card-locked.png)
 

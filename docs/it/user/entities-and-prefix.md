@@ -16,6 +16,17 @@ Ogni lettura, impostazione e comando che SAJ Local conosce per il tuo modello è
 
 Quando imposti il modello a mano per un inverter non riconosciuto, il sistema riceve ogni entità del modello scelto, con le entità oltre una fase e due stringhe solari disabilitate. Vedi [inizia](getting-started.md#quando-linverter-non-viene-riconosciuto).
 
+### Entità di un HS3 monofase
+
+Un HS3-5K-S2 (tipo di dispositivo `0x1410`) ha una fase e due stringhe solari, quindi il sistema non ha entità L2 né L3. Le altre entità, i nomi e lo storico restano.
+
+Su un sistema esistente, l'aggiornamento rimuove le voci di registro delle entità L2 e L3 quando SAJ Local carica il sistema. La rimozione è una modifica incompatibile.
+
+- Prima dell'aggiornamento, crea un backup di Home Assistant. Il ripristino del backup riporta le voci rimosse.
+- Aggiorna le automazioni, gli script e le plance che usano un'entità L2 o L3 del sistema.
+- Una rimozione che non riesce viene registrata a livello di debug con l'entità, e il caricamento continua.
+- Un sistema con tutte le fasi, come un HS3 con tipo di dispositivo `0x1610`, non perde alcuna entità.
+
 ## Segno della potenza
 
 La potenza della batteria e la potenza della rete usano un solo segno su ogni modello, quindi una lettura ha un solo significato su un HS3 e su un H2.

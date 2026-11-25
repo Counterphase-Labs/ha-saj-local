@@ -5,6 +5,7 @@ import pytest
 from homeassistant.helpers import issue_registry as real_issue_registry
 
 from custom_components.saj_local import issues as issues_module
+from custom_components.saj_local.const import LINK_PLACEHOLDERS
 from custom_components.saj_local.issues import (
     ModelFinding,
     check_unreachable,
@@ -21,6 +22,7 @@ from custom_components.saj_local.issues import (
     raise_model_issue,
     remove_issues,
     sync_lapse_issues,
+    sync_locked_control,
     sync_refusals,
 )
 from custom_components.saj_local.saj import errors as saj_errors
@@ -97,7 +99,7 @@ def test_an_issue_id_belongs_to_one_installation():
         (
             saj_errors.UnsupportedDeviceError(0x1234),
             "unsupported_device",
-            {"device_type": "0x1234"},
+            {"device_type": "0x1234", **LINK_PLACEHOLDERS},
         ),
         (
             IdentityChangedError(serial="OTHER"),
@@ -386,6 +388,47 @@ def test_the_refusal_issue_goes_when_no_key_is_left(registry):
     assert registry.issues == {}
 
 
+def test_a_locked_control_opens_a_warning_that_is_not_fixable(registry):
+    sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
+
+    issue = registry.issues[_id("control_locked")]
+    assert issue.is_fixable is False
+    assert issue.severity is registry.IssueSeverity.WARNING
+    assert issue.translation_key == "control_locked"
+    assert issue.translation_placeholders == {
+        "installation": "Roof inverter",
+        **LINK_PLACEHOLDERS,
+    }
+
+
+def test_the_locked_control_repair_goes_when_the_control_is_no_longer_locked(registry):
+    sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
+
+    sync_locked_control(hass=HASS, entry=ENTRY, locked=False)
+
+    assert registry.issues == {}
+
+
+def test_the_locked_control_repair_is_logged_once_when_raised_and_once_when_cleared(
+    registry, caplog
+):
+    with caplog.at_level(logging.INFO, logger=issues_module.__name__):
+        sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
+        sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
+        sync_locked_control(hass=HASS, entry=ENTRY, locked=False)
+
+    assert [record.getMessage() for record in caplog.records] == [
+        f"{LABEL}: Repair issue control_locked raised",
+        f"{LABEL}: Repair issue control_locked cleared",
+    ]
+
+
+def test_the_locked_control_repair_is_listed_among_the_open_issues(registry):
+    sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
+
+    assert open_issue_keys(hass=HASS, entry=ENTRY) == ["control_locked"]
+
+
 @pytest.fixture
 def names(monkeypatch):
     async def selector(*, hass, selector_name):
@@ -440,6 +483,7 @@ def test_the_open_issues_of_an_installation_are_listed_by_kind(registry):
 def test_removing_the_installation_removes_every_issue_it_raised(registry):
     raise_identity_issue(hass=HASS, entry=ENTRY, serial="OTHER")
     sync_refusals(hass=HASS, entry=ENTRY, keys={"pv_power"})
+    sync_locked_control(hass=HASS, entry=ENTRY, locked=True)
     check_unreachable(hass=HASS, entry=ENTRY, guard=_guard(failing_for=1), now=2000)
     registry.issues["entry-1_battery_not_detected"] = SimpleNamespace(data=None)
 
@@ -456,6 +500,7 @@ def test_removing_the_installation_removes_every_issue_it_raised(registry):
                 "unsupported_device",
                 "registers_refused",
                 "endpoint_unreachable",
+                "control_locked",
             )
         ),
     }

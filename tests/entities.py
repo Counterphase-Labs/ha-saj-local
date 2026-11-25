@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock
 
+from custom_components.saj_local.const import ControlReason
 from custom_components.saj_local.saj.catalogue import Register
 from custom_components.saj_local.saj.codec import Encoding, Range
 from custom_components.saj_local.saj.definitions import (
@@ -70,6 +71,7 @@ class FakeCoordinator:
         self.entry_id = ENTRY_ID
         self.last_update_success = True
         self.control_allowed = False
+        self.control_reason = ControlReason.CONTROL_OFF
         self.unavailable_keys: frozenset[str] = frozenset()
         self.last_read: frozenset[str] = frozenset()
         self.changed_keys: frozenset[str] = frozenset()

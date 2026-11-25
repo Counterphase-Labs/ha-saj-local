@@ -141,7 +141,7 @@ const contextOf = (overrides: Partial<CardContext> = {}): CardContext => ({
     hass,
     deviceId: "saj_1",
     entities: entityMap([]),
-    lock: { locked: false, entity: null },
+    lock: { locked: false, modelUnverified: false, entity: null },
     tracker: {} as never,
     dimmed: false,
     ...overrides,
@@ -152,7 +152,11 @@ beforeEach(() => {
     calls.context = undefined;
     vi.mocked(systemEntities).mockReturnValue(entityMap([pvPower]));
     vi.mocked(allUnavailable).mockReturnValue(false);
-    vi.mocked(controlLock).mockReturnValue({ locked: false, entity: null });
+    vi.mocked(controlLock).mockReturnValue({
+        locked: false,
+        modelUnverified: false,
+        entity: null,
+    });
 });
 
 afterEach(() => {
@@ -261,7 +265,7 @@ describe("SystemCard drawing", () => {
     });
 
     it("gives the body the entities, the lock, the tracker and the device", async () => {
-        const lock = { locked: true, entity: null };
+        const lock = { locked: true, modelUnverified: false, entity: null };
         vi.mocked(controlLock).mockReturnValue(lock);
 
         const card = await mountProbe();
@@ -326,7 +330,11 @@ describe("SystemCard empty state", () => {
     });
 
     it("shows the locked message instead while changes are off and the card has controls", async () => {
-        vi.mocked(controlLock).mockReturnValue({ locked: true, entity: null });
+        vi.mocked(controlLock).mockReturnValue({
+            locked: true,
+            modelUnverified: false,
+            entity: null,
+        });
 
         const card = await mountProbe();
 
@@ -334,9 +342,35 @@ describe("SystemCard empty state", () => {
     });
 });
 
+describe("SystemCard with an unsupported inverter", () => {
+    it("passes the model reason to the empty state and to the locked banner", async () => {
+        vi.mocked(controlLock).mockReturnValue({
+            locked: true,
+            modelUnverified: true,
+            entity: null,
+        });
+
+        shown.entities = [];
+        const empty = await mountProbe();
+        shown.entities = [pvPower];
+        const banner = await mountProbe();
+
+        expect(inCard(empty, "saj-empty-state")).toMatchObject({
+            modelUnverified: true,
+        });
+        expect(inCard(banner, "#body saj-empty-state")).toMatchObject({
+            modelUnverified: true,
+        });
+    });
+});
+
 describe("SystemCard without controls or a message of its own", () => {
     it("shows the empty state with no message and never the locked message", async () => {
-        vi.mocked(controlLock).mockReturnValue({ locked: true, entity: null });
+        vi.mocked(controlLock).mockReturnValue({
+            locked: true,
+            modelUnverified: false,
+            entity: null,
+        });
         const card = await mount<PlainCard>("plain-card");
         card.hass = hass;
         card.setConfig({ type: "plain", device: "saj_1" });
@@ -406,9 +440,17 @@ describe("SystemCard helpers", () => {
     });
 
     it("draws the locked message only while changes are off", async () => {
-        vi.mocked(controlLock).mockReturnValue({ locked: true, entity: null });
+        vi.mocked(controlLock).mockReturnValue({
+            locked: true,
+            modelUnverified: false,
+            entity: null,
+        });
         const locked = await mountProbe();
-        vi.mocked(controlLock).mockReturnValue({ locked: false, entity: null });
+        vi.mocked(controlLock).mockReturnValue({
+            locked: false,
+            modelUnverified: false,
+            entity: null,
+        });
         const open = await mountProbe();
 
         expect(inCard(locked, "#body saj-empty-state")).not.toBeNull();

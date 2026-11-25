@@ -1,0 +1,13 @@
+device:
+  model: hs3
+  rated_power_w: 12000
+  serial_number: HS3MOCK0000000000006
+  device_type: 0xF0F0
+simulation:
+  seed: 107
+site:
+  pv_strings:
+    - peak_power_w: 6500
+    - peak_power_w: 6500
+battery:
+  modules: 2

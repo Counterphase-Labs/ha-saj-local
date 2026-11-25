@@ -13,7 +13,7 @@ La page Cartes de programme explique les trois cartes de programme. Chaque carte
 - Une plage désactivée est un contour dans la couleur de la plage, sans remplissage. La barre d'une plage activée masque la partie d'un contour qu'elle croise. Là où deux plages activées ou plus se chevauchent un jour donné, la chronologie dessine le chevauchement sous forme de rayures dans les couleurs des plages concernées. Une plage désactivée ne crée aucun chevauchement. Appuyez sur un chevauchement pour ouvrir la plage concernée qui a le numéro le plus bas.
 - Une plage ouverte a un éditeur pour le début, la fin, la puissance, les jours et les autres réglages de la plage.
 - Une plage n'apparaît que lorsque chaque entité de la plage est activée, et la carte compte les plages qu'elle laisse de côté. Activer [Autoriser le contrôle](../changing-settings.md#lensemble-de-contrôle) active les entités des plages.
-- Tant que le contrôle n'est pas autorisé pour le système, chaque commande de la carte est désactivée et un cadenas renvoie vers les paramètres de l'intégration. Voir [Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle).
+- Tant que le contrôle n'est pas autorisé pour le système, chaque commande de la carte est désactivée et un cadenas renvoie vers les paramètres de l'intégration. Quand le cadenas est là parce que l'onduleur n'est pas pris en charge, le cadenas le dit et renvoie vers le [dépannage](../troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé) à la place. Voir [Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle).
 
 Les boutons de jour d'une plage sont les boutons de la [fonctionnalité de carte tuile Jours de la semaine](weekdays-feature.md).
 

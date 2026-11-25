@@ -1,7 +1,7 @@
 import pytest
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from custom_components.saj_local.const import DOMAIN
+from custom_components.saj_local.const import DOMAIN, LINK_PLACEHOLDERS
 from custom_components.saj_local.errors import (
     Translation,
     WriteOutcome,
@@ -52,7 +52,7 @@ BETA = profile(base=HS3, key="beta", device_types={2}, keys=(), hand_verified=Fa
             Translation(
                 key="unsupported_device",
                 concerns_model=True,
-                placeholders={"device_type": "0x1234"},
+                placeholders={"device_type": "0x1234", **LINK_PLACEHOLDERS},
             ),
         ),
         (
@@ -117,7 +117,7 @@ def test_has_safe_message_admits_only_library_authored_errors(error, safe):
 
 WRITE_FAILURES = [
     (ControlDisabledError(), "control_not_enabled", {}, True),
-    (ModelUnverifiedError(), "model_unverified", {}, True),
+    (ModelUnverifiedError(), "model_unverified", LINK_PLACEHOLDERS, True),
     (
         ProtectedSettingError("rs485_address"),
         "protected_setting",

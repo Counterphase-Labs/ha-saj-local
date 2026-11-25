@@ -13,7 +13,7 @@ La página Tarjetas de programación explica las tres tarjetas de programación.
 - Una franja desactivada es un contorno en el color de la franja, sin relleno. La barra de una franja activada oculta la parte de un contorno que cruza. Donde dos o más franjas activadas se solapan en un día, la línea de tiempo dibuja el solape como rayas en los colores de las franjas que se solapan. Una franja desactivada no forma ningún solape. Pulsa un solape para abrir la franja solapada con el número más bajo.
 - Una franja abierta tiene un editor para el inicio, el fin, la potencia, los días y los demás ajustes de la franja.
 - Una franja aparece solo cuando todas las entidades de la franja están habilitadas, y la tarjeta cuenta las franjas que omite. Activar [Permitir control](../changing-settings.md#el-conjunto-de-control) habilita las entidades de las franjas.
-- Mientras el control no está permitido para el sistema, todos los controles de la tarjeta están deshabilitados y un candado enlaza con los ajustes de la integración. Consulta [Permitir control](../changing-settings.md#permitir-control).
+- Mientras el control no está permitido para el sistema, todos los controles de la tarjeta están deshabilitados y un candado enlaza con los ajustes de la integración. Cuando el candado está porque el inversor no es compatible, el candado lo dice y enlaza en su lugar con la [solución de problemas](../troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). Consulta [Permitir control](../changing-settings.md#permitir-control).
 
 Los botones de días de una franja son los botones de la [función de tarjeta mosaico de días de la semana](weekdays-feature.md).
 

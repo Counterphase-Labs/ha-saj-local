@@ -77,7 +77,9 @@ EMS_SHARE_SCALE = 0.0001
 EMS_ENABLE_INITIAL = 0
 
 
-def _average_group(*, start: int, group: str, total_key: str) -> list[Field]:
+def _average_group(
+    *, start: int, group: str, total_key: str, phases: int
+) -> list[Field]:
     fields = [
         live(
             address=start,
@@ -89,7 +91,7 @@ def _average_group(*, start: int, group: str, total_key: str) -> list[Field]:
     for phase, name in enumerate("rst"):
         base = start + AVERAGE_TOTAL_WORDS + AVERAGE_PHASE_REGISTERS * phase
         prefix = f"avg_{group}_{name}"
-        known = group != "gen" and phase < len("rst")
+        known = group != "gen" and phase < phases
         fields += [
             live(
                 address=base,
@@ -120,10 +122,12 @@ def _average_group(*, start: int, group: str, total_key: str) -> list[Field]:
     return fields
 
 
-def average_fields() -> list[Field]:
+def average_fields(*, phases: int) -> list[Field]:
     fields: list[Field] = []
     for start, group, total in AVERAGE_GROUPS:
-        fields += _average_group(start=start, group=group, total_key=total)
+        fields += _average_group(
+            start=start, group=group, total_key=total, phases=phases
+        )
     fields.append(
         live(
             address=AVERAGE_PV_TOTAL,

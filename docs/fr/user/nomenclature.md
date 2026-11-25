@@ -9,7 +9,7 @@ Les termes que SAJ Local, les cartes du tableau de bord et la documentation util
 | Terme | Signification |
 | --- | --- |
 | Onduleur | L'appareil SAJ qui transforme le courant continu du solaire et de la batterie en courant alternatif pour la maison et le réseau. |
-| HS3 | Le modèle d'onduleur hybride SAJ HS3, un modèle triphasé. |
+| HS3 | Le modèle d'onduleur hybride SAJ HS3, à trois phases ou, pour le HS3-5K-S2, à une phase. |
 | H2 | Le modèle d'onduleur hybride SAJ H2, un modèle monophasé. |
 | Modèle | Le type d'onduleur que SAJ Local utilise pour choisir la liste des registres : Automatique, HS3 ou H2. |
 | Automatique | Le choix de modèle qui reconnaît le modèle d'après le type d'appareil que l'onduleur signale. |

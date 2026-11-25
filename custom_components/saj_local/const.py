@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import TYPE_CHECKING
 
 from homeassistant.const import Platform
@@ -40,6 +41,30 @@ ISSUE_IDENTITY_MISMATCH = "identity_mismatch"
 ISSUE_UNSUPPORTED_DEVICE = "unsupported_device"
 ISSUE_REGISTERS_REFUSED = "registers_refused"
 ISSUE_ENDPOINT_UNREACHABLE = "endpoint_unreachable"
+DOCUMENTATION_URL = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs"
+ISSUE_TRACKER_URL = "https://github.com/Counterphase-Labs/ha-saj-local/issues"
+LINK_PLACEHOLDERS = {
+    "documentation_url": DOCUMENTATION_URL,
+    "issue_tracker_url": ISSUE_TRACKER_URL,
+}
+ISSUE_CONTROL_LOCKED = "control_locked"
+CONTROL_REASON_ATTRIBUTE = "reason"
+
+
+class ControlReason(StrEnum):
+    ALLOWED = "allowed"
+    CONTROL_OFF = "control_off"
+    MODEL_UNVERIFIED = "model_unverified"
+
+
+def control_reason(*, allow_control: bool, verified: bool) -> ControlReason:
+    if not allow_control:
+        return ControlReason.CONTROL_OFF
+    if not verified:
+        return ControlReason.MODEL_UNVERIFIED
+    return ControlReason.ALLOWED
+
+
 MODEL_ISSUES = (
     ISSUE_MODEL_MISMATCH,
     ISSUE_IDENTITY_MISMATCH,

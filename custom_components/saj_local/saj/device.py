@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from .catalogue import SERIAL_ADDRESS, SERIAL_WORD_COUNT, Fit
+from .client import ModbusError
 from .device_type import format_device_type
 from .models import ALL_EQUIPMENT, Equipment
 from .profiles import AUTOMATIC, resolve_profile
@@ -14,6 +15,8 @@ if TYPE_CHECKING:
 
 IDENTITY_ADDRESS = 0x8F00
 IDENTITY_WORD_COUNT = 2
+IDENTITY_BLOCK_ADDRESS = 0x8F0D
+IDENTITY_BLOCK_WORD_COUNT = 16
 
 
 @dataclass(frozen=True)
@@ -43,6 +46,16 @@ class Device:
             equipment=self.equipment,
             pack_limit=self.pack_limit,
         )
+
+
+async def read_identity_block(*, client: RegisterReader) -> bool:
+    try:
+        await client.read_holding_registers(
+            address=IDENTITY_BLOCK_ADDRESS, count=IDENTITY_BLOCK_WORD_COUNT
+        )
+    except ModbusError:
+        return False
+    return True
 
 
 async def identify(client: RegisterReader, selection: str = AUTOMATIC) -> Device:

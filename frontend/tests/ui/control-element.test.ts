@@ -74,6 +74,18 @@ describe("control frame", () => {
         expect(inShadow(control, "button").hasAttribute("disabled")).toBe(true);
     });
 
+    it("shows the lock reason under the control only when there is one", async () => {
+        const locked = await mount<ProbeControl>("probe-control", {
+            lockReason: "Locked because of the model",
+        });
+        const open = await mount<ProbeControl>("probe-control");
+
+        expect(inShadow(locked, ".lock-reason").textContent).toBe(
+            "Locked because of the model",
+        );
+        expect(open.shadowRoot?.querySelector(".lock-reason")).toBeNull();
+    });
+
     it("shows the error as an alert under the control", async () => {
         const control = await mount<ProbeControl>("probe-control", {
             error: "Refused",

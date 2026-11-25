@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Drie instellingen kiezen welke omvormer de simulator speelt:
+
+- **Het scenario `hs3-one-phase.yaml`** speelt een eenfasige HS3 van 5 kW met apparaattype `0x1410`, zoals een echte HS3-5K-S2 heeft. Het heeft één fase, twee zonnestrings en een batterij, zodat een ontwikkelaar de automatische detectie en de entiteiten van een eenfasige HS3 kan controleren.
+- **Het scenario `hs3-unsupported.yaml`** speelt een driefasige HS3 van 12 kW met apparaattype `0xF0F0`, dat SAJ Local niet herkent. SAJ Local leest de gegevens van de simulator, maar de bediening blijft vergrendeld. De Compose-service `mock-unsupported` draait het scenario op hostpoort 5023 voor Modbus en hostpoort 5083 voor de simulatorpagina.
+- **De scenario-instelling `device.device_type`** stelt het apparaattype in dat de gesimuleerde controller meldt. Zonder de instelling geldt het apparaattype van het model. Stel een apparaattype in dat SAJ Local niet herkent, kies dan het model met de hand en schakel Bediening toestaan in om de vergrendelde bedieningselementen, de reparatie en de melding dat de omvormer niet wordt ondersteund te controleren.
+
 Een verkeerde sleutel of een onmogelijke combinatie stopt de simulator bij het starten en noemt de sleutel. De simulator schrijft de regel naar de foutuitvoer en stopt:
 
 ```text

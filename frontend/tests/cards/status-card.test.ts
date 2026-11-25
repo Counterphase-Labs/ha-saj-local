@@ -53,7 +53,8 @@ const mountStatus = (
     entities: ReturnType<typeof entity>[],
     config: { show_energy?: boolean } = {},
     dimmed = false,
-) => mountCard({ tag: TAG, config, entities, dimmed });
+    lock: { locked?: boolean; modelUnverified?: boolean } = {},
+) => mountCard({ tag: TAG, config, entities, dimmed, ...lock });
 
 beforeEach(() => {
     vi.mocked(activeFaultSummaries).mockReturnValue([]);
@@ -200,6 +201,20 @@ describe("status card faults and changes", () => {
             expect(row.icon).toBe("lock");
         },
     );
+
+    it("says the inverter is not supported when the lock reason is the model", async () => {
+        vi.mocked(isOn).mockReturnValue(false);
+        vi.mocked(isUnavailable).mockReturnValue(false);
+
+        const card = await mountStatus([mode, allowed], {}, false, {
+            locked: true,
+            modelUnverified: true,
+        });
+        const row = requiredRowFor({ card, entity: allowed });
+
+        expect(row.value).toBe("changes_model_unverified");
+        expect(row.tone).toBe("warning");
+    });
 
     it("leaves out the changes row without a control_allowed entity", async () => {
         const card = await mountStatus([mode]);

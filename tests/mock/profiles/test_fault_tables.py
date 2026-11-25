@@ -45,6 +45,13 @@ def test_every_bit_of_every_register_of_the_fitted_equipment_is_listed_once(mode
         assert len(bits) == len(set(bits)) == 32 * REGISTER_COUNT[equipment]
 
 
+def test_the_one_phase_hs3_reports_the_faults_of_the_three_phase_hs3():
+    assert (
+        build(model="hs3-one-phase", ev=True).entries
+        == build(model="hs3", ev=True).entries
+    )
+
+
 def test_only_the_equipment_that_is_fitted_has_faults():
     fault_map = build(modules=0, ev=False)
 

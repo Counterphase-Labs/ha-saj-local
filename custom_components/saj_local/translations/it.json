@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Facoltativo. Aggiunge un prefisso agli ID entità di questa installazione, per esempio sensor.saj_house_pv_power invece di sensor.saj_pv_power. Usalo quando hai più di un sistema SAJ. Solo lettere minuscole e cifre, senza trattini bassi, fino a 32 caratteri, e due installazioni non possono condividere lo stesso prefisso.",
-          "allow_control": "Disattivato per impostazione predefinita. Quando è attivo, le modifiche alle entità, i pulsanti e le automazioni possono cambiare le impostazioni dell'inverter. Le impostazioni che mettono in servizio l'inverter (contatore, RS485, protocollo della batteria, rete, collegamento del caricatore EV) restano di sola lettura. Ti viene chiesto di confermare quando lo attivi."
+          "allow_control": "Disattivato per impostazione predefinita. Quando è attivo, le modifiche alle entità, i pulsanti e le automazioni possono cambiare le impostazioni dell'inverter. Le impostazioni che mettono in servizio l'inverter (contatore, RS485, protocollo della batteria, rete, collegamento del caricatore EV) restano di sola lettura. Ti viene chiesto di confermare quando lo attivi. Su un inverter che SAJ Local non supporta, i controlli compaiono ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta."
         }
       },
       "confirm_model": {
         "title": "Conferma il modello",
-        "description": "Il dispositivo comunica il tipo {device_type}, che non è riconosciuto come {model}, quindi non è stato possibile verificarlo come tale modello. I registri richiesti hanno risposto, ma le letture potrebbero essere errate se si tratta di un modello diverso. Usare comunque {model}?"
+        "description": "Il dispositivo comunica il tipo {device_type}, che non è riconosciuto come {model}, quindi non è stato possibile verificarlo come tale modello. I registri richiesti hanno risposto, ma le letture potrebbero essere errate se si tratta di un modello diverso. I suoi controlli compaiono quando attivi Consenti controllo, ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta. Usare comunque {model}?"
       },
       "confirm_control": {
         "title": "Conferma che il controllo è consentito",
-        "description": "Con il controllo consentito, le modifiche alle entità e le automazioni cambieranno le impostazioni del tuo inverter. Un'impostazione errata può fermare l'inverter, cambiare il modo in cui usa la batteria o la rete, o costarti denaro.\n\nAbilitare le funzioni EMS disattiva la protezione dalla corrente inversa dell'inverter.\n\nQuando Home Assistant si ferma o questa installazione viene ricaricata, tenta di spegnere le funzioni che hai acceso da Home Assistant. Si tratta di un tentativo al meglio delle possibilità, non di una garanzia. Se l'inverter non è raggiungibile o Home Assistant si ferma all'improvviso, le funzioni possono restare accese. Il timeout EMS dell'inverter può allora terminarle, ma non si è dimostrato affidabile.\n\nConsentire il controllo abilita anche fino a {count} entità di controllo di questo sistema, come le fasce di pianificazione e i limiti della batteria, in modo che possano essere mostrate e modificate nelle plance. Leggerle aumenta il carico da {before} fino a {after} di {budget} richieste al minuto. Le entità compaiono circa 30 secondi dopo il salvataggio. Attendi che compaiano prima di cambiare qualsiasi cosa: il sistema si ricarica ancora una volta quando compaiono, e la ricarica spegne ogni funzione di controllo della potenza accesa prima di quel momento.\n\nConsentire il controllo?",
+        "description": "Con il controllo consentito, le modifiche alle entità e le automazioni cambieranno le impostazioni del tuo inverter. Un'impostazione errata può fermare l'inverter, cambiare il modo in cui usa la batteria o la rete, o costarti denaro.\n\nAbilitare le funzioni EMS disattiva la protezione dalla corrente inversa dell'inverter.\n\nQuando Home Assistant si ferma o questa installazione viene ricaricata, tenta di spegnere le funzioni che hai acceso da Home Assistant. Si tratta di un tentativo al meglio delle possibilità, non di una garanzia. Se l'inverter non è raggiungibile o Home Assistant si ferma all'improvviso, le funzioni possono restare accese. Il timeout EMS dell'inverter può allora terminarle, ma non si è dimostrato affidabile.\n\nConsentire il controllo abilita anche fino a {count} entità di controllo di questo sistema, come le fasce di pianificazione e i limiti della batteria, in modo che possano essere mostrate e modificate nelle plance. Leggerle aumenta il carico da {before} fino a {after} di {budget} richieste al minuto. Le entità compaiono circa 30 secondi dopo il salvataggio. Attendi che compaiano prima di cambiare qualsiasi cosa: il sistema si ricarica ancora una volta quando compaiono, e la ricarica spegne ogni funzione di controllo della potenza accesa prima di quel momento.\n\nSu un inverter che SAJ Local non supporta, i controlli compaiono ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta.\n\nConsentire il controllo?",
         "data": {
           "ems_heartbeat": "Heartbeat EMS (secondi)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Inserisci un nome host o un indirizzo IP.",
       "invalid_unit_id": "Inserisci un ID unità intero da 1 a 247.",
       "cannot_connect": "Impossibile connettersi o leggere l'inverter. Controlla l'endpoint e riprova.",
-      "unsupported_device": "Il dispositivo comunica il tipo {device_type}, che non viene riconosciuto automaticamente. Scegli il modello manualmente.",
+      "unsupported_device": "Il dispositivo comunica il tipo {device_type}, quindi l'inverter non è supportato e non è stato riconosciuto automaticamente. Scegli il modello manualmente per leggerlo senza controllo, oppure consulta come procedere: {documentation_url}/it/user/troubleshooting.md",
       "invalid_device_data": "L'inverter ha restituito dati di identità o di telemetria non validi.",
       "timeout": "L'inverter non ha risposto in tempo. Controlla l'endpoint e riprova.",
       "read_rejected": "L'inverter ha rifiutato la lettura di un registro necessario. Verifica che si tratti di un dispositivo e di un modello SAJ supportati.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Facoltativo. Aggiunge un prefisso agli ID entità di questa installazione, per esempio sensor.saj_house_pv_power invece di sensor.saj_pv_power. Usalo quando hai più di un sistema SAJ. Solo lettere minuscole e cifre, senza trattini bassi, fino a 32 caratteri, e due installazioni non possono condividere lo stesso prefisso. Modificarlo rinomina le entità di questa installazione dopo la tua conferma.",
-          "allow_control": "Disattivato per impostazione predefinita. Quando è attivo, le modifiche alle entità, i pulsanti e le automazioni possono cambiare le impostazioni dell'inverter. Le impostazioni che mettono in servizio l'inverter (contatore, RS485, protocollo della batteria, rete, collegamento del caricatore EV) restano di sola lettura. Ti viene chiesto di confermare quando lo attivi.",
+          "allow_control": "Disattivato per impostazione predefinita. Quando è attivo, le modifiche alle entità, i pulsanti e le automazioni possono cambiare le impostazioni dell'inverter. Le impostazioni che mettono in servizio l'inverter (contatore, RS485, protocollo della batteria, rete, collegamento del caricatore EV) restano di sola lettura. Ti viene chiesto di confermare quando lo attivi. Su un inverter che SAJ Local non supporta, i controlli compaiono ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta.",
           "ems_heartbeat": "Ogni quanto vengono letti gli obiettivi delle funzioni EMS che accendi da Home Assistant, e i limiti EMS, per mantenerli attivi, da 30 a 3600 secondi. Il timeout EMS dell'inverter deve essere più lungo di questo valore. Mostrato solo per i modelli con EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Conferma il modello",
-        "description": "Il dispositivo comunica il tipo {device_type}, che non è riconosciuto come {model}, quindi non è stato possibile verificarlo come tale modello. I registri richiesti hanno risposto, ma le letture potrebbero essere errate se si tratta di un modello diverso. Usare comunque {model}?"
+        "description": "Il dispositivo comunica il tipo {device_type}, che non è riconosciuto come {model}, quindi non è stato possibile verificarlo come tale modello. I registri richiesti hanno risposto, ma le letture potrebbero essere errate se si tratta di un modello diverso. I suoi controlli compaiono quando attivi Consenti controllo, ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta. Usare comunque {model}?"
       },
       "confirm_prefix": {
         "title": "Conferma la modifica degli ID entità",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Conferma che il controllo è consentito",
-        "description": "Con il controllo consentito, le modifiche alle entità e le automazioni cambieranno le impostazioni del tuo inverter. Un'impostazione errata può fermare l'inverter, cambiare il modo in cui usa la batteria o la rete, o costarti denaro.\n\nAbilitare le funzioni EMS disattiva la protezione dalla corrente inversa dell'inverter.\n\nQuando Home Assistant si ferma o questa installazione viene ricaricata, tenta di spegnere le funzioni che hai acceso da Home Assistant. Si tratta di un tentativo al meglio delle possibilità, non di una garanzia. Se l'inverter non è raggiungibile o Home Assistant si ferma all'improvviso, le funzioni possono restare accese. Il timeout EMS dell'inverter può allora terminarle, ma non si è dimostrato affidabile.\n\nConsentire il controllo abilita anche {count} entità di controllo di questo sistema, come le fasce di pianificazione e i limiti della batteria, in modo che possano essere mostrate e modificate nelle plance. Leggerle aumenta il carico da {before} a {after} di {budget} richieste al minuto. Le entità compaiono circa 30 secondi dopo il salvataggio. Attendi che compaiano prima di cambiare qualsiasi cosa: il sistema si ricarica ancora una volta quando compaiono, e la ricarica spegne ogni funzione di controllo della potenza accesa prima di quel momento.\n\nConsentire il controllo?"
+        "description": "Con il controllo consentito, le modifiche alle entità e le automazioni cambieranno le impostazioni del tuo inverter. Un'impostazione errata può fermare l'inverter, cambiare il modo in cui usa la batteria o la rete, o costarti denaro.\n\nAbilitare le funzioni EMS disattiva la protezione dalla corrente inversa dell'inverter.\n\nQuando Home Assistant si ferma o questa installazione viene ricaricata, tenta di spegnere le funzioni che hai acceso da Home Assistant. Si tratta di un tentativo al meglio delle possibilità, non di una garanzia. Se l'inverter non è raggiungibile o Home Assistant si ferma all'improvviso, le funzioni possono restare accese. Il timeout EMS dell'inverter può allora terminarle, ma non si è dimostrato affidabile.\n\nConsentire il controllo abilita anche {count} entità di controllo di questo sistema, come le fasce di pianificazione e i limiti della batteria, in modo che possano essere mostrate e modificate nelle plance. Leggerle aumenta il carico da {before} a {after} di {budget} richieste al minuto. Le entità compaiono circa 30 secondi dopo il salvataggio. Attendi che compaiano prima di cambiare qualsiasi cosa: il sistema si ricarica ancora una volta quando compaiono, e la ricarica spegne ogni funzione di controllo della potenza accesa prima di quel momento.\n\nSu un inverter che SAJ Local non supporta, i controlli compaiono ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta.\n\nConsentire il controllo?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Inserisci una porta e un ID unità validi.",
       "invalid_scan_interval": "Inserisci un intervallo di polling intero di almeno 10 secondi.",
       "cannot_connect": "Impossibile connettersi o leggere l'inverter. Controlla l'endpoint e riprova.",
-      "unsupported_device": "Il dispositivo comunica il tipo {device_type}, che non viene riconosciuto automaticamente. Scegli il modello manualmente.",
+      "unsupported_device": "Il dispositivo comunica il tipo {device_type}, quindi l'inverter non è supportato e non è stato riconosciuto automaticamente. Scegli il modello manualmente per leggerlo senza controllo, oppure consulta come procedere: {documentation_url}/it/user/troubleshooting.md",
       "invalid_device_data": "L'inverter ha restituito dati di identità o di telemetria non validi.",
       "timeout": "L'inverter non ha risposto in tempo. Controlla l'endpoint e riprova.",
       "read_rejected": "L'inverter ha rifiutato la lettura di un registro necessario. Verifica che si tratti di un dispositivo e di un modello SAJ supportati.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Consenti controllo è disattivato, quindi una pianificazione non potrebbe fare nulla. Attiva prima Consenti controllo in Configura.",
+        "model_unverified": "L'inverter non è supportato, quindi i suoi controlli sono bloccati e una pianificazione non potrebbe fare nulla. Consulta come procedere: {documentation_url}/it/user/troubleshooting.md",
         "function_already_scheduled": "Questa funzione segue già una pianificazione in questo sistema.",
         "schedule_in_use": "Questo aiutante di pianificazione è già usato da un'altra pianificazione del controllo della potenza di questo sistema.",
         "schedule_not_registered": "Questo aiutante di pianificazione non ha una voce nel registro delle entità, quindi la pianificazione del controllo della potenza non potrebbe seguire una rinomina dell'aiutante. Scegli un aiutante di pianificazione creato dall'interfaccia."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} raggiunge un dispositivo non riconosciuto",
-      "description": "Il dispositivo all'indirizzo di {installation} comunica il tipo {device_type}, che non è un modello riconosciuto. Non è stato caricato. Un modello può essere scelto in Configura, dove viene usato non verificato."
+      "description": "Il dispositivo all'indirizzo di {installation} comunica il tipo {device_type}, quindi l'inverter non è supportato. Non è stato caricato. Scegli un modello in Configura per usare l'inverter non verificato: le sue letture compaiono, ma SAJ Local non scrive mai su di esso. Consulta [come procedere]({documentation_url}/it/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} ha i controlli bloccati",
+      "description": "Consenti controllo è attivo per {installation}, ma l'inverter non è supportato, quindi i suoi controlli sono bloccati e SAJ Local non scrive mai su di esso. Leggi [come procedere]({documentation_url}/it/user/troubleshooting.md) e segnala l'inverter sul [tracker delle segnalazioni]({issue_tracker_url}). Questa riparazione scompare quando Consenti controllo è disattivato o l'inverter è supportato."
     },
     "registers_refused": {
       "title": "{installation} ha letture che l'inverter rifiuta",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "Il dispositivo connesso comunica il tipo {device_type}, che non è riconosciuto. Scegli il suo modello in Configura."
+      "message": "Il dispositivo connesso comunica il tipo {device_type}, quindi l'inverter non è supportato. Scegli il suo modello in Configura per leggerlo senza controllo, oppure consulta come procedere: {documentation_url}/it/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "L'inverter ha restituito dati di identità o di telemetria non validi."
@@ -3219,7 +3224,7 @@
       "message": "Il controllo non è abilitato per questa installazione, quindi l'inverter non è stato modificato. Per consentire le modifiche, apri Impostazioni, Dispositivi e servizi, SAJ Local, Configura e attiva Consenti controllo."
     },
     "model_unverified": {
-      "message": "Non è stato possibile verificare il modello di questo inverter, quindi le sue impostazioni non possono essere modificate. L'inverter non è stato modificato."
+      "message": "Questo inverter non è supportato, quindi SAJ Local non scrive su di esso e le sue impostazioni non possono essere modificate. L'inverter non è stato modificato. Consulta come procedere: {documentation_url}/it/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} è un'impostazione di messa in servizio e non può essere modificata da Home Assistant. L'inverter non è stato modificato."

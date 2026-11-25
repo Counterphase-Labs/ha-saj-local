@@ -2,7 +2,8 @@ import logging
 
 import pytest
 
-from saj.log import LabelledLogger, mask_serial, system_label
+from saj.log import LabelledLogger, mask_product_code, mask_serial, system_label
+from tests.saj.fakes import text_words
 
 SERIAL = "H1S23456789"
 
@@ -21,6 +22,21 @@ def test_a_serial_is_masked_to_its_last_three_characters_unless_that_would_revea
     serial: str, masked: str
 ):
     assert mask_serial(serial=serial) == masked
+
+
+@pytest.mark.parametrize(
+    ("words", "masked"),
+    [
+        (text_words(b"1020186900EU087700"), "xxxxx700"),
+        (text_words(b"AB"), "xxxxx"),
+        (text_words(b""), "xxxxx"),
+        ((0xFF41, 0x4243, 0x4400), "xxxxxBCD"),
+    ],
+)
+def test_a_product_code_is_masked_to_its_last_three_characters(
+    words: tuple[int, ...], masked: str
+):
+    assert mask_product_code(words=words) == masked
 
 
 @pytest.mark.parametrize(

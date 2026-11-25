@@ -170,6 +170,7 @@ export abstract class SystemCard<
         return html`<saj-empty-state
             .hass=${this.hass}
             .locked=${this.hasControls && context.lock.locked}
+            .modelUnverified=${context.lock.modelUnverified}
             .kind=${this.text(this.entityKindKey)}
             .message=${this.emptyMessage?.(context) ?? ""}
             .deviceId=${context.deviceId}
@@ -183,6 +184,7 @@ export abstract class SystemCard<
             ? html`<saj-empty-state
                   .hass=${this.hass}
                   .locked=${true}
+                  .modelUnverified=${context.lock.modelUnverified}
               ></saj-empty-state>`
             : nothing;
     }

@@ -27,6 +27,7 @@ The file holds:
 - the open repair issues, and how long the inverter has been failing;
 - the power control functions, which one is running, which one SAJ Local owns and the action that is outstanding for each schedule;
 - a snapshot of the raw words of every register that SAJ Local has read since the system loaded, with the age of each, so a maintainer can check a reading against the real device;
+- the identity registers `0x8F0D` to `0x8F1C`, which SAJ Local reads once at each load, also when the entities are disabled. The versions show in full, and the product code is masked to its last three characters. A refused or unanswered read is listed among the failed requests;
 - every request that got no usable answer, with the reason. A request that timed out looks different from a request the inverter refused, and the difference matters when another client holds the connection of the inverter. Each refused entity, failed request and debug log line names the Modbus function of the request.
 
 The snapshot adds no request to the inverter. The snapshot starts empty each time the system loads.
@@ -50,12 +51,30 @@ Diagnostics and logs never contain the host, port, unit ID, full serial number, 
 | What you see | What to check |
 | --- | --- |
 | Setup fails with no connection or no answer | The host, the port and the unit ID. Make sure no other Modbus client holds the connection of the inverter. |
-| Setup says the device is not recognised | Choose the model by hand. See [get started](getting-started.md#when-the-inverter-is-not-recognised). |
+| Setup says the inverter is not supported | Choose the model by hand to read the inverter without control, and report the inverter. See [get started](getting-started.md#when-the-inverter-is-not-recognised). |
 | A setting refuses a change | Allow control is off, the model is unverified or the setting is a commissioning setting. The message says which. See [changing settings](changing-settings.md). |
+| Allow control is on, but control is locked | The inverter is not supported. See [the entry below](#allow-control-is-on-but-control-is-locked). |
 | Reads run slower than the interval you set | The load is over the limit of 40 requests per minute. See [polling](polling.md#the-request-load). |
 | An entity you enabled has no value yet | Home Assistant reloads the system about 30 seconds after you enable an entity, and the entity is read from the next read. |
 | Entity IDs gained a number | The ID the entity wanted was taken. See [entities and the prefix](entities-and-prefix.md#the-prefix). |
 | Entities are missing | The equipment is not detected or is set to Not fitted. See [optional equipment](optional-equipment.md). |
+
+## Allow control is on, but control is locked
+
+The controls are locked because the inverter is not supported. SAJ Local never writes to an inverter that it does not support, so the lock cannot be switched off in the settings.
+
+What you see:
+
+- The controls appear, but each control is locked.
+- The Control allowed sensor is off, and its `reason` attribute is `model_unverified`. The other values are `allowed` and `control_off`.
+- The cards say that the controls are locked because the inverter is not supported, and link to this page instead of to the settings.
+- A repair issue says that the controls are locked. SAJ Local clears the issue when Allow control is off or the inverter is supported.
+
+What to do:
+
+1. Open the [issue tracker](https://github.com/Counterphase-Labs/ha-saj-local/issues).
+2. Give the device type that the inverter reports and the inverter label. The [diagnostics download](#download-diagnostics) holds the device type.
+3. Wait for support for the inverter. Readings work in the meantime.
 
 ## Help and feedback
 

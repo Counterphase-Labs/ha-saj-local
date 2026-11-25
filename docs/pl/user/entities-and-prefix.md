@@ -16,6 +16,17 @@ Każdy odczyt, ustawienie i polecenie, które SAJ Local zna dla Twojego modelu, 
 
 Gdy ustawisz model ręcznie dla nierozpoznanego falownika, system dostaje każdą encję wybranego modelu, z wyłączonymi encjami ponad jedną fazę i dwa ciągi paneli. Zobacz [zaczynamy](getting-started.md#gdy-falownik-nie-jest-rozpoznany).
 
+### Encje jednofazowego HS3
+
+HS3-5K-S2 (typ urządzenia `0x1410`) ma jedną fazę i dwa ciągi paneli, więc system nie ma encji L2 ani L3. Pozostałe encje, nazwy i historia zostają.
+
+W istniejącym systemie aktualizacja usuwa wpisy rejestru encji L2 i L3, gdy SAJ Local ładuje system. Usunięcie jest zmianą niezgodną wstecz.
+
+- Przed aktualizacją zrób kopię zapasową Home Assistanta. Przywrócenie kopii zwraca usunięte wpisy.
+- Zaktualizuj automatyzacje, skrypty i pulpity, które używają encji L2 lub L3 systemu.
+- Usunięcie, które się nie powiedzie, jest zapisane na poziomie debugowania razem z encją, a ładowanie trwa dalej.
+- System ze wszystkimi fazami, na przykład HS3 z typem urządzenia `0x1610`, nie traci żadnej encji.
+
 ## Znak mocy
 
 Moc baterii i moc sieci używają jednego znaku na każdym modelu, więc odczyt ma to samo znaczenie na HS3 i na H2.

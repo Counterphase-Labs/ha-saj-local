@@ -4,7 +4,7 @@
 
 La page Pilotage de puissance explique comment maintenir la batterie, le point de raccordement au réseau ou l'onduleur à une puissance fixée, à la main ou avec un programme de Home Assistant. La liste complète se trouve dans la section [Pilotage de puissance](../../../custom_components/saj_local/docs/features.md#power-control) de la liste des fonctionnalités de l'intégration. Les interrupteurs et les cibles figurent dans les [entités que l'intégration ajoute](entities/added-by-the-integration.md) de la référence des entités.
 
-Le pilotage de puissance fonctionne de la même façon sur chaque modèle qui propose une fonction. Le pilotage de puissance ne fait rien tant qu'[Autoriser le contrôle](changing-settings.md#autoriser-le-contrôle) est désactivé ou que le modèle est non vérifié.
+Le pilotage de puissance fonctionne de la même façon sur chaque modèle qui propose une fonction. Le pilotage de puissance ne fait rien tant qu'[Autoriser le contrôle](changing-settings.md#autoriser-le-contrôle) est désactivé ou que le modèle est non vérifié. Sur un onduleur non pris en charge, les interrupteurs et les cibles apparaissent mais restent verrouillés, voir le [dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé).
 
 | Fonction | Ce que la fonction maintient à la puissance fixée | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Un bloc de l'entrée de programme horaire peut porter la donnée supplémentaire
 
 - Chaque fonction suit un seul programme, et une entrée de programme horaire pilote une seule fonction d'un système.
 - Le programme suit un renommage de l'entrée. Une entrée qui n'est pas dans le registre des entités est refusée, choisissez donc une entrée que vous avez créée dans l'interface.
-- SAJ Local refuse un programme tant qu'Autoriser le contrôle est désactivé.
+- SAJ Local refuse un programme tant que Contrôle autorisé est désactivé. Cela comprend un onduleur non pris en charge avec Autoriser le contrôle activé, car un programme sur un système verrouillé ne s'exécute jamais. Le message nomme la raison.
 - Modifiez ou supprimez un programme depuis la page de l'intégration. Le système se recharge quand vous le faites.
 
 ### Ce que fait un programme

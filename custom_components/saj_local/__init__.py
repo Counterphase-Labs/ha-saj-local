@@ -20,6 +20,7 @@ from .const import (
     PLATFORMS,
     REQUEST_TIMEOUT,
     SUBENTRY_POLLING_GROUP,
+    ControlReason,
     endpoint_guard,
 )
 from .controls import apply_control_set, start_control_listener
@@ -38,8 +39,10 @@ from .issues import (
     raise_identity_issue,
     raise_model_issue,
     remove_issues,
+    sync_locked_control,
 )
 from .label import entry_label, entry_logger
+from .phases import remove_phase_entities
 from .saj.client import (
     ClientEnvironment,
     ConnectionReason,
@@ -47,7 +50,7 @@ from .saj.client import (
     ModbusTcpClient,
 )
 from .saj.control import Control, ControlEnvironment
-from .saj.device import Device, identify
+from .saj.device import Device, identify, read_identity_block
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Coroutine
@@ -107,6 +110,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         device, equipment, packs = await settle_equipment(
             hass=hass, entry=entry, client=client, device=device
         )
+        remove_phase_entities(hass=hass, entry=entry, device=device)
+        await _read_identity_block(client=client, entry=entry)
         coordinator = SajCoordinator(
             hass=hass,
             installation=Installation(
@@ -168,16 +173,38 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await coordinator.async_shutdown()
         await client.close(reason=ConnectionReason.UNLOAD)
         raise
+    _settle_control(hass=hass, entry=entry, coordinator=coordinator, device=device)
+    _follow_home_assistant_stop(hass=hass, entry=entry, coordinator=coordinator)
+    return True
+
+
+async def _read_identity_block(*, client: ModbusTcpClient, entry: ConfigEntry) -> None:
+    if not await read_identity_block(client=client):
+        entry_logger(logger=_LOGGER, entry=entry).debug(
+            "The identity block could not be read"
+        )
+
+
+def _settle_control(
+    *,
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    coordinator: SajCoordinator,
+    device: Device,
+) -> None:
     apply_control_set(
         hass=hass,
         entry=entry,
         fit=device.fit,
-        allowed=coordinator.control_allowed,
+        allowed=coordinator.allow_control,
+    )
+    sync_locked_control(
+        hass=hass,
+        entry=entry,
+        locked=coordinator.control_reason is ControlReason.MODEL_UNVERIFIED,
     )
     entry.async_on_unload(start_control_listener(hass=hass, entry=entry))
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
-    _follow_home_assistant_stop(hass=hass, entry=entry, coordinator=coordinator)
-    return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

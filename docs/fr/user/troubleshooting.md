@@ -27,6 +27,7 @@ Le fichier contient :
 - les problèmes de réparation ouverts, et depuis combien de temps l'onduleur est en échec ;
 - les fonctions de pilotage de puissance, laquelle s'exécute, laquelle SAJ Local possède et l'action en attente pour chaque programme ;
 - un instantané des mots bruts de chaque registre que SAJ Local a lu depuis le chargement du système, avec l'ancienneté de chacun, pour qu'un mainteneur puisse comparer une mesure à l'appareil réel ;
+- les registres d'identité `0x8F0D` à `0x8F1C`, que SAJ Local lit une fois à chaque chargement, même quand les entités sont désactivées. Les versions apparaissent en entier, et le code produit est masqué jusqu'à ses trois derniers caractères. Une lecture refusée ou sans réponse figure parmi les requêtes en échec ;
 - chaque requête qui n'a reçu aucune réponse utilisable, avec la raison. Une requête qui a expiré se distingue d'une requête que l'onduleur a refusée, et la différence compte quand un autre client tient la connexion de l'onduleur. Chaque entité refusée, chaque requête en échec et chaque ligne du journal de débogage nomme la fonction Modbus de la requête.
 
 L'instantané n'ajoute aucune requête vers l'onduleur. L'instantané repart de zéro à chaque chargement du système.
@@ -50,12 +51,30 @@ Les diagnostics et les journaux ne contiennent jamais l'hôte, le port, l'ID d'u
 | Ce que vous voyez | Ce qu'il faut vérifier |
 | --- | --- |
 | La configuration échoue sans connexion ou sans réponse | L'hôte, le port et l'ID d'unité. Assurez-vous qu'aucun autre client Modbus ne tient la connexion de l'onduleur. |
-| La configuration indique que l'appareil n'est pas reconnu | Choisissez le modèle à la main. Voir la [prise en main](getting-started.md#quand-londuleur-nest-pas-reconnu). |
+| La configuration indique que l'onduleur n'est pas pris en charge | Choisissez le modèle à la main pour lire l'onduleur sans contrôle, et signalez l'onduleur. Voir la [prise en main](getting-started.md#quand-londuleur-nest-pas-reconnu). |
 | Un réglage refuse un changement | Autoriser le contrôle est désactivé, le modèle est non vérifié ou le réglage est un réglage de mise en service. Le message indique lequel. Voir [modifier les réglages](changing-settings.md). |
+| Autoriser le contrôle est activé, mais le contrôle est verrouillé | L'onduleur n'est pas pris en charge. Voir [la section ci-dessous](#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé). |
 | Les lectures sont plus lentes que l'intervalle que vous avez réglé | La charge dépasse la limite de 40 requêtes par minute. Voir l'[interrogation](polling.md#la-charge-de-requêtes). |
 | Une entité que vous avez activée n'a pas encore de valeur | Home Assistant recharge le système environ 30 secondes après l'activation d'une entité, et l'entité est lue à partir de la lecture suivante. |
 | Les ID d'entité ont gagné un numéro | L'ID que l'entité voulait était pris. Voir [entités et préfixe](entities-and-prefix.md#le-préfixe). |
 | Des entités sont absentes | L'équipement n'est pas détecté ou est réglé sur Non installé. Voir l'[équipement optionnel](optional-equipment.md). |
+
+## Autoriser le contrôle est activé, mais le contrôle est verrouillé
+
+Les commandes sont verrouillées parce que l'onduleur n'est pas pris en charge. SAJ Local n'écrit jamais sur un onduleur qu'il ne prend pas en charge, donc aucun réglage ne lève le verrou.
+
+Ce que vous voyez :
+
+- Les commandes apparaissent, mais chaque commande est verrouillée.
+- Le capteur Contrôle autorisé est désactivé, et son attribut `reason` vaut `model_unverified`. Les autres valeurs sont `allowed` et `control_off`.
+- Les cartes disent que les commandes sont verrouillées parce que l'onduleur n'est pas pris en charge, et renvoient vers cette page au lieu des paramètres.
+- Un problème de réparation dit que les commandes sont verrouillées. SAJ Local efface le problème quand Autoriser le contrôle est désactivé ou que l'onduleur est pris en charge.
+
+Ce que vous pouvez faire :
+
+1. Ouvrez le [suivi des problèmes](https://github.com/Counterphase-Labs/ha-saj-local/issues).
+2. Indiquez le type d'appareil que l'onduleur signale et l'étiquette de l'onduleur. Le [téléchargement des diagnostics](#télécharger-les-diagnostics) contient le type d'appareil.
+3. Attendez la prise en charge de l'onduleur. La lecture fonctionne entre-temps.
 
 ## Aide et retours
 

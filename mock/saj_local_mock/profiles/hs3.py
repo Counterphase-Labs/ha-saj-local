@@ -2,7 +2,6 @@ from typing import TYPE_CHECKING
 
 from saj_local_mock.device import Block, InputBlock
 from saj_local_mock.exceptions import ExceptionCode
-from saj_local_mock.models import MODELS, ModelSpec
 
 from . import common, hs3_equipment, parallel
 from .fields import fixed
@@ -12,7 +11,6 @@ if TYPE_CHECKING:
     from saj_local_mock.registers import Field
     from saj_local_mock.scenario import Scenario
 
-SPEC: ModelSpec = MODELS["hs3"]
 APP_MODES = {0: "Self-use", 1: "Time", 2: "Backup", 6: "EMS", 11: "TOU (BMS)"}
 SETTINGS_CHECKSUM = 58591
 SETTINGS_LENGTH = 240
@@ -23,7 +21,7 @@ OVERRUN_CODE = ExceptionCode.BLOCK_OVERRUN
 
 def _undocumented(*, scenario: Scenario) -> list[Field]:
     mirrors = {
-        DEVICE_TYPE_MIRROR: SPEC.device_type,
+        DEVICE_TYPE_MIRROR: scenario.device.device_type,
         RATED_POWER_MIRROR: scenario.device.rated_power_w,
     }
     fields = [
@@ -48,6 +46,7 @@ def _settings_block_fields(*, scenario: Scenario) -> list[Field]:
 
 
 def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
+    phases = scenario.device.model.phases
     charger_gate = (
         None if scenario.ev_charger.installed else ExceptionCode.CHARGER_UNAVAILABLE
     )
@@ -55,7 +54,9 @@ def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
         Block(
             start=0x8F00,
             end=0x8F1C,
-            fields=tuple(common.information_fields(scenario=scenario, spec=SPEC)),
+            fields=tuple(
+                common.information_fields(scenario=scenario, spec=scenario.device.model)
+            ),
             name="Identity",
         ),
         Block(
@@ -64,7 +65,7 @@ def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
             fields=tuple(
                 common.realtime_energy_fields(
                     scenario=scenario,
-                    phases=SPEC.phases,
+                    phases=phases,
                     extended=True,
                     house_flows=True,
                 ),
@@ -105,7 +106,7 @@ def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
         Block(
             start=0x513E,
             end=0x51BE,
-            fields=tuple(hs3_equipment.average_fields()),
+            fields=tuple(hs3_equipment.average_fields(phases=phases)),
             name="Averages",
         ),
         Block(
@@ -113,7 +114,7 @@ def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
             end=0xA077,
             fields=(
                 *common.battery_fields(populated=False),
-                *common.meter_fields(phases=SPEC.phases, extended=True),
+                *common.meter_fields(phases=phases, extended=True),
             ),
             name="Battery and meters",
         ),

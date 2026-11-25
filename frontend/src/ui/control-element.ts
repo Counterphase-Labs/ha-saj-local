@@ -28,6 +28,10 @@ export const controlStyles = [
             --saj-icon-size: 18px;
             animation: spin 1s linear infinite;
         }
+        .lock-reason {
+            color: var(--secondary-text-color, #727272);
+            font-size: 0.85rem;
+        }
         .error {
             color: var(--error-color, #db4437);
             font-size: 0.85rem;
@@ -48,6 +52,7 @@ export abstract class ControlElement<Value> extends LocalizedElement {
         disabled: { type: Boolean },
         busy: { type: Boolean },
         error: { type: String },
+        lockReason: { type: String },
     };
 
     static override styles = controlStyles;
@@ -57,6 +62,7 @@ export abstract class ControlElement<Value> extends LocalizedElement {
     declare disabled: boolean;
     declare busy: boolean;
     declare error: string;
+    declare lockReason: string;
 
     constructor() {
         super();
@@ -65,6 +71,7 @@ export abstract class ControlElement<Value> extends LocalizedElement {
         this.disabled = false;
         this.busy = false;
         this.error = "";
+        this.lockReason = "";
     }
 
     protected get inactive(): boolean {
@@ -101,6 +108,11 @@ export abstract class ControlElement<Value> extends LocalizedElement {
                     }</span
                 >
             </div>
+            ${
+                this.lockReason === ""
+                    ? nothing
+                    : html`<div class="lock-reason">${this.lockReason}</div>`
+            }
             ${
                 this.error === ""
                     ? nothing

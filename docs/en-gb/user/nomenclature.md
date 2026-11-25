@@ -9,7 +9,7 @@ The terms that SAJ Local, the dashboard cards and the documentation use, each wi
 | Term | Meaning |
 | --- | --- |
 | Inverter | The SAJ unit that turns the solar and battery direct current into alternating current for the home and the grid. |
-| HS3 | The SAJ HS3 hybrid inverter model, a three-phase model. |
+| HS3 | The SAJ HS3 hybrid inverter model, with three phases or, for the HS3-5K-S2, one phase. |
 | H2 | The SAJ H2 hybrid inverter model, a single-phase model. |
 | Model | The inverter type SAJ Local uses to choose the register list: Automatic, HS3 or H2. |
 | Automatic | The model choice that recognises the model from the device type the inverter reports. |

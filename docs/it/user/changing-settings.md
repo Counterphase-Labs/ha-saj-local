@@ -19,10 +19,21 @@ La conferma avverte che un'impostazione errata può fermare l'inverter, cambiare
 - Abilitare le funzioni EMS disattiva la protezione dalla corrente inversa dell'inverter.
 - Quando Home Assistant si ferma, o il sistema viene ricaricato, SAJ Local tenta di spegnere le funzioni che hai acceso da Home Assistant. Lo spegnimento è un tentativo al meglio delle possibilità e non una garanzia.
 - Consentire il controllo abilita le entità di controllo, e la lettura delle entità aumenta il carico di richieste. La finestra mostra il numero di entità e il carico prima e dopo.
+- Su un inverter che SAJ Local non supporta, i controlli compaiono ma restano bloccati, perché SAJ Local non scrive su un inverter che non supporta.
 
 Solo HS3: la conferma durante la configurazione chiede anche l'heartbeat EMS. In Configura l'heartbeat è un campo del modulo principale. Vedi [EMS](#ems).
 
 Disattivare Consenti controllo non richiede conferma. Ogni sistema ha un sensore binario Controllo consentito, nella categoria diagnostica, che è acceso finché il sistema accetta modifiche. Le [schede della plancia](cards/README.md) leggono il sensore e bloccano i controlli finché il sensore è spento. Il sensore è di sola lettura, perché un interruttore in una plancia attiverebbe la scrittura senza l'avvertenza.
+
+L'attributo `reason` del sensore dice perché i controlli sono bloccati:
+
+| Valore | Significato |
+| --- | --- |
+| `allowed` | Il sistema accetta modifiche. |
+| `control_off` | Consenti controllo è disattivato. Attiva Consenti controllo in Configura. |
+| `model_unverified` | Consenti controllo è attivo, ma l'inverter non è supportato. Attivare Consenti controllo non sblocca i controlli. Vedi la [risoluzione dei problemi](troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato). |
+
+Finché il motivo è `model_unverified`, è aperto un problema da riparare, vedi [guasti e riparazioni](faults-and-repairs.md#problemi-da-riparare).
 
 ## L'insieme dei controlli
 
@@ -35,7 +46,7 @@ La maggior parte delle fasce di pianificazione e molte impostazioni vengono crea
 - gli interruttori e gli obiettivi del controllo della potenza, vedi il [controllo della potenza](power-control.md);
 - la modalità LED, il cicalino (solo H2) e i pulsanti Sincronizza l'orologio e Cancella il guasto attuale.
 
-Le letture dei moduli batteria e le altre entità di sola lettura non fanno parte dell'insieme.
+Le letture dei moduli batteria e le altre entità di sola lettura non fanno parte dell'insieme. Su un modello non verificato, attivare Consenti controllo abilita l'insieme nello stesso modo, e ogni controllo è bloccato.
 
 - **Le entità compaiono dopo circa 30 secondi.** Home Assistant ricarica un sistema 30 secondi dopo che un'entità del sistema è stata abilitata. Attendi che le entità compaiano prima di cambiare qualsiasi cosa, perché la ricarica spegne ogni funzione di controllo della potenza che hai acceso nel frattempo. Segue un'altra ricarica quando più tardi compare un nuovo elemento dell'insieme, come le fasce del caricatore EV dopo il rilevamento di un caricatore EV.
 - **Disattivare Consenti controllo** disabilita le entità che SAJ Local ha abilitato, e non segue alcuna ricarica.
@@ -46,7 +57,7 @@ Le letture dei moduli batteria e le altre entità di sola lettura non fanno part
 SAJ Local controlla una modifica prima di inviare qualsiasi cosa. SAJ Local rifiuta la modifica, con un messaggio distinto per ogni caso, quando:
 
 - Consenti controllo è disattivato;
-- il modello non è verificato. Un sistema con un modello che non è stato possibile verificare non viene mai scritto, vedi [inizia](getting-started.md#quando-linverter-non-viene-riconosciuto);
+- il modello non è verificato. Un sistema con un modello che non è stato possibile verificare non viene mai scritto, vedi [inizia](getting-started.md#quando-linverter-non-viene-riconosciuto). Il messaggio dice che l'inverter non è supportato, indica il passo successivo e rimanda alla [pagina di risoluzione dei problemi](troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato);
 - l'impostazione è un'impostazione di messa in servizio;
 - il valore non è valido;
 - l'inverter non è raggiungibile;

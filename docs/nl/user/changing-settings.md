@@ -19,10 +19,21 @@ De bevestiging waarschuwt dat een verkeerde instelling de omvormer kan laten sto
 - Het inschakelen van EMS-functies schakelt de terugstroombeveiliging van de omvormer uit.
 - Wanneer Home Assistant stopt of het systeem wordt herladen, probeert SAJ Local de functies uit te schakelen die u vanuit Home Assistant hebt ingeschakeld. Het uitschakelen gebeurt naar beste vermogen en is geen garantie.
 - Bediening toestaan schakelt bedieningsentiteiten in, en het uitlezen van de entiteiten verhoogt de verzoekbelasting. Het dialoogvenster toont het aantal entiteiten en de belasting ervoor en erna.
+- Bij een omvormer die SAJ Local niet ondersteunt, verschijnen de bedieningselementen maar blijven ze vergrendeld, omdat SAJ Local niet schrijft naar een omvormer die SAJ Local niet ondersteunt.
 
 Alleen HS3: de bevestiging bij de installatie vraagt ook om de EMS-hartslag. In Configureren is de hartslag een veld op het hoofdformulier. Zie [EMS](#ems).
 
 Bediening toestaan uitschakelen vraagt geen bevestiging. Elk systeem heeft een binaire sensor Bediening toegestaan, in de categorie diagnose, die aan staat zolang het systeem wijzigingen accepteert. De [dashboardkaarten](cards/README.md) lezen de sensor en vergrendelen de bediening zolang de sensor uit staat. De sensor is alleen-lezen, omdat een schakelaar op een dashboard het schrijven zou inschakelen zonder de waarschuwing.
+
+Het kenmerk `reason` van de sensor zegt waarom de bedieningselementen vergrendeld zijn:
+
+| Waarde | Betekenis |
+| --- | --- |
+| `allowed` | Het systeem accepteert wijzigingen. |
+| `control_off` | Bediening toestaan staat uit. Schakel Bediening toestaan in bij Configureren. |
+| `model_unverified` | Bediening toestaan staat aan, maar de omvormer wordt niet ondersteund. Bediening toestaan inschakelen ontgrendelt de bedieningselementen niet. Zie [probleemoplossing](troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld). |
+
+Zolang de reden `model_unverified` is, is een reparatie open, zie [apparaatstoringen en reparaties](faults-and-repairs.md#reparaties).
 
 ## De bedieningsset
 
@@ -35,7 +46,7 @@ De meeste tijdvakken en veel instellingen worden uitgeschakeld aangemaakt, zodat
 - de schakelaars en doelen van vermogensregeling, zie [vermogensregeling](power-control.md);
 - de LED-modus, de zoemer (alleen H2) en de knoppen Klok synchroniseren en Huidige storing wissen.
 
-Metingen van batterijpacks en andere alleen-lezen entiteiten maken geen deel uit van de set.
+Metingen van batterijpacks en andere alleen-lezen entiteiten maken geen deel uit van de set. Bij een niet-geverifieerd model schakelt Bediening toestaan inschakelen de set op dezelfde manier in, en is elk bedieningselement vergrendeld.
 
 - **De entiteiten verschijnen na ongeveer 30 seconden.** Home Assistant herlaadt een systeem 30 seconden nadat een entiteit van het systeem is ingeschakeld. Wacht tot de entiteiten verschijnen voordat u iets wijzigt, omdat het herladen elke vermogensregelfunctie uitschakelt die u tussendoor hebt ingeschakeld. Er volgt nog een herlading wanneer later een nieuw lid van de set verschijnt, zoals de EV-ladertijdvakken nadat een EV-lader is gedetecteerd.
 - **Bediening toestaan uitschakelen** schakelt de entiteiten uit die SAJ Local heeft ingeschakeld, en er volgt geen herlading.
@@ -46,7 +57,7 @@ Metingen van batterijpacks en andere alleen-lezen entiteiten maken geen deel uit
 SAJ Local controleert een wijziging voordat SAJ Local iets verstuurt. SAJ Local weigert de wijziging, met een afzonderlijke melding voor elk geval, wanneer:
 
 - Bediening toestaan uit staat;
-- het model niet is geverifieerd. Een systeem met een model dat niet kon worden geverifieerd, wordt nooit beschreven, zie [aan de slag](getting-started.md#wanneer-de-omvormer-niet-wordt-herkend);
+- het model niet is geverifieerd. Een systeem met een model dat niet kon worden geverifieerd, wordt nooit beschreven, zie [aan de slag](getting-started.md#wanneer-de-omvormer-niet-wordt-herkend). De melding zegt dat de omvormer niet wordt ondersteund, noemt de volgende stap en verwijst naar de [pagina Probleemoplossing](troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld);
 - de instelling een instelling voor ingebruikname is;
 - de waarde ongeldig is;
 - de omvormer niet bereikbaar is;

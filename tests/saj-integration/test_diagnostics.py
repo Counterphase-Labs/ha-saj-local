@@ -852,6 +852,58 @@ async def test_diagnostics_list_remembered_registers_by_key_and_failed_requests(
     ]
 
 
+PRODUCT_CODE = b"1020186900EU087700"
+VERSION_WORDS = [0x0101, 0x0102, 0x0103, 0x0104, 0x0105, 0x0106]
+VERSION_KEYS = [
+    "display_software_version",
+    "master_software_version",
+    "slave_software_version",
+    "display_hardware_version",
+    "control_hardware_version",
+    "power_hardware_version",
+]
+
+
+async def test_diagnostics_show_the_versions_in_full_and_the_product_code_masked():
+    client = FakeClient()
+    padded = PRODUCT_CODE.ljust(20, b"\0")
+    product_code_words = [
+        int.from_bytes(padded[index : index + 2], "big") for index in range(0, 20, 2)
+    ]
+    client.memory.record_answer(
+        address=0x8F0D, words=[*product_code_words, *VERSION_WORDS]
+    )
+    coordinator = FakeCoordinator(set(), None)
+    coordinator.device = HS3_DEVICE
+    entry = _entry(coordinator, client)
+    entry.runtime_data.device = HS3_DEVICE
+
+    result = await async_get_config_entry_diagnostics(HASS, entry)
+
+    by_key = {entry["key"]: entry for entry in result["register_snapshot"]["registers"]}
+    assert by_key["product_code"]["words"] == "xxxxx700"
+    assert [by_key[key]["words"] for key in VERSION_KEYS] == [
+        [format(word, "#06x")] for word in VERSION_WORDS
+    ]
+    assert PRODUCT_CODE.decode() not in json.dumps(result)
+
+
+async def test_diagnostics_list_a_refused_identity_block_among_the_failed_requests():
+    client = FakeClient()
+    client.memory.record_failure(
+        address=0x8F0D, count=16, outcome=FailureOutcome.EXCEPTION, exception_code=2
+    )
+
+    result = await async_get_config_entry_diagnostics(
+        HASS, _entry(FakeCoordinator(set(), None), client)
+    )
+
+    assert [
+        (entry["address"], entry["count"], entry["exception_code"])
+        for entry in result["register_snapshot"]["failed"]
+    ] == [("0x8f0d", 16, 2)]
+
+
 @pytest.mark.parametrize(
     "forbidden",
     [

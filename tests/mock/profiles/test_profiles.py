@@ -19,15 +19,19 @@ def stubbed_models(monkeypatch):
         )
 
 
-@pytest.mark.parametrize("model", ["hs3", "h2"])
-def test_blocks_are_built_by_the_profile_of_the_scenarios_model(model):
+MODEL_FAMILIES = [("hs3", "hs3"), ("hs3-one-phase", "hs3"), ("h2", "h2")]
+
+
+@pytest.mark.parametrize(("model", "family"), MODEL_FAMILIES)
+def test_blocks_are_built_by_the_profile_of_the_scenarios_model_family(model, family):
     scenario = make_scenario(model=model)
 
-    assert profiles.build_blocks(scenario=scenario) == (model, scenario)
+    assert profiles.build_blocks(scenario=scenario) == (family, scenario)
 
 
-@pytest.mark.parametrize("model", ["hs3", "h2"])
-def test_the_overrun_exception_belongs_to_the_model(model):
+@pytest.mark.parametrize(("model", "family"), MODEL_FAMILIES)
+def test_the_overrun_exception_belongs_to_the_model_family(model, family):
     assert (
-        profiles.overrun_code(scenario=make_scenario(model=model)) == f"{model}-overrun"
+        profiles.overrun_code(scenario=make_scenario(model=model))
+        == f"{family}-overrun"
     )

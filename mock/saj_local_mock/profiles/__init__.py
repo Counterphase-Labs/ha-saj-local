@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 
 def build_blocks(*, scenario: Scenario) -> tuple[Block, ...]:
-    if scenario.device.model.name == HS3:
+    if scenario.device.model.family == HS3:
         return hs3.build_blocks(scenario=scenario)
     return h2.build_blocks(scenario=scenario)
 
 
 def overrun_code(*, scenario: Scenario) -> ExceptionCode:
-    return hs3.OVERRUN_CODE if scenario.device.model.name == HS3 else h2.OVERRUN_CODE
+    return hs3.OVERRUN_CODE if scenario.device.model.family == HS3 else h2.OVERRUN_CODE
 
 
 __all__ = ["build_blocks", "build_fault_map", "overrun_code"]

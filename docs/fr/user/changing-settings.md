@@ -19,10 +19,21 @@ La confirmation avertit qu'un mauvais réglage peut arrêter l'onduleur, modifie
 - Activer les fonctions EMS désactive la protection contre le courant inverse de l'onduleur.
 - Quand Home Assistant s'arrête, ou que le système se recharge, SAJ Local essaie de désactiver les fonctions que vous avez activées depuis Home Assistant. La désactivation est un effort au mieux et non une garantie.
 - Autoriser le contrôle active les entités de contrôle, et leur lecture augmente la charge de requêtes. La boîte de dialogue montre le nombre d'entités et la charge avant et après.
+- Sur un onduleur que SAJ Local ne prend pas en charge, les commandes apparaissent mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge.
 
 HS3 uniquement : la confirmation à la configuration demande aussi le signal de vie EMS. Dans Configurer, le signal de vie est un champ du formulaire principal. Voir [EMS](#ems).
 
 Désactiver Autoriser le contrôle ne demande aucune confirmation. Chaque système a un capteur binaire Contrôle autorisé, dans la catégorie diagnostic, qui est activé tant que le système accepte les changements. Les [cartes du tableau de bord](cards/README.md) lisent le capteur et verrouillent les commandes tant que le capteur est désactivé. Le capteur est en lecture seule, car un interrupteur sur un tableau de bord activerait l'écriture sans l'avertissement.
+
+L'attribut `reason` du capteur dit pourquoi les commandes sont verrouillées :
+
+| Valeur | Signification |
+| --- | --- |
+| `allowed` | Le système accepte les changements. |
+| `control_off` | Autoriser le contrôle est désactivé. Activez Autoriser le contrôle dans Configurer. |
+| `model_unverified` | Autoriser le contrôle est activé, mais l'onduleur n'est pas pris en charge. Activer Autoriser le contrôle ne déverrouille pas les commandes. Voir le [dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé). |
+
+Tant que la raison est `model_unverified`, un problème de réparation est ouvert, voir [défauts de l'équipement et réparations](faults-and-repairs.md#problèmes-de-réparation).
 
 ## L'ensemble de contrôle
 
@@ -35,7 +46,7 @@ La plupart des plages horaires et de nombreux réglages sont créés désactivé
 - les interrupteurs et les cibles du pilotage de puissance, voir le [pilotage de puissance](power-control.md) ;
 - le mode des LED, l'avertisseur sonore (H2 uniquement) et les boutons Synchroniser l'horloge et Effacer le défaut en cours.
 
-Les mesures des modules de batterie et les autres entités en lecture seule ne font pas partie de l'ensemble.
+Les mesures des modules de batterie et les autres entités en lecture seule ne font pas partie de l'ensemble. Sur un modèle non vérifié, activer Autoriser le contrôle active l'ensemble de la même façon, et chaque commande est verrouillée.
 
 - **Les entités apparaissent après environ 30 secondes.** Home Assistant recharge un système 30 secondes après l'activation d'une entité du système. Attendez que les entités apparaissent avant de modifier quoi que ce soit, car le rechargement désactive toute fonction de pilotage de puissance que vous avez activée entre-temps. Un autre rechargement suit quand un nouveau membre de l'ensemble apparaît plus tard, comme les plages de chargeur de VE après la détection d'un chargeur de VE.
 - **Désactiver Autoriser le contrôle** désactive les entités que SAJ Local a activées, et aucun rechargement ne suit.
@@ -46,7 +57,7 @@ Les mesures des modules de batterie et les autres entités en lecture seule ne f
 SAJ Local vérifie un changement avant d'envoyer quoi que ce soit. SAJ Local refuse le changement, avec un message distinct pour chaque cas, quand :
 
 - Autoriser le contrôle est désactivé ;
-- le modèle est non vérifié. Un système dont le modèle n'a pas pu être vérifié n'est jamais écrit, voir la [prise en main](getting-started.md#quand-londuleur-nest-pas-reconnu) ;
+- le modèle est non vérifié. Un système dont le modèle n'a pas pu être vérifié n'est jamais écrit, voir la [prise en main](getting-started.md#quand-londuleur-nest-pas-reconnu). Le message dit que l'onduleur n'est pas pris en charge, donne l'étape suivante et renvoie vers la [page de dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé) ;
 - le réglage est un réglage de mise en service ;
 - la valeur n'est pas valide ;
 - l'onduleur est injoignable ;

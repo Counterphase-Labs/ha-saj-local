@@ -10,7 +10,7 @@ The Faults card page explains the faults card, which lists the active faults of 
 
 - Faults are grouped by inverter, battery and EV charger, and each active fault shows how long ago the fault began. The faults and warnings of the battery packs are in the battery group.
 - An unrecognised fault says to look in the [diagnostics download](../troubleshooting.md#download-diagnostics) for the register and the bit.
-- A Clear fault button sits under the active faults of the inverter. The button sends the Clear current fault command. While control is not allowed for the system, the button is disabled and a lock links to the settings of the integration. See [Allow control](../changing-settings.md#allow-control).
+- A Clear fault button sits under the active faults of the inverter. The button sends the Clear current fault command. While control is not allowed for the system, the button is disabled and a lock links to the settings of the integration. When the lock is because the inverter is not supported, the lock says so and links to [troubleshooting](../troubleshooting.md#allow-control-is-on-but-control-is-locked) instead. See [Allow control](../changing-settings.md#allow-control).
 - With Show groups without faults on, which is the default, a group with no active fault shows as clear, as in the screenshot. With the option off, the card shows only the groups with an active fault.
 
 A system without a battery or an EV charger has no faults to show for the missing equipment, so the card does not draw the group of the equipment.

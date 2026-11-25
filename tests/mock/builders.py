@@ -28,7 +28,10 @@ def make_scenario(*, model: str = "hs3", **changes: object) -> Scenario:
     spec = MODELS[model]
     scenario = Scenario(
         device=DeviceConfig(
-            model=spec, rated_power_w=spec.default_rated_power_w, serial_number="SN123"
+            model=spec,
+            rated_power_w=spec.default_rated_power_w,
+            serial_number="SN123",
+            device_type=spec.device_type,
         ),
         server=ServerConfig(port=0, unit_id=1, max_clients=2, panel_port=0),
         simulation=SimulationConfig(seed=7, start=START, speed=1.0),

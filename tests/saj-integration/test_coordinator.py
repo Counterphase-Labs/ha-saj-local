@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import timedelta
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, ClassVar
@@ -9,7 +10,7 @@ import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from custom_components.saj_local import coordinator as coordinator_module
-from custom_components.saj_local.const import DOMAIN
+from custom_components.saj_local.const import DOMAIN, ControlReason
 from custom_components.saj_local.coordinator import (
     Installation,
     SajCoordinator,
@@ -298,7 +299,7 @@ def _entry(*, options=None, subentries=()) -> SimpleNamespace:
     )
 
 
-def _construct(monkeypatch, entry, *, poller_class=RecordingPoller):
+def _construct(monkeypatch, entry, *, poller_class=RecordingPoller, device=DEVICE):
     RecordingSchedule.instances.clear()
     RecordingPoller.instances.clear()
     captured = {}
@@ -327,10 +328,33 @@ def _construct(monkeypatch, entry, *, poller_class=RecordingPoller):
     captured["guard"] = guard
     captured["control"] = FakeControl()
     installation = Installation(
-        client=client, device=DEVICE, guard=guard, control=captured["control"]
+        client=client, device=device, guard=guard, control=captured["control"]
     )
     coordinator = SajCoordinator(hass, installation, entry)
     return coordinator, client, captured
+
+
+@pytest.mark.parametrize(
+    ("allow_control", "verified", "reason", "allowed"),
+    [
+        (False, True, ControlReason.CONTROL_OFF, False),
+        (False, False, ControlReason.CONTROL_OFF, False),
+        (True, False, ControlReason.MODEL_UNVERIFIED, False),
+        (True, True, ControlReason.ALLOWED, True),
+    ],
+)
+def test_control_is_allowed_only_when_writing_is_switched_on_for_a_verified_model(
+    monkeypatch, allow_control, verified, reason, allowed
+):
+    entry = _entry(options={"allow_control": allow_control})
+
+    coordinator, _, _ = _construct(
+        monkeypatch, entry, device=replace(DEVICE, detected=verified)
+    )
+
+    assert coordinator.allow_control is allow_control
+    assert coordinator.control_reason is reason
+    assert coordinator.control_allowed is allowed
 
 
 def test_constructor_builds_the_poller_from_the_default_interval_and_polling_groups(

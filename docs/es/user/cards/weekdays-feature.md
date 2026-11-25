@@ -27,7 +27,7 @@ El ID de entidad del ejemplo no tiene prefijo. Si fijas un [prefijo](../entities
 - Siete botones de días con nombre empiezan en tu primer día de la semana, que procede de los ajustes de Home Assistant o de tu idioma.
 - SAJ Local envía el cambio 1,5 segundos después de la última pulsación, para que puedas elegir varios días en un solo cambio.
 - El inversor guarda los días como un solo número que no se mueve con tu primer día de la semana. El lunes es el bit más bajo y el domingo el más alto en todos los modelos, así que de lunes a viernes es 31, como en la captura de pantalla, y lunes, miércoles y viernes es 21.
-- Los botones están deshabilitados mientras [Permitir control](../changing-settings.md#permitir-control) está desactivado para el sistema.
+- Los botones están deshabilitados mientras [Permitir control](../changing-settings.md#permitir-control) está desactivado para el sistema, o mientras los controles están bloqueados porque el inversor no es compatible. Una línea bajo los botones da el motivo.
 
 Las [tarjetas de programación](schedule-cards.md) usan los botones en el editor de franjas.
 

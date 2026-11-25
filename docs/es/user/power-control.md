@@ -4,7 +4,7 @@
 
 La página Control de potencia explica cómo mantener la batería, el punto de conexión a la red o el inversor a una potencia fija, a mano o con una programación de Home Assistant. La lista completa está en la sección [Control de potencia](../../../custom_components/saj_local/docs/features.md#power-control) de la lista de funciones de la integración. Los interruptores y los objetivos están en las [entidades que añade la integración](entities/added-by-the-integration.md) de la referencia de entidades.
 
-El control de potencia funciona de una sola manera en cada modelo que ofrece una función. El control de potencia no hace nada mientras [Permitir control](changing-settings.md#permitir-control) está desactivado o el modelo está sin verificar.
+El control de potencia funciona de una sola manera en cada modelo que ofrece una función. El control de potencia no hace nada mientras [Permitir control](changing-settings.md#permitir-control) está desactivado o el modelo está sin verificar. En un inversor no compatible, los interruptores y los objetivos aparecen pero siguen bloqueados, consulta la [solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado).
 
 | Función | Qué mantiene la función a la potencia fijada | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Un bloque del ayudante de programación puede llevar el dato adicional `power`, 
 
 - Cada función sigue una programación, y un ayudante de programación controla una función de un sistema.
 - La programación sigue un cambio de nombre del ayudante. Se rechaza un ayudante que no está en el registro de entidades, así que elige un ayudante que hayas creado en la interfaz.
-- SAJ Local rechaza una programación mientras Permitir control está desactivado.
+- SAJ Local rechaza una programación mientras Control permitido está apagado. Eso incluye un inversor no compatible con Permitir control activado, porque una programación en un sistema bloqueado nunca se ejecuta. El mensaje nombra el motivo.
 - Cambia o quita una programación desde la página de la integración. El sistema se recarga cuando lo haces.
 
 ### Qué hace una programación

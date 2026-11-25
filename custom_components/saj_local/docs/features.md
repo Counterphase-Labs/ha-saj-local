@@ -11,18 +11,19 @@ Files: [config_flow.py](../config_flow.py), [\_\_init\_\_.py](../__init__.py), [
 Requirements: [Setup and detection](requirements.md#setup-and-detection)
 
 - A system is added with its host, Modbus TCP port (502 by default) and unit ID (1 by default, from 1 to 247).
-- The model is Automatic by default, which recognises the HS3 and the single-phase H2 from the device type the inverter reports.
-- The HS3 or the H2 can be chosen by hand when the inverter is not recognised. A choice that contradicts a recognised inverter is refused. A choice for an unrecognised inverter is saved only after its required readings answer and you confirm it, and the device then shows the model as unverified.
+- The model is Automatic by default, which recognises the three-phase HS3, the single-phase HS3 and the single-phase H2 from the device type the inverter reports. The single-phase HS3 has one phase and two solar strings, and every HS3 control.
+- The HS3 or the H2 can be chosen by hand when the inverter is not recognised. A choice that contradicts a recognised inverter is refused. A choice for an unrecognised inverter is saved only after its required readings answer and you confirm it, and the device then shows the model as unverified. The confirmation says that the controls of an unsupported inverter appear but stay locked.
+- A system chosen by hand as HS3 for a device type the HS3 recognises is verified.
 - Setup needs only the identity and six core readings to answer: operating mode, battery state of charge, load power, solar power, battery power and grid power. A register one unit lacks does not block setup.
 - Several SAJ systems can be added to one Home Assistant. An endpoint or inverter serial that is already set up is refused.
-- A failed setup says what went wrong: no connection, no answer in time, a refused reading, invalid data, an unrecognised device or a wrong model.
+- A failed setup says what went wrong: no connection, no answer in time, a refused reading, invalid data, an unrecognised device or a wrong model. An unrecognised device is reported as an unsupported inverter, with the next step and a link to the troubleshooting page of the user documentation.
 - Host, port, unit ID, update interval and model can be changed later in Configure, and are saved only after the endpoint is checked.
 
 ## Devices and entities
 
 Each system is one Home Assistant device, and every reading, setting and command the integration knows for the model is one of its entities.
 
-Files: [entity.py](../entity.py), [sensor.py](../sensor.py), [binary_sensor.py](../binary_sensor.py), [number.py](../number.py), [select.py](../select.py), [switch.py](../switch.py), [time.py](../time.py), [button.py](../button.py), [catalogue.py](../saj/catalogue.py), [definitions.py](../saj/definitions.py), [battery.py](../battery.py), [estimator.py](../saj/estimator.py), [learner.py](../saj/learner.py)
+Files: [entity.py](../entity.py), [phases.py](../phases.py), [sensor.py](../sensor.py), [binary_sensor.py](../binary_sensor.py), [number.py](../number.py), [select.py](../select.py), [switch.py](../switch.py), [time.py](../time.py), [button.py](../button.py), [catalogue.py](../saj/catalogue.py), [definitions.py](../saj/definitions.py), [battery.py](../battery.py), [estimator.py](../saj/estimator.py), [learner.py](../saj/learner.py)
 
 Requirements: [Devices and entities](requirements.md#devices-and-entities)
 
@@ -31,6 +32,7 @@ Requirements: [Devices and entities](requirements.md#devices-and-entities)
 - Only a core set is enabled by default: power, voltage, temperature and state of charge readings, the energy counters, the main battery limits and every fault. Everything else is created disabled.
 - A disabled entity is not read from the inverter. Enabling an entity adds it to the next read.
 - A device gets only the entities that fit it, so an H2 with one solar string has no second-string entities. A system on a model chosen by hand for an unrecognised inverter gets every entity of the model, with those beyond one phase and two strings disabled.
+- A single-phase HS3 has no L2 or L3 entities. When a system's recognised model has fewer phases than the entities already registered, the load removes the registry entries of the phase entities the model no longer offers. Other entities, names and history stay, and a system with every phase loses no entity. A removal that fails is logged at debug level with the entity, and the load goes on.
 - Settings are in the configuration category. Versions, commissioning settings and network settings are in the diagnostic category.
 - A register that packs several values is read once, and each value is its own entity.
 - Readings cover the inverter output and the backup port per phase, each solar string, the grid per phase, Meter A and Meter B, the battery and each battery pack, the household load, and the energy of today, this month, this year and in total for solar, load, backup load, battery charge, battery discharge, grid import and grid export.
@@ -124,21 +126,23 @@ Requirements: [Protecting the inverter](requirements.md#protecting-the-inverter)
 
 Writing to the inverter is off until you allow control for a system, and every change is checked, sent once and read back.
 
-Files: [control.py](../saj/control.py), [controls.py](../controls.py), [errors.py](../errors.py), [config_flow.py](../config_flow.py), [binary_sensor.py](../binary_sensor.py), [button.py](../button.py)
+Files: [control.py](../saj/control.py), [controls.py](../controls.py), [errors.py](../errors.py), [config_flow.py](../config_flow.py), [binary_sensor.py](../binary_sensor.py), [button.py](../button.py), [coordinator.py](../coordinator.py), [issues.py](../issues.py), [const.py](../const.py)
 
 Requirements: [Changing settings](requirements.md#changing-settings)
 
 - Allow control is off for every new system. Switching Allow control on, in setup or Configure, asks for confirmation with a warning about what a wrong setting can do and the added request load. Switching Allow control off needs no confirmation.
 - While Allow control is off, settings show their current value but refuse every change with a message saying where to switch control on, and nothing is sent.
-- Each system has a Control allowed binary sensor, on while the system accepts changes.
-- Switching Allow control on enables the system's control set: the slot, mode, battery, grid, EV charger and power control entities, the LED mode, the H2's buzzer, and the clock and fault commands. Switching Allow control off disables the entities the integration enabled. An entity you enabled or disabled yourself keeps your choice.
+- Each system has a Control allowed binary sensor, on while the system accepts changes. Its reason attribute is allowed, control_off (Allow control is off) or model_unverified (Allow control is on, but the model is unverified).
+- Switching Allow control on enables the system's control set: the slot, mode, battery, grid, EV charger and power control entities, the LED mode, the H2's buzzer, and the clock and fault commands. The set is enabled in the same way on an unverified model, whose controls then stay locked. Switching Allow control off disables the entities the integration enabled. An entity you enabled or disabled yourself keeps your choice.
+- The Allow control help text and the control confirmation, in setup and in Configure, say that the controls of an unsupported inverter appear but stay locked, because SAJ Local does not write to an inverter it does not support.
+- A repair issue is open while the model is unverified and Allow control is on. It says that the controls are locked because the inverter is not supported, and links to the troubleshooting page and the issue tracker. It clears when Allow control is off or the model is verified, and it has no fix.
 - A change is refused with its own message when control is off, the model is unverified, the setting is a commissioning setting, the value is invalid, the inverter is unreachable or the write limit is reached. The inverter is not changed.
 - A change is written once and read back, and the entity shows the value the inverter holds. When the inverter refuses the change, the message gives its exception code. When no answer comes, the message says the change may or may not have been applied, and nothing is sent again. When the inverter holds a different value, the entity shows that value and the change fails.
 - A change to one setting of a packed register leaves the other settings in the register untouched.
 - Settings cover the application mode, seven charge slots and seven discharge slots (each with start, end, power, days and on or off), the time-of-use idle mode and grid discharge, the backup reserve, the battery charge and discharge limits, battery auto wake, the export limit, the grid import and export power limits and the passive mode powers. An HS3 with an EV charger adds the charger's settings and seven EV charger slots.
 - Commissioning settings are shown but cannot be changed: the meter, RS485, the battery protocol, the network and the EV charger link, and on the H2 also the grid type, the parallel set-up, the input modes, the protection limits and other installer settings.
 - No more than 20 changes go to an inverter address in any 60 seconds. A change over the limit is refused, not queued.
-- A system on a model that could not be verified is never written to.
+- A system on a model that could not be verified is never written to. The refusal says that the inverter is not supported, gives the next step and links to the troubleshooting page.
 - Buttons clear the current fault, restart the inverter and synchronise the inverter clock with Home Assistant's local time, and on the HS3 remove the EMS solar power limit. The buttons are created disabled.
 - The H2 also has a buzzer switch and a battery forced charge power limit. Both models have the LED mode.
 
@@ -174,7 +178,7 @@ Requirements: [Power control](requirements.md#power-control)
 - A function switched on from Home Assistant is switched off when the integration unloads or Home Assistant stops. On the H2 a function left running by an abrupt stop keeps running.
 - A start that fails is undone, and a stop that fails is sent again every heartbeat interval until the inverter reports the function stopped.
 - A power control schedule makes a function follow a Home Assistant schedule helper: on while the schedule is on, off when it turns off. A schedule block can carry a power in watts, otherwise the function's power target is used.
-- Each function follows one schedule, and a schedule helper drives one function per system. A schedule follows a rename of its helper. A schedule cannot be added while Allow control is off.
+- Each function follows one schedule, and a schedule helper drives one function per system. A schedule follows a rename of its helper. A schedule cannot be added while Control allowed is off, which includes an unverified model with Allow control on, and the message names the reason.
 - Power control does nothing while Allow control is off or the model is unverified.
 
 ## Model replacement
@@ -187,7 +191,7 @@ Requirements: [Model replacement](requirements.md#model-replacement)
 
 - A system moves between an H2 and an HS3, or to a new inverter, through Configure. After you confirm, the device, entities, names and history stay with the system. An entity keeps its history across the move when both models have it.
 - When the inverter at a system's address identifies as another model, or has another serial, the system is not loaded and a repair issue offers to adopt the inverter found, keeping entity IDs, history, Allow control and every other setting.
-- When the device at the address is not a recognised model, a repair issue says so and points to Configure.
+- When the device at the address is not a recognised model, a repair issue says that the inverter is not supported, points to Configure and links to the troubleshooting page.
 
 ## Device faults and repairs
 
@@ -202,17 +206,18 @@ Files: [binary_sensor.py](../binary_sensor.py), [faults.py](../saj/faults.py), [
 - When a fault register cannot be read, the faults that depend on it are unavailable instead of guessed.
 - A fault turning on logs one warning naming the system and the fault, and its clearing logs one information line.
 - Battery faults exist only when a battery is fitted, and EV charger faults only when an EV charger is fitted.
-- A device fault raises no repair issue. The repair issues SAJ Local raises belong to other sections: the wrong model, a different inverter and an unrecognised device to [Model replacement](#model-replacement), refused readings and an inverter that has stopped answering to [Protecting the inverter](#protecting-the-inverter), and equipment no longer detected to [Optional equipment](#optional-equipment).
+- A device fault raises no repair issue. The repair issues SAJ Local raises belong to other sections: the wrong model, a different inverter and an unrecognised device to [Model replacement](#model-replacement), refused readings and an inverter that has stopped answering to [Protecting the inverter](#protecting-the-inverter), locked controls to [Changing settings](#changing-settings), and equipment no longer detected to [Optional equipment](#optional-equipment).
 
 ## Diagnostics and debug logging
 
 Home Assistant's own diagnostics download and debug logging show what the inverter returns and what the integration did, without giving away who or where you are.
 
-Files: [diagnostics.py](../diagnostics.py), [memory.py](../saj/memory.py), [label.py](../label.py), [log.py](../saj/log.py), [errors.py](../errors.py)
+Files: [diagnostics.py](../diagnostics.py), [device.py](../saj/device.py), [memory.py](../saj/memory.py), [label.py](../label.py), [log.py](../saj/log.py), [errors.py](../errors.py)
 
 Requirements: [Diagnostics and debug logging](requirements.md#diagnostics-and-debug-logging)
 
 - The diagnostics download lists the enabled entities, the intervals with the requests each takes, the planned load against the limit, refused and suspended entities, active faults with their raw words, unrecognised fault bits, open repair issues, how long the inverter has been failing, and the power control functions with which is running, which is owned and each schedule's outstanding action.
+- The diagnostics download always includes registers 0x8F0D to 0x8F1C, the product code and the versions. The integration reads them once at each load, also when their entities are disabled. The versions show in full and the product code is masked to its last three characters. A refused or unanswered read is listed among the failed requests, and the load goes on.
 - Refused entities, failed requests, narrowed regions and debug log lines name the Modbus function of the request.
 - The diagnostics download includes a snapshot of the raw words of every register read since the integration loaded, with the age of each, and every request that got no usable answer, with the reason.
 - Debug logging records each connection, poll, request, write, heartbeat and schedule change, one line per event.

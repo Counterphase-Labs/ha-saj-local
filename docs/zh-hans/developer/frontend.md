@@ -30,7 +30,7 @@
 
 ## 展示仪表盘
 
-要以每个选项查看每张卡片，需要一个带有真实系统的 Home Assistant，因此开发环境通过 `config/configuration.yaml` 的 `lovelace: dashboards:` 块，从 `config/dashboards/saj-hs3.yaml` 和 `config/dashboards/saj-h2.yaml` 声明了两个仪表盘 `saj-hs3` 和 `saj-h2`。这些仪表盘是手写的纯 YAML，没有任何脚本生成这些仪表盘。每个 SAJ Local 元素都是由其自身 YAML 配置的自定义元素，因此每张卡片、磁贴功能和徽章都单独写出，并设置了每个选项，标题下标明卡片及其选项。
+要以每个选项查看每张卡片，需要一个带有真实系统的 Home Assistant，因此开发环境通过 `config/configuration.yaml` 的 `lovelace: dashboards:` 块，从 `config/dashboards/saj-hs3.yaml`、`config/dashboards/saj-h2.yaml` 和 `config/dashboards/saj-unsupported.yaml` 声明了三个仪表盘 `saj-hs3`、`saj-h2` 和 `saj-unsupported`。这些仪表盘是手写的纯 YAML，没有任何脚本生成这些仪表盘。每个 SAJ Local 元素都是由其自身 YAML 配置的自定义元素，因此每张卡片、磁贴功能和徽章都单独写出，并设置了每个选项，标题下标明卡片及其选项。
 
 - 每个仪表盘有四个视图：仪表盘（典型系统仪表盘的卡片，以普通卡片写出）、卡片（每张卡片的每种选项组合）、功能和徽章（每个时段星期实体对应一张带 `custom:saj-local-weekdays-feature` 功能的磁贴卡片，以及状态徽章）和空状态（每张卡片分别不带 `device`，以及带有一个不是 SAJ Local 的设备的 `device`）。
 - 这些仪表盘保存一个开发实例的设备 ID。设备 ID 不同的开发人员，需要替换每个文件中的两个 `device` ID（系统的 ID，以及空状态视图所用的、不是 SAJ Local 的设备的 ID），当实体 ID 前缀不同时，还要替换时段星期实体的 ID。

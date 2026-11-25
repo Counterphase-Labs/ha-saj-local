@@ -16,6 +16,17 @@ Jeder Messwert, jede Einstellung und jeder Befehl, den SAJ Local für dein Model
 
 Wenn du das Modell für einen nicht erkannten Wechselrichter von Hand festlegst, bekommt das System jede Entität des gewählten Modells, wobei die Entitäten jenseits einer Phase und zweier Solar-Strings deaktiviert sind. Siehe [Erste Schritte](getting-started.md#wenn-der-wechselrichter-nicht-erkannt-wird).
 
+### Entitäten eines einphasigen HS3
+
+Ein HS3-5K-S2 (Gerätetyp `0x1410`) hat eine Phase und zwei Solar-Strings, daher hat das System keine Entitäten für L2 und L3. Andere Entitäten, Namen und der Verlauf bleiben.
+
+Bei einem vorhandenen System entfernt das Update die Registry-Einträge der Entitäten für L2 und L3, wenn SAJ Local das System lädt. Die Entfernung ist eine inkompatible Änderung.
+
+- Erstelle vor dem Update ein Home-Assistant-Backup. Eine Wiederherstellung des Backups bringt die entfernten Einträge zurück.
+- Passe die Automatisierungen, Skripte und Dashboards an, die eine Entität für L2 oder L3 des Systems verwenden.
+- Eine Entfernung, die fehlschlägt, wird auf Debug-Ebene mit der Entität protokolliert, und das Laden geht weiter.
+- Ein System mit allen Phasen, etwa ein HS3 mit Gerätetyp `0x1610`, verliert keine Entität.
+
 ## Vorzeichen der Leistung
 
 Batterieleistung und Netzleistung verwenden auf jedem Modell dasselbe Vorzeichen, daher hat ein Messwert auf einem HS3 und auf einem H2 dieselbe Bedeutung.

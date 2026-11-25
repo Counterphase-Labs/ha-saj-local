@@ -8,6 +8,13 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 
+def text_words(text: bytes) -> tuple[int, ...]:
+    padded = text.ljust(20, b"\0")
+    return tuple(
+        int.from_bytes(padded[index : index + 2], "big") for index in range(0, 20, 2)
+    )
+
+
 class FakeClient:
     def __init__(
         self, responses: dict[tuple[int, int], tuple[int, ...] | Exception]

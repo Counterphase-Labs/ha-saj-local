@@ -12,7 +12,7 @@ La page Carte d'état explique la carte d'état, qui résume un système en un s
 - L'état de charge de la batterie, les températures de l'onduleur et de la batterie et le mode hors réseau.
 - Avec Afficher l'énergie du jour activé, ce qui est la valeur par défaut, la carte affiche l'énergie du jour : solaire, consommation, soutirage du réseau, injection dans le réseau, charge de la batterie et décharge de la batterie.
 - Le nombre d'équipements ayant un défaut actif, ou l'absence de défauts. Voir les [défauts de l'équipement](../faults-and-repairs.md#défauts-de-léquipement).
-- Si le contrôle est autorisé pour le système. Voir [Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle).
+- Si le contrôle est autorisé pour le système. Quand les commandes sont verrouillées parce que l'onduleur n'est pas pris en charge, la carte dit Onduleur non pris en charge au lieu de Contrôle désactivé. Voir [Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle).
 
 ## Différences entre les modèles
 

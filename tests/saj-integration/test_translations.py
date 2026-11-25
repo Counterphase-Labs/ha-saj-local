@@ -14,6 +14,7 @@ from custom_components.saj_local.config_flow import (
     ERROR_CONTROL_NOT_ALLOWED,
     ERROR_FUNCTION_SCHEDULED,
     ERROR_INVALID_EQUIPMENT,
+    ERROR_MODEL_UNVERIFIED,
     ERROR_SCHEDULE_IN_USE,
     ERROR_SCHEDULE_NOT_REGISTERED,
     NO_EQUIPMENT,
@@ -22,6 +23,7 @@ from custom_components.saj_local.const import (
     CONF_FUNCTION,
     CONF_SCHEDULE,
     EQUIPMENT_ISSUE_TRANSLATION_KEY,
+    ISSUE_CONTROL_LOCKED,
     ISSUE_ENDPOINT_UNREACHABLE,
     ISSUE_IDENTITY_MISMATCH,
     ISSUE_MODEL_MISMATCH,
@@ -343,6 +345,7 @@ def test_there_is_a_translation_for_every_issue_the_integration_raises():
         ISSUE_UNSUPPORTED_DEVICE,
         ISSUE_REGISTERS_REFUSED,
         ISSUE_ENDPOINT_UNREACHABLE,
+        ISSUE_CONTROL_LOCKED,
     }
 
 
@@ -353,8 +356,17 @@ CONFIRM_DESCRIPTION = ("fix_flow", "step", "confirm", "description")
 @pytest.mark.parametrize(
     ("key", "where", "placeholders"),
     [
-        (ISSUE_UNSUPPORTED_DEVICE, DESCRIPTION, {"installation", "device_type"}),
+        (
+            ISSUE_UNSUPPORTED_DEVICE,
+            DESCRIPTION,
+            {"installation", "device_type", "documentation_url"},
+        ),
         (ISSUE_ENDPOINT_UNREACHABLE, DESCRIPTION, {"installation", "host", "port"}),
+        (
+            ISSUE_CONTROL_LOCKED,
+            DESCRIPTION,
+            {"installation", "documentation_url", "issue_tracker_url"},
+        ),
         (
             ISSUE_MODEL_MISMATCH,
             CONFIRM_DESCRIPTION,
@@ -420,7 +432,10 @@ def test_a_model_fix_shows_what_was_detected_and_every_way_it_can_fail(key):
     }
 
 
-@pytest.mark.parametrize("key", [ISSUE_UNSUPPORTED_DEVICE, ISSUE_ENDPOINT_UNREACHABLE])
+@pytest.mark.parametrize(
+    "key",
+    [ISSUE_UNSUPPORTED_DEVICE, ISSUE_ENDPOINT_UNREACHABLE, ISSUE_CONTROL_LOCKED],
+)
 def test_an_issue_that_cannot_be_fixed_here_has_no_fix_flow(key):
     assert "fix_flow" not in ISSUES[key]
 
@@ -465,6 +480,7 @@ def test_every_refusal_of_the_power_schedule_form_has_its_own_message():
 
     assert set(errors) == {
         ERROR_CONTROL_NOT_ALLOWED,
+        ERROR_MODEL_UNVERIFIED,
         ERROR_FUNCTION_SCHEDULED,
         ERROR_SCHEDULE_IN_USE,
         ERROR_SCHEDULE_NOT_REGISTERED,
@@ -476,6 +492,91 @@ def test_the_power_schedule_names_its_type_and_its_saved_result():
     assert POWER_SCHEDULE["entry_type"]
     assert POWER_SCHEDULE["initiate_flow"]["user"]
     assert POWER_SCHEDULE["abort"]["reconfigure_successful"]
+
+
+REPOSITORY_ROOT = Path(__file__).parents[2]
+DOCUMENTATION_LINK = "{{documentation_url}}/{folder}/user/troubleshooting.md"
+DOCUMENTATION_FOLDERS = {"en": "en-gb"}
+ISSUE_TRACKER_LINK = "{issue_tracker_url}"
+TROUBLESHOOTING_TEXTS = {
+    "config detection failure": ("config", "error", "unsupported_device"),
+    "options detection failure": ("options", "error", "unsupported_device"),
+    "unsupported device repair": ("issues", "unsupported_device", "description"),
+    "locked control repair": ("issues", "control_locked", "description"),
+    "unsupported device refusal": ("exceptions", "unsupported_device", "message"),
+    "unverified model refusal": ("exceptions", "model_unverified", "message"),
+    "schedule refusal": (
+        "config_subentries",
+        "power_schedule",
+        "error",
+        "model_unverified",
+    ),
+}
+LOCK_EXPLANATIONS = {
+    "setup Allow control help": ("config", "step", "user", "data_description"),
+    "setup model confirmation": ("config", "step", "confirm_model", "description"),
+    "setup control confirmation": ("config", "step", "confirm_control", "description"),
+    "Configure Allow control help": ("options", "step", "init", "data_description"),
+    "Configure model confirmation": (
+        "options",
+        "step",
+        "confirm_model",
+        "description",
+    ),
+    "Configure control confirmation": (
+        "options",
+        "step",
+        "confirm_control",
+        "description",
+    ),
+}
+ALL_LANGUAGE_FILES = [TRANSLATIONS_DIRECTORY / "en.json", *OTHER_LANGUAGE_FILES]
+
+
+def _at(node, path):
+    return functools.reduce(lambda child, step: child[step], path, node)
+
+
+@pytest.mark.parametrize("path", ALL_LANGUAGE_FILES, ids=lambda path: path.stem)
+@pytest.mark.parametrize("where", TROUBLESHOOTING_TEXTS.values(), ids=lambda w: w[-1])
+def test_every_unsupported_inverter_text_links_to_its_language_troubleshooting_page(
+    path, where
+):
+    folder = DOCUMENTATION_FOLDERS.get(path.stem, path.stem.lower())
+    text = _at(json.loads(path.read_text(encoding="utf-8")), where)
+
+    assert DOCUMENTATION_LINK.format(folder=folder) in text
+    assert (REPOSITORY_ROOT / "docs" / folder / "user" / "troubleshooting.md").is_file()
+
+
+@pytest.mark.parametrize("path", ALL_LANGUAGE_FILES, ids=lambda path: path.stem)
+def test_the_locked_control_repair_links_to_the_issue_tracker(path):
+    description = _at(
+        json.loads(path.read_text(encoding="utf-8")),
+        TROUBLESHOOTING_TEXTS["locked control repair"],
+    )
+
+    assert ISSUE_TRACKER_LINK in description
+
+
+@pytest.mark.parametrize(
+    "where", LOCK_EXPLANATIONS.values(), ids=list(LOCK_EXPLANATIONS)
+)
+def test_every_lock_explanation_says_the_controls_of_unsupported_inverters_stay_locked(
+    where,
+):
+    node = _at(TRANSLATIONS, where)
+    text = node["allow_control"] if isinstance(node, dict) else node
+
+    assert "stay locked" in text
+    assert "does not write to an inverter it does not support" in text
+
+
+def test_the_locked_control_repair_blames_the_inverter_not_the_setting():
+    description = ISSUES[ISSUE_CONTROL_LOCKED]["description"]
+
+    assert "controls are locked" in description
+    assert "not supported" in description
 
 
 def test_no_two_entities_share_a_display_name():

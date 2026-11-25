@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Optional. Fügt den Entitäts-IDs dieser Installation ein Präfix hinzu, zum Beispiel sensor.saj_house_pv_power statt sensor.saj_pv_power. Verwende es, wenn du mehr als ein SAJ-System hast. Nur Kleinbuchstaben und Ziffern, keine Unterstriche, bis zu 32 Zeichen, und keine zwei Installationen können dasselbe Präfix haben.",
-          "allow_control": "Standardmäßig aus. Wenn aktiviert, können Entitätsänderungen, Schaltflächen und Automatisierungen die Einstellungen des Wechselrichters ändern. Einstellungen, die den Wechselrichter in Betrieb nehmen (Zähler, RS485, Batterieprotokoll, Netzwerk, Wallbox-Anbindung), bleiben schreibgeschützt. Beim Einschalten wirst du um eine Bestätigung gebeten."
+          "allow_control": "Standardmäßig aus. Wenn aktiviert, können Entitätsänderungen, Schaltflächen und Automatisierungen die Einstellungen des Wechselrichters ändern. Einstellungen, die den Wechselrichter in Betrieb nehmen (Zähler, RS485, Batterieprotokoll, Netzwerk, Wallbox-Anbindung), bleiben schreibgeschützt. Beim Einschalten wirst du um eine Bestätigung gebeten. Bei einem Wechselrichter, den SAJ Local nicht unterstützt, erscheinen die Steuerungen, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt."
         }
       },
       "confirm_model": {
         "title": "Modell bestätigen",
-        "description": "Das Gerät meldet den Typ {device_type}, der nicht als {model} erkannt wird, daher konnte es nicht als dieses Modell geprüft werden. Die benötigten Register haben geantwortet, aber die Messwerte können falsch sein, wenn es ein anderes Modell ist. {model} trotzdem verwenden?"
+        "description": "Das Gerät meldet den Typ {device_type}, der nicht als {model} erkannt wird, daher konnte es nicht als dieses Modell geprüft werden. Die benötigten Register haben geantwortet, aber die Messwerte können falsch sein, wenn es ein anderes Modell ist. Seine Steuerungen erscheinen, wenn du Steuerung zulassen einschaltest, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt. {model} trotzdem verwenden?"
       },
       "confirm_control": {
         "title": "Bestätigen, dass die Steuerung zugelassen ist",
-        "description": "Bei zugelassener Steuerung ändern Entitätsänderungen und Automatisierungen die Einstellungen deines Wechselrichters. Eine falsche Einstellung kann den Wechselrichter anhalten, ändern, wie er Batterie oder Netz nutzt, oder dich Geld kosten.\n\nDas Aktivieren von EMS-Funktionen schaltet den Rückstromschutz des Wechselrichters ab.\n\nWenn Home Assistant anhält oder diese Installation neu geladen wird, versucht Home Assistant, die Funktionen auszuschalten, die du von Home Assistant aus eingeschaltet hast. Das geschieht nach bestem Bemühen, ohne Garantie. Wenn der Wechselrichter nicht erreichbar ist oder Home Assistant abrupt anhält, können die Funktionen eingeschaltet bleiben. Der eigene EMS-Timeout des Wechselrichters kann sie dann beenden, hat sich aber nicht als zuverlässig erwiesen.\n\nDas Zulassen der Steuerung aktiviert außerdem bis zu {count} Steuerungsentitäten dieses Systems, etwa Zeitfenster und Batteriegrenzwerte, damit sie auf Dashboards angezeigt und geändert werden können. Das Lesen dieser Entitäten erhöht die Last von {before} auf bis zu {after} von {budget} Anfragen pro Minute. Die Entitäten erscheinen etwa 30 Sekunden nach dem Speichern. Warte, bis sie erscheinen, bevor du etwas änderst: Das System wird beim Erscheinen noch einmal neu geladen, und das Neuladen schaltet jede Funktion der Leistungssteuerung aus, die vorher eingeschaltet wurde.\n\nSteuerung zulassen?",
+        "description": "Bei zugelassener Steuerung ändern Entitätsänderungen und Automatisierungen die Einstellungen deines Wechselrichters. Eine falsche Einstellung kann den Wechselrichter anhalten, ändern, wie er Batterie oder Netz nutzt, oder dich Geld kosten.\n\nDas Aktivieren von EMS-Funktionen schaltet den Rückstromschutz des Wechselrichters ab.\n\nWenn Home Assistant anhält oder diese Installation neu geladen wird, versucht Home Assistant, die Funktionen auszuschalten, die du von Home Assistant aus eingeschaltet hast. Das geschieht nach bestem Bemühen, ohne Garantie. Wenn der Wechselrichter nicht erreichbar ist oder Home Assistant abrupt anhält, können die Funktionen eingeschaltet bleiben. Der eigene EMS-Timeout des Wechselrichters kann sie dann beenden, hat sich aber nicht als zuverlässig erwiesen.\n\nDas Zulassen der Steuerung aktiviert außerdem bis zu {count} Steuerungsentitäten dieses Systems, etwa Zeitfenster und Batteriegrenzwerte, damit sie auf Dashboards angezeigt und geändert werden können. Das Lesen dieser Entitäten erhöht die Last von {before} auf bis zu {after} von {budget} Anfragen pro Minute. Die Entitäten erscheinen etwa 30 Sekunden nach dem Speichern. Warte, bis sie erscheinen, bevor du etwas änderst: Das System wird beim Erscheinen noch einmal neu geladen, und das Neuladen schaltet jede Funktion der Leistungssteuerung aus, die vorher eingeschaltet wurde.\n\nBei einem Wechselrichter, den SAJ Local nicht unterstützt, erscheinen die Steuerungen, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt.\n\nSteuerung zulassen?",
         "data": {
           "ems_heartbeat": "EMS-Heartbeat (Sekunden)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Gib einen Hostnamen oder eine IP-Adresse ein.",
       "invalid_unit_id": "Gib eine ganzzahlige Unit-ID von 1 bis 247 ein.",
       "cannot_connect": "Der Wechselrichter konnte nicht verbunden oder gelesen werden. Prüfe den Endpunkt und versuche es erneut.",
-      "unsupported_device": "Das Gerät meldet den Typ {device_type}, der nicht automatisch erkannt wird. Wähle das Modell manuell.",
+      "unsupported_device": "Das Gerät meldet den Typ {device_type}, daher wird der Wechselrichter nicht unterstützt und wurde nicht automatisch erkannt. Wähle das Modell manuell, um ihn ohne Steuerung auszulesen, oder sieh nach, was als Nächstes zu tun ist: {documentation_url}/de/user/troubleshooting.md",
       "invalid_device_data": "Der Wechselrichter hat ungültige Identitäts- oder Messdaten geliefert.",
       "timeout": "Der Wechselrichter hat nicht rechtzeitig geantwortet. Prüfe den Endpunkt und versuche es erneut.",
       "read_rejected": "Der Wechselrichter hat das Lesen eines benötigten Registers abgelehnt. Prüfe, ob dies ein unterstütztes SAJ-Gerät und Modell ist.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Optional. Fügt den Entitäts-IDs dieser Installation ein Präfix hinzu, zum Beispiel sensor.saj_house_pv_power statt sensor.saj_pv_power. Verwende es, wenn du mehr als ein SAJ-System hast. Nur Kleinbuchstaben und Ziffern, keine Unterstriche, bis zu 32 Zeichen, und keine zwei Installationen können dasselbe Präfix haben. Eine Änderung benennt die Entitäten dieser Installation nach deiner Bestätigung um.",
-          "allow_control": "Standardmäßig aus. Wenn aktiviert, können Entitätsänderungen, Schaltflächen und Automatisierungen die Einstellungen des Wechselrichters ändern. Einstellungen, die den Wechselrichter in Betrieb nehmen (Zähler, RS485, Batterieprotokoll, Netzwerk, Wallbox-Anbindung), bleiben schreibgeschützt. Beim Einschalten wirst du um eine Bestätigung gebeten.",
+          "allow_control": "Standardmäßig aus. Wenn aktiviert, können Entitätsänderungen, Schaltflächen und Automatisierungen die Einstellungen des Wechselrichters ändern. Einstellungen, die den Wechselrichter in Betrieb nehmen (Zähler, RS485, Batterieprotokoll, Netzwerk, Wallbox-Anbindung), bleiben schreibgeschützt. Beim Einschalten wirst du um eine Bestätigung gebeten. Bei einem Wechselrichter, den SAJ Local nicht unterstützt, erscheinen die Steuerungen, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt.",
           "ems_heartbeat": "Wie oft die Ziele der EMS-Funktionen, die du von Home Assistant aus einschaltest, und die EMS-Grenzwerte gelesen werden, um sie aktiv zu halten, von 30 bis 3600 Sekunden. Der EMS-Timeout des Wechselrichters muss länger sein. Wird nur für Modelle mit EMS angezeigt."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Modell bestätigen",
-        "description": "Das Gerät meldet den Typ {device_type}, der nicht als {model} erkannt wird, daher konnte es nicht als dieses Modell geprüft werden. Die benötigten Register haben geantwortet, aber die Messwerte können falsch sein, wenn es ein anderes Modell ist. {model} trotzdem verwenden?"
+        "description": "Das Gerät meldet den Typ {device_type}, der nicht als {model} erkannt wird, daher konnte es nicht als dieses Modell geprüft werden. Die benötigten Register haben geantwortet, aber die Messwerte können falsch sein, wenn es ein anderes Modell ist. Seine Steuerungen erscheinen, wenn du Steuerung zulassen einschaltest, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt. {model} trotzdem verwenden?"
       },
       "confirm_prefix": {
         "title": "Änderung der Entitäts-IDs bestätigen",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Bestätigen, dass die Steuerung zugelassen ist",
-        "description": "Bei zugelassener Steuerung ändern Entitätsänderungen und Automatisierungen die Einstellungen deines Wechselrichters. Eine falsche Einstellung kann den Wechselrichter anhalten, ändern, wie er Batterie oder Netz nutzt, oder dich Geld kosten.\n\nDas Aktivieren von EMS-Funktionen schaltet den Rückstromschutz des Wechselrichters ab.\n\nWenn Home Assistant anhält oder diese Installation neu geladen wird, versucht Home Assistant, die Funktionen auszuschalten, die du von Home Assistant aus eingeschaltet hast. Das geschieht nach bestem Bemühen, ohne Garantie. Wenn der Wechselrichter nicht erreichbar ist oder Home Assistant abrupt anhält, können die Funktionen eingeschaltet bleiben. Der eigene EMS-Timeout des Wechselrichters kann sie dann beenden, hat sich aber nicht als zuverlässig erwiesen.\n\nDas Zulassen der Steuerung aktiviert außerdem {count} Steuerungsentitäten dieses Systems, etwa Zeitfenster und Batteriegrenzwerte, damit sie auf Dashboards angezeigt und geändert werden können. Das Lesen dieser Entitäten erhöht die Last von {before} auf {after} von {budget} Anfragen pro Minute. Die Entitäten erscheinen etwa 30 Sekunden nach dem Speichern. Warte, bis sie erscheinen, bevor du etwas änderst: Das System wird beim Erscheinen noch einmal neu geladen, und das Neuladen schaltet jede Funktion der Leistungssteuerung aus, die vorher eingeschaltet wurde.\n\nSteuerung zulassen?"
+        "description": "Bei zugelassener Steuerung ändern Entitätsänderungen und Automatisierungen die Einstellungen deines Wechselrichters. Eine falsche Einstellung kann den Wechselrichter anhalten, ändern, wie er Batterie oder Netz nutzt, oder dich Geld kosten.\n\nDas Aktivieren von EMS-Funktionen schaltet den Rückstromschutz des Wechselrichters ab.\n\nWenn Home Assistant anhält oder diese Installation neu geladen wird, versucht Home Assistant, die Funktionen auszuschalten, die du von Home Assistant aus eingeschaltet hast. Das geschieht nach bestem Bemühen, ohne Garantie. Wenn der Wechselrichter nicht erreichbar ist oder Home Assistant abrupt anhält, können die Funktionen eingeschaltet bleiben. Der eigene EMS-Timeout des Wechselrichters kann sie dann beenden, hat sich aber nicht als zuverlässig erwiesen.\n\nDas Zulassen der Steuerung aktiviert außerdem {count} Steuerungsentitäten dieses Systems, etwa Zeitfenster und Batteriegrenzwerte, damit sie auf Dashboards angezeigt und geändert werden können. Das Lesen dieser Entitäten erhöht die Last von {before} auf {after} von {budget} Anfragen pro Minute. Die Entitäten erscheinen etwa 30 Sekunden nach dem Speichern. Warte, bis sie erscheinen, bevor du etwas änderst: Das System wird beim Erscheinen noch einmal neu geladen, und das Neuladen schaltet jede Funktion der Leistungssteuerung aus, die vorher eingeschaltet wurde.\n\nBei einem Wechselrichter, den SAJ Local nicht unterstützt, erscheinen die Steuerungen, bleiben aber gesperrt, weil SAJ Local nicht auf einen nicht unterstützten Wechselrichter schreibt.\n\nSteuerung zulassen?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Gib einen gültigen Port und eine gültige Unit-ID ein.",
       "invalid_scan_interval": "Gib ein ganzzahliges Abfrageintervall von mindestens 10 Sekunden ein.",
       "cannot_connect": "Der Wechselrichter konnte nicht verbunden oder gelesen werden. Prüfe den Endpunkt und versuche es erneut.",
-      "unsupported_device": "Das Gerät meldet den Typ {device_type}, der nicht automatisch erkannt wird. Wähle das Modell manuell.",
+      "unsupported_device": "Das Gerät meldet den Typ {device_type}, daher wird der Wechselrichter nicht unterstützt und wurde nicht automatisch erkannt. Wähle das Modell manuell, um ihn ohne Steuerung auszulesen, oder sieh nach, was als Nächstes zu tun ist: {documentation_url}/de/user/troubleshooting.md",
       "invalid_device_data": "Der Wechselrichter hat ungültige Identitäts- oder Messdaten geliefert.",
       "timeout": "Der Wechselrichter hat nicht rechtzeitig geantwortet. Prüfe den Endpunkt und versuche es erneut.",
       "read_rejected": "Der Wechselrichter hat das Lesen eines benötigten Registers abgelehnt. Prüfe, ob dies ein unterstütztes SAJ-Gerät und Modell ist.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Steuerung zulassen ist aus, daher könnte ein Zeitplan nichts bewirken. Schalte zuerst Steuerung zulassen in Konfigurieren ein.",
+        "model_unverified": "Der Wechselrichter wird nicht unterstützt, daher sind seine Steuerungen gesperrt und ein Zeitplan könnte nichts bewirken. Sieh nach, was als Nächstes zu tun ist: {documentation_url}/de/user/troubleshooting.md",
         "function_already_scheduled": "Diese Funktion folgt in diesem System bereits einem Zeitplan.",
         "schedule_in_use": "Dieser Zeitplan-Helfer wird bereits von einem anderen Zeitplan der Leistungssteuerung dieses Systems verwendet.",
         "schedule_not_registered": "Dieser Zeitplan-Helfer hat keinen Eintrag in der Entitätsregistrierung, daher könnte der Zeitplan der Leistungssteuerung einer Umbenennung des Helfers nicht folgen. Wähle einen Zeitplan-Helfer, der in der Oberfläche erstellt wurde."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} erreicht ein nicht erkanntes Gerät",
-      "description": "Das Gerät unter der Adresse von {installation} meldet den Typ {device_type}, der kein erkanntes Modell ist. Es wurde nicht geladen. In Konfigurieren kann ein Modell gewählt werden, das dann ungeprüft verwendet wird."
+      "description": "Das Gerät unter der Adresse von {installation} meldet den Typ {device_type}, daher wird der Wechselrichter nicht unterstützt. Er wurde nicht geladen. Wähle in Konfigurieren ein Modell, um den Wechselrichter ungeprüft zu verwenden: Seine Messwerte erscheinen, aber SAJ Local schreibt nie darauf. Siehe [was als Nächstes zu tun ist]({documentation_url}/de/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} hat gesperrte Steuerungen",
+      "description": "Steuerung zulassen ist für {installation} eingeschaltet, aber der Wechselrichter wird nicht unterstützt. Seine Steuerungen sind daher gesperrt, und SAJ Local schreibt nie darauf. Lies [was als Nächstes zu tun ist]({documentation_url}/de/user/troubleshooting.md) und melde den Wechselrichter im [Issue-Tracker]({issue_tracker_url}). Diese Reparatur verschwindet, wenn Steuerung zulassen ausgeschaltet ist oder der Wechselrichter unterstützt wird."
     },
     "registers_refused": {
       "title": "{installation} hat Messwerte, die der Wechselrichter verweigert",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "Das angeschlossene Gerät meldet den Typ {device_type}, der nicht erkannt wird. Wähle das Modell in Konfigurieren."
+      "message": "Das angeschlossene Gerät meldet den Typ {device_type}, daher wird der Wechselrichter nicht unterstützt. Wähle das Modell in Konfigurieren, um ihn ohne Steuerung auszulesen, oder sieh nach, was als Nächstes zu tun ist: {documentation_url}/de/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "Der Wechselrichter hat ungültige Identitäts- oder Messdaten geliefert."
@@ -3219,7 +3224,7 @@
       "message": "Die Steuerung ist für diese Installation nicht aktiviert, daher wurde der Wechselrichter nicht geändert. Um Änderungen zuzulassen, öffne Einstellungen, Geräte & Dienste, SAJ Local, Konfigurieren und schalte Steuerung zulassen ein."
     },
     "model_unverified": {
-      "message": "Das Modell dieses Wechselrichters konnte nicht geprüft werden, daher können seine Einstellungen nicht geändert werden. Der Wechselrichter wurde nicht geändert."
+      "message": "Dieser Wechselrichter wird nicht unterstützt, daher schreibt SAJ Local nicht darauf und seine Einstellungen können nicht geändert werden. Der Wechselrichter wurde nicht geändert. Sieh nach, was als Nächstes zu tun ist: {documentation_url}/de/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} ist eine Inbetriebnahme-Einstellung und kann nicht von Home Assistant aus geändert werden. Der Wechselrichter wurde nicht geändert."

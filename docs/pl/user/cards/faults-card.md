@@ -10,7 +10,7 @@ Strona Karta usterek wyjaśnia kartę usterek, która wymienia aktywne usterki k
 
 - Usterki są pogrupowane według falownika, baterii i ładowarki EV, a każda aktywna usterka pokazuje, jak dawno się zaczęła. Usterki i ostrzeżenia modułów baterii są w grupie baterii.
 - Nierozpoznana usterka mówi, by szukać rejestru i bitu w [pobranej diagnostyce](../troubleshooting.md#pobierz-diagnostykę).
-- Przycisk Wyczyść usterkę leży pod aktywnymi usterkami falownika. Przycisk wysyła polecenie Wyczyść bieżącą usterkę. Gdy sterowanie nie jest dozwolone dla systemu, przycisk jest wyłączony, a kłódka prowadzi do ustawień integracji. Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
+- Przycisk Wyczyść usterkę leży pod aktywnymi usterkami falownika. Przycisk wysyła polecenie Wyczyść bieżącą usterkę. Gdy sterowanie nie jest dozwolone dla systemu, przycisk jest wyłączony, a kłódka prowadzi do ustawień integracji. Gdy kłódka jest, ponieważ falownik nie jest obsługiwany, kłódka to mówi i prowadzi zamiast tego do [rozwiązywania problemów](../troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane). Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
 - Przy włączonym Pokaż grupy bez usterek, co jest domyślne, grupa bez aktywnej usterki pokazuje się jako czysta, jak na zrzucie ekranu. Przy wyłączonej opcji karta pokazuje tylko grupy z aktywną usterką.
 
 System bez baterii lub ładowarki EV nie ma usterek do pokazania dla brakującego wyposażenia, więc karta nie rysuje grupy tego wyposażenia.

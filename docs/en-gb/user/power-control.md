@@ -4,7 +4,7 @@ en | [de](../../de/user/power-control.md) | [nl](../../nl/user/power-control.md)
 
 The Power control page explains how to hold the battery, the grid connection point or the inverter at a set power, by hand or with a Home Assistant schedule. The full list is in the [Power control](../../../custom_components/saj_local/docs/features.md#power-control) section of the integration feature list. The switches and targets are in the [entities the integration adds](entities/added-by-the-integration.md) in the entity reference.
 
-Power control works in one way on every model that offers a function. Power control does nothing while [Allow control](changing-settings.md#allow-control) is off or the model is unverified.
+Power control works in one way on every model that offers a function. Power control does nothing while [Allow control](changing-settings.md#allow-control) is off or the model is unverified. On an unsupported inverter, the switches and targets appear but stay locked, see [troubleshooting](troubleshooting.md#allow-control-is-on-but-control-is-locked).
 
 | Function | What the function holds at the set power | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ A block of the schedule helper can carry the additional data `power`, in whole w
 
 - Each function follows one schedule, and a schedule helper drives one function of a system.
 - The schedule follows a rename of the helper. A helper that is not in the entity registry is refused, so choose a helper that you created in the interface.
-- SAJ Local refuses a schedule while Allow control is off.
+- SAJ Local refuses a schedule while Control allowed is off. That includes an unsupported inverter with Allow control on, because a schedule on a locked system never runs. The message names the reason.
 - Change or remove a schedule from the integration page. The system reloads when you do.
 
 ### What a schedule does

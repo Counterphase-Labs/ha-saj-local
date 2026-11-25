@@ -13,7 +13,7 @@ The Schedule cards page explains the three schedule cards. Each card shows and e
 - A slot that is switched off is an outline in the colour of the slot, with no fill. A bar of a slot that is switched on hides the part of an outline that it crosses. Where two or more slots that are switched on overlap on a day, the timeline draws the overlap as stripes in the colours of the overlapping slots. A slot that is switched off makes no overlap. Tap an overlap to open the overlapping slot with the lowest slot number.
 - An open slot has an editor for the start, the end, power, days and the other settings of the slot.
 - A slot appears only when every entity of the slot is enabled, and the card counts the slots that the card leaves out. Switching on [Allow control](../changing-settings.md#the-control-set) enables the entities of the slots.
-- While control is not allowed for the system, every control on the card is disabled and a lock links to the settings of the integration. See [Allow control](../changing-settings.md#allow-control).
+- While control is not allowed for the system, every control on the card is disabled and a lock links to the settings of the integration. When the lock is because the inverter is not supported, the lock says so and links to [troubleshooting](../troubleshooting.md#allow-control-is-on-but-control-is-locked) instead. See [Allow control](../changing-settings.md#allow-control).
 
 The day buttons of a slot are the buttons of the [weekdays tile card feature](weekdays-feature.md).
 

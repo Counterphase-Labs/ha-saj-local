@@ -52,4 +52,4 @@ async def is_healthy(*, scenario: Scenario) -> bool:
         )
     except OSError, asyncio.IncompleteReadError, TimeoutError:
         return False
-    return found == scenario.device.model.device_type
+    return found == scenario.device.device_type

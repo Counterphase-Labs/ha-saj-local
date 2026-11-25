@@ -107,6 +107,16 @@ async def test_the_device_is_healthy_when_it_reports_the_scenarios_model(
     assert await is_healthy(scenario=make_scenario(model=model)) is healthy
 
 
+@pytest.mark.parametrize(("reported", "healthy"), [(0x1999, True), (0x1610, False)])
+async def test_the_device_is_healthy_when_it_reports_the_device_type_the_scenario_sets(
+    connection, reported, healthy
+):
+    connection["data"] = device_type_response(value=reported)
+    scenario = make_scenario(model="hs3", device={"device_type": 0x1999})
+
+    assert await is_healthy(scenario=scenario) is healthy
+
+
 async def test_a_wrong_pdu_is_unhealthy(connection):
     connection["data"] = response(pdu=bytes([0x83, 0x02]))
 

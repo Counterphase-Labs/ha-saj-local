@@ -27,6 +27,7 @@ Het bestand bevat:
 - de openstaande reparaties, en hoe lang de omvormer al faalt;
 - de functies van vermogensregeling, welke draait, welke SAJ Local bezit en de actie die voor elk schema openstaat;
 - een momentopname van de ruwe woorden van elk register dat SAJ Local heeft gelezen sinds het systeem laadde, met de leeftijd van elk, zodat een onderhouder een meting kan toetsen aan het echte apparaat;
+- de identiteitsregisters `0x8F0D` tot en met `0x8F1C`, die SAJ Local elke keer dat het systeem laadt één keer leest, ook als de entiteiten zijn uitgeschakeld. De versies staan er volledig in, en de productcode is gemaskeerd tot de laatste drie tekens. Een geweigerde of onbeantwoorde uitlezing staat bij de mislukte verzoeken;
 - elk verzoek dat geen bruikbaar antwoord kreeg, met de reden. Een verzoek dat een time-out kreeg ziet er anders uit dan een verzoek dat de omvormer weigerde, en het verschil doet ertoe wanneer een andere client de verbinding van de omvormer vasthoudt. Elke geweigerde entiteit, elk mislukt verzoek en elke regel van het debuglogboek noemt de Modbus-functie van het verzoek.
 
 De momentopname voegt geen verzoek aan de omvormer toe. De momentopname begint leeg elke keer dat het systeem laadt.
@@ -50,12 +51,30 @@ Diagnose en logboeken bevatten nooit de host, poort, het unit-ID, het volledige 
 | Wat u ziet | Wat u controleert |
 | --- | --- |
 | De installatie mislukt zonder verbinding of zonder antwoord | De host, de poort en het unit-ID. Zorg dat geen andere Modbus-client de verbinding van de omvormer vasthoudt. |
-| De installatie zegt dat het apparaat niet wordt herkend | Kies het model met de hand. Zie [aan de slag](getting-started.md#wanneer-de-omvormer-niet-wordt-herkend). |
+| De installatie zegt dat de omvormer niet wordt ondersteund | Kies het model met de hand om de omvormer zonder bediening uit te lezen, en meld de omvormer. Zie [aan de slag](getting-started.md#wanneer-de-omvormer-niet-wordt-herkend). |
 | Een instelling weigert een wijziging | Bediening toestaan staat uit, het model is niet geverifieerd of de instelling is een instelling voor ingebruikname. De melding zegt welke. Zie [instellingen wijzigen](changing-settings.md). |
+| Bediening toestaan staat aan, maar de bediening is vergrendeld | De omvormer wordt niet ondersteund. Zie [het onderstaande onderdeel](#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld). |
 | Uitlezingen verlopen langzamer dan het interval dat u instelde | De belasting ligt boven de limiet van 40 verzoeken per minuut. Zie [polling](polling.md#de-verzoekbelasting). |
 | Een entiteit die u hebt ingeschakeld heeft nog geen waarde | Home Assistant herlaadt het systeem ongeveer 30 seconden nadat u een entiteit inschakelt, en de entiteit wordt vanaf de volgende uitlezing gelezen. |
 | Entiteits-ID's kregen een nummer | De ID die de entiteit wilde was al vergeven. Zie [entiteiten en het voorvoegsel](entities-and-prefix.md#het-voorvoegsel). |
 | Entiteiten ontbreken | De apparatuur wordt niet gedetecteerd of is ingesteld op Niet geïnstalleerd. Zie [optionele apparatuur](optional-equipment.md). |
+
+## Bediening toestaan staat aan, maar de bediening is vergrendeld
+
+De bediening is vergrendeld omdat de omvormer niet wordt ondersteund. SAJ Local schrijft nooit naar een omvormer die SAJ Local niet ondersteunt, dus geen instelling heft de vergrendeling op.
+
+Wat u ziet:
+
+- De bedieningselementen verschijnen, maar elk bedieningselement is vergrendeld.
+- De sensor Bediening toegestaan staat uit, en het kenmerk `reason` is `model_unverified`. De andere waarden zijn `allowed` en `control_off`.
+- De kaarten zeggen dat de bediening is vergrendeld omdat de omvormer niet wordt ondersteund, en verwijzen naar deze pagina in plaats van naar de instellingen.
+- Een reparatie zegt dat de bediening is vergrendeld. SAJ Local wist de reparatie wanneer Bediening toestaan uit staat of de omvormer wordt ondersteund.
+
+Wat u kunt doen:
+
+1. Open de [issue tracker](https://github.com/Counterphase-Labs/ha-saj-local/issues).
+2. Geef het apparaattype dat de omvormer meldt en het typeplaatje van de omvormer op. De [diagnosedownload](#diagnose-downloaden) bevat het apparaattype.
+3. Wacht op ondersteuning voor de omvormer. Uitlezen werkt intussen.
 
 ## Hulp en feedback
 

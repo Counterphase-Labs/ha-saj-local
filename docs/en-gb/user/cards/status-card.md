@@ -12,7 +12,7 @@ The Status card page explains the status card, which sums up a system in one pla
 - The battery state of charge, the inverter and battery temperatures and off-grid mode.
 - With Show today's energy on, which is the default, the card shows today's solar, load, grid import, grid export, battery charge and battery discharge energy.
 - The number of pieces of equipment with an active fault, or that there are no faults. See [device faults](../faults-and-repairs.md#device-faults).
-- Whether control is allowed for the system. See [Allow control](../changing-settings.md#allow-control).
+- Whether control is allowed for the system. When the controls are locked because the inverter is not supported, the card says Inverter not supported instead of Control off. See [Allow control](../changing-settings.md#allow-control).
 
 ## Differences between the models
 

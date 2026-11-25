@@ -28,14 +28,15 @@ SAJ Local genera un aviso de reparación para una situación en la que puedes ac
 | --- | --- | --- |
 | El sistema tiene configurado un modelo incorrecto | El inversor de la dirección se identifica como un modelo distinto del elegido. | Una corrección adopta el modelo que encontró SAJ Local. Consulta [sustituir el inversor](replacing-the-inverter.md). |
 | El sistema ahora llega a un inversor distinto | El inversor de la dirección tiene otro número de serie. | Una corrección adopta el inversor nuevo. Consulta [sustituir el inversor](replacing-the-inverter.md). |
-| El sistema llega a un dispositivo no reconocido | El tipo de dispositivo no es un modelo reconocido. | Elige el modelo en Configurar. SAJ Local usa entonces el modelo sin verificar. |
+| El sistema llega a un dispositivo no reconocido | El tipo de dispositivo no es un modelo reconocido, así que el inversor no es compatible. | Elige el modelo en Configurar. SAJ Local lee entonces el inversor sin verificar y nunca escribe en él. Informa del tipo de dispositivo, consulta la [solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). |
+| El sistema tiene los controles bloqueados | Permitir control está activado, pero el modelo está sin verificar, así que el inversor no es compatible. | Informa del inversor en el gestor de incidencias, consulta la [solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). El aviso desaparece cuando Permitir control está desactivado o el inversor es compatible. El aviso no tiene solución. |
 | El sistema tiene lecturas que el inversor rechaza | El inversor rechazó las lecturas tres veces seguidas. | Una corrección deshabilita las entidades listadas, así que SAJ Local deja de leerlas. Consulta [proteger el inversor](protecting-the-inverter.md#cuando-el-inversor-rechaza-una-lectura). |
 | El sistema ha dejado de responder | El inversor no ha respondido en 15 minutos. | Comprueba la alimentación, la red y otros clientes Modbus. El aviso desaparece con la primera lectura correcta. |
 | El equipo ya no se detecta | El equipo que SAJ Local detectó antes ya no se detecta. | Comprueba el equipo, o ajusta el equipo a No instalado en Configurar. Consulta el [equipo opcional](optional-equipment.md#cuando-el-equipo-recordado-ya-no-se-detecta). |
 
 ![Un aviso de reparación en Home Assistant que dice que SAJ HS3MOCK000000000003 tiene lecturas que el inversor rechaza](../../images/es/faults-and-repairs-repair-issue.png)
 
-Los tres primeros avisos son los avisos de modelo. Solo uno de los avisos de modelo está abierto para un sistema, y el aviso de que el sistema ha dejado de responder no se genera mientras hay un aviso de modelo abierto.
+Los tres primeros avisos son los avisos de modelo. El aviso de controles bloqueados no es un aviso de modelo, y un sistema puede tenerlo junto con otros avisos. Solo uno de los avisos de modelo está abierto para un sistema, y el aviso de que el sistema ha dejado de responder no se genera mientras hay un aviso de modelo abierto.
 
 Un aviso de reparación desaparece cuando termina la situación que lo causó, o cuando quitas el sistema. El aviso de lecturas rechazadas también desaparece cuando deshabilitas una entidad listada.
 

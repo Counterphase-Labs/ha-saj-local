@@ -13,7 +13,7 @@ Strona Karty harmonogramu wyjaśnia trzy karty harmonogramu. Każda karta pokazu
 - Przedział, który jest wyłączony, to sam obrys w kolorze przedziału, bez wypełnienia. Pasek przedziału, który jest włączony, zasłania część obrysu, którą przecina. Tam, gdzie dwa lub więcej włączonych przedziałów nakłada się w danym dniu, oś czasu rysuje nakładanie jako paski w kolorach nakładających się przedziałów. Wyłączony przedział nie tworzy nakładania. Dotknij nakładania, aby otworzyć nakładający się przedział z najniższym numerem.
 - Otwarty przedział ma edytor początku, końca, mocy, dni i pozostałych ustawień przedziału.
 - Przedział pojawia się tylko wtedy, gdy każda encja przedziału jest włączona, a karta liczy przedziały, które pomija. Włączenie [Zezwól na sterowanie](../changing-settings.md#zestaw-sterowania) włącza encje przedziałów.
-- Gdy sterowanie nie jest dozwolone dla systemu, każdy element sterowania na karcie jest wyłączony, a kłódka prowadzi do ustawień integracji. Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
+- Gdy sterowanie nie jest dozwolone dla systemu, każdy element sterowania na karcie jest wyłączony, a kłódka prowadzi do ustawień integracji. Gdy kłódka jest, ponieważ falownik nie jest obsługiwany, kłódka to mówi i prowadzi zamiast tego do [rozwiązywania problemów](../troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane). Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
 
 Przyciski dni przedziału to przyciski [funkcji kafelka dni tygodnia](weekdays-feature.md).
 

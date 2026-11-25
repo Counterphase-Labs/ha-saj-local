@@ -55,6 +55,7 @@ export const actionsModule = () => ({
     deviceDetailPath: vi.fn((deviceId: string) => `/device/${deviceId}`),
     fireMoreInfo: vi.fn(),
     fireNavigate: vi.fn(),
+    fireOpenUrl: vi.fn(),
 });
 
 export const registrationModule = () => ({
@@ -68,11 +69,18 @@ export const controlElementModule = async () => {
     class ControlElement extends LitElement {
         static properties = {
             hass: { attribute: false },
-            label: { type: String },
-            labelHidden: { type: Boolean },
-            disabled: { type: Boolean },
-            busy: { type: Boolean },
-            error: { type: String },
+            ...Object.fromEntries(
+                ["label", "error", "lockReason"].map((name) => [
+                    name,
+                    { type: String },
+                ]),
+            ),
+            ...Object.fromEntries(
+                ["labelHidden", "disabled", "busy"].map((name) => [
+                    name,
+                    { type: Boolean },
+                ]),
+            ),
         };
 
         declare hass: Hass | undefined;
@@ -81,6 +89,7 @@ export const controlElementModule = async () => {
         declare disabled: boolean;
         declare busy: boolean;
         declare error: string;
+        declare lockReason: string;
         readonly commit = vi.fn();
 
         constructor() {
@@ -90,6 +99,7 @@ export const controlElementModule = async () => {
             this.disabled = false;
             this.busy = false;
             this.error = "";
+            this.lockReason = "";
         }
 
         protected get text(): typeof fakeText {
@@ -226,7 +236,11 @@ export const controlModule = () => ({
         domain: "switch",
         service: on ? "turn_on" : "turn_off",
     })),
-    controlLock: vi.fn(() => ({ locked: false, entity: null })),
+    controlLock: vi.fn(() => ({
+        locked: false,
+        modelUnverified: false,
+        entity: null,
+    })),
     ControlTracker: class {
         constructor(
             readonly host?: unknown,
@@ -314,18 +328,26 @@ export const systemCardModule = async () => {
             ></saj-value-row>`;
         }
 
-        protected renderEmpty(context: { lock: { locked: boolean } }) {
+        protected renderEmpty(context: {
+            lock: { locked: boolean; modelUnverified: boolean };
+        }) {
             const message = this.emptyMessage?.(context);
             return html`<saj-empty-state
                 .locked=${this.hasControls && context.lock.locked}
+                .modelUnverified=${context.lock.modelUnverified}
                 .kind=${this.entityKindKey}
                 .message=${message ?? ""}
             ></saj-empty-state>`;
         }
 
-        protected renderLockedBanner(context: { lock: { locked: boolean } }) {
+        protected renderLockedBanner(context: {
+            lock: { locked: boolean; modelUnverified: boolean };
+        }) {
             return context.lock.locked
-                ? html`<saj-empty-state .locked=${true}></saj-empty-state>`
+                ? html`<saj-empty-state
+                      .locked=${true}
+                      .modelUnverified=${context.lock.modelUnverified}
+                  ></saj-empty-state>`
                 : nothing;
         }
 
@@ -348,7 +370,11 @@ export const systemCardModule = async () => {
             }
             const { entities } = context as { entities: unknown };
             return this.shownEntities(entities).length === 0
-                ? this.renderEmpty(context as { lock: { locked: boolean } })
+                ? this.renderEmpty(
+                      context as {
+                          lock: { locked: boolean; modelUnverified: boolean };
+                      },
+                  )
                 : this.renderBody(context);
         }
     }

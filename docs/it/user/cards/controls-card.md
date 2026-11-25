@@ -21,7 +21,7 @@ La pagina Scheda controlli spiega la scheda controlli, che raccoglie le impostaz
 
 ## Quando il controllo non è consentito
 
-Finché [Consenti controllo](../changing-settings.md#consentire-il-controllo) è disattivato per il sistema, ogni controllo è disabilitato. Un lucchetto sopra i controlli rimanda alle impostazioni dell'integrazione, dove attivi Consenti controllo.
+Finché [Consenti controllo](../changing-settings.md#consentire-il-controllo) è disattivato per il sistema, ogni controllo è disabilitato. Un lucchetto sopra i controlli rimanda alle impostazioni dell'integrazione, dove attivi Consenti controllo. Quando i controlli sono bloccati perché l'inverter non è supportato, il lucchetto lo dice e rimanda invece alla [risoluzione dei problemi](../troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato), perché le impostazioni non risolvono questo blocco.
 
 ![La scheda controlli con un lucchetto che dice che il controllo è disattivato per il sistema, e controlli disabilitati](../../../images/it/cards-controls-card-locked.png)
 

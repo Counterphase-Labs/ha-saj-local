@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Optioneel. Voegt een voorvoegsel toe aan de entiteits-ID's van deze installatie, bijvoorbeeld sensor.saj_house_pv_power in plaats van sensor.saj_pv_power. Gebruik dit als u meer dan één SAJ-systeem hebt. Alleen kleine letters en cijfers, geen underscores, maximaal 32 tekens, en geen twee installaties mogen hetzelfde voorvoegsel delen.",
-          "allow_control": "Standaard uit. Als dit aan staat, kunnen entiteitswijzigingen, knoppen en automatiseringen de instellingen van de omvormer wijzigen. Instellingen die de omvormer in gebruik nemen (meter, RS485, batterijprotocol, netwerk, EV-laderkoppeling) blijven alleen-lezen. U wordt om bevestiging gevraagd wanneer u dit inschakelt."
+          "allow_control": "Standaard uit. Als dit aan staat, kunnen entiteitswijzigingen, knoppen en automatiseringen de instellingen van de omvormer wijzigen. Instellingen die de omvormer in gebruik nemen (meter, RS485, batterijprotocol, netwerk, EV-laderkoppeling) blijven alleen-lezen. U wordt om bevestiging gevraagd wanneer u dit inschakelt. Bij een omvormer die SAJ Local niet ondersteunt, verschijnen de bedieningselementen maar blijven ze vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft."
         }
       },
       "confirm_model": {
         "title": "Model bevestigen",
-        "description": "Het apparaat meldt type {device_type}, dat niet wordt herkend als {model}, dus kon niet als dat model worden geverifieerd. De vereiste registers antwoordden, maar de metingen kunnen onjuist zijn als het een ander model is. {model} toch gebruiken?"
+        "description": "Het apparaat meldt type {device_type}, dat niet wordt herkend als {model}, dus kon niet als dat model worden geverifieerd. De vereiste registers antwoordden, maar de metingen kunnen onjuist zijn als het een ander model is. De bedieningselementen verschijnen wanneer u Bediening toestaan inschakelt, maar blijven vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft. {model} toch gebruiken?"
       },
       "confirm_control": {
         "title": "Bevestig dat bediening is toegestaan",
-        "description": "Als bediening is toegestaan, wijzigen entiteitswijzigingen en automatiseringen de instellingen van uw omvormer. Een verkeerde instelling kan de omvormer laten stoppen, veranderen hoe hij de batterij of het net gebruikt, of u geld kosten.\n\nHet inschakelen van EMS-functies schakelt de terugstroombeveiliging van de omvormer uit.\n\nAls Home Assistant stopt of deze installatie wordt herladen, probeert deze de functies uit te schakelen die u vanuit Home Assistant hebt ingeschakeld. Dit gebeurt naar beste vermogen, zonder garantie. Als de omvormer niet bereikbaar is of Home Assistant abrupt stopt, kunnen ze aan blijven staan. De eigen EMS-time-out van de omvormer kan ze dan beëindigen, maar dit is niet betrouwbaar gebleken.\n\nBediening toestaan schakelt ook maximaal {count} bedieningsentiteiten van dit systeem in, zoals tijdvakken en batterijlimieten, zodat ze op dashboards kunnen worden getoond en gewijzigd. Het uitlezen ervan verhoogt de belasting van {before} naar maximaal {after} van {budget} verzoeken per minuut. De entiteiten verschijnen ongeveer 30 seconden na het opslaan. Wacht tot ze verschijnen voordat u iets wijzigt: het systeem wordt nog één keer herladen wanneer ze verschijnen, en het herladen schakelt elke vermogensregelfunctie uit die daarvoor was ingeschakeld.\n\nBediening toestaan?",
+        "description": "Als bediening is toegestaan, wijzigen entiteitswijzigingen en automatiseringen de instellingen van uw omvormer. Een verkeerde instelling kan de omvormer laten stoppen, veranderen hoe hij de batterij of het net gebruikt, of u geld kosten.\n\nHet inschakelen van EMS-functies schakelt de terugstroombeveiliging van de omvormer uit.\n\nAls Home Assistant stopt of deze installatie wordt herladen, probeert deze de functies uit te schakelen die u vanuit Home Assistant hebt ingeschakeld. Dit gebeurt naar beste vermogen, zonder garantie. Als de omvormer niet bereikbaar is of Home Assistant abrupt stopt, kunnen ze aan blijven staan. De eigen EMS-time-out van de omvormer kan ze dan beëindigen, maar dit is niet betrouwbaar gebleken.\n\nBediening toestaan schakelt ook maximaal {count} bedieningsentiteiten van dit systeem in, zoals tijdvakken en batterijlimieten, zodat ze op dashboards kunnen worden getoond en gewijzigd. Het uitlezen ervan verhoogt de belasting van {before} naar maximaal {after} van {budget} verzoeken per minuut. De entiteiten verschijnen ongeveer 30 seconden na het opslaan. Wacht tot ze verschijnen voordat u iets wijzigt: het systeem wordt nog één keer herladen wanneer ze verschijnen, en het herladen schakelt elke vermogensregelfunctie uit die daarvoor was ingeschakeld.\n\nBij een omvormer die SAJ Local niet ondersteunt, verschijnen de bedieningselementen maar blijven ze vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft.\n\nBediening toestaan?",
         "data": {
           "ems_heartbeat": "EMS-hartslag (seconden)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Voer een hostnaam of IP-adres in.",
       "invalid_unit_id": "Voer een geheel Unit-ID in van 1 tot 247.",
       "cannot_connect": "Kon geen verbinding maken met de omvormer of deze niet uitlezen. Controleer het eindpunt en probeer het opnieuw.",
-      "unsupported_device": "Het apparaat meldt type {device_type}, dat niet automatisch wordt herkend. Kies het model handmatig.",
+      "unsupported_device": "Het apparaat meldt type {device_type}, dus de omvormer wordt niet ondersteund en is niet automatisch herkend. Kies het model handmatig om de omvormer zonder bediening uit te lezen, of bekijk wat u hierna kunt doen: {documentation_url}/nl/user/troubleshooting.md",
       "invalid_device_data": "De omvormer gaf ongeldige identiteits- of telemetriegegevens terug.",
       "timeout": "De omvormer antwoordde niet op tijd. Controleer het eindpunt en probeer het opnieuw.",
       "read_rejected": "De omvormer weigerde het uitlezen van een vereist register. Controleer of dit een ondersteund SAJ-apparaat en model is.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Optioneel. Voegt een voorvoegsel toe aan de entiteits-ID's van deze installatie, bijvoorbeeld sensor.saj_house_pv_power in plaats van sensor.saj_pv_power. Gebruik dit als u meer dan één SAJ-systeem hebt. Alleen kleine letters en cijfers, geen underscores, maximaal 32 tekens, en geen twee installaties mogen hetzelfde voorvoegsel delen. Het wijzigen ervan hernoemt de entiteiten van deze installatie nadat u bevestigt.",
-          "allow_control": "Standaard uit. Als dit aan staat, kunnen entiteitswijzigingen, knoppen en automatiseringen de instellingen van de omvormer wijzigen. Instellingen die de omvormer in gebruik nemen (meter, RS485, batterijprotocol, netwerk, EV-laderkoppeling) blijven alleen-lezen. U wordt om bevestiging gevraagd wanneer u dit inschakelt.",
+          "allow_control": "Standaard uit. Als dit aan staat, kunnen entiteitswijzigingen, knoppen en automatiseringen de instellingen van de omvormer wijzigen. Instellingen die de omvormer in gebruik nemen (meter, RS485, batterijprotocol, netwerk, EV-laderkoppeling) blijven alleen-lezen. U wordt om bevestiging gevraagd wanneer u dit inschakelt. Bij een omvormer die SAJ Local niet ondersteunt, verschijnen de bedieningselementen maar blijven ze vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft.",
           "ems_heartbeat": "Hoe vaak de doelen van de EMS-functies die u vanuit Home Assistant inschakelt, en de EMS-limieten, worden uitgelezen om ze actief te houden, van 30 tot 3600 seconden. De EMS-time-out van de omvormer moet langer zijn dan dit. Alleen getoond voor modellen met EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Model bevestigen",
-        "description": "Het apparaat meldt type {device_type}, dat niet wordt herkend als {model}, dus kon niet als dat model worden geverifieerd. De vereiste registers antwoordden, maar de metingen kunnen onjuist zijn als het een ander model is. {model} toch gebruiken?"
+        "description": "Het apparaat meldt type {device_type}, dat niet wordt herkend als {model}, dus kon niet als dat model worden geverifieerd. De vereiste registers antwoordden, maar de metingen kunnen onjuist zijn als het een ander model is. De bedieningselementen verschijnen wanneer u Bediening toestaan inschakelt, maar blijven vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft. {model} toch gebruiken?"
       },
       "confirm_prefix": {
         "title": "Wijziging van entiteits-ID bevestigen",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Bevestig dat bediening is toegestaan",
-        "description": "Als bediening is toegestaan, wijzigen entiteitswijzigingen en automatiseringen de instellingen van uw omvormer. Een verkeerde instelling kan de omvormer laten stoppen, veranderen hoe hij de batterij of het net gebruikt, of u geld kosten.\n\nHet inschakelen van EMS-functies schakelt de terugstroombeveiliging van de omvormer uit.\n\nAls Home Assistant stopt of deze installatie wordt herladen, probeert deze de functies uit te schakelen die u vanuit Home Assistant hebt ingeschakeld. Dit gebeurt naar beste vermogen, zonder garantie. Als de omvormer niet bereikbaar is of Home Assistant abrupt stopt, kunnen ze aan blijven staan. De eigen EMS-time-out van de omvormer kan ze dan beëindigen, maar dit is niet betrouwbaar gebleken.\n\nBediening toestaan schakelt ook {count} bedieningsentiteiten van dit systeem in, zoals tijdvakken en batterijlimieten, zodat ze op dashboards kunnen worden getoond en gewijzigd. Het uitlezen ervan verhoogt de belasting van {before} naar {after} van {budget} verzoeken per minuut. De entiteiten verschijnen ongeveer 30 seconden na het opslaan. Wacht tot ze verschijnen voordat u iets wijzigt: het systeem wordt nog één keer herladen wanneer ze verschijnen, en het herladen schakelt elke vermogensregelfunctie uit die daarvoor was ingeschakeld.\n\nBediening toestaan?"
+        "description": "Als bediening is toegestaan, wijzigen entiteitswijzigingen en automatiseringen de instellingen van uw omvormer. Een verkeerde instelling kan de omvormer laten stoppen, veranderen hoe hij de batterij of het net gebruikt, of u geld kosten.\n\nHet inschakelen van EMS-functies schakelt de terugstroombeveiliging van de omvormer uit.\n\nAls Home Assistant stopt of deze installatie wordt herladen, probeert deze de functies uit te schakelen die u vanuit Home Assistant hebt ingeschakeld. Dit gebeurt naar beste vermogen, zonder garantie. Als de omvormer niet bereikbaar is of Home Assistant abrupt stopt, kunnen ze aan blijven staan. De eigen EMS-time-out van de omvormer kan ze dan beëindigen, maar dit is niet betrouwbaar gebleken.\n\nBediening toestaan schakelt ook {count} bedieningsentiteiten van dit systeem in, zoals tijdvakken en batterijlimieten, zodat ze op dashboards kunnen worden getoond en gewijzigd. Het uitlezen ervan verhoogt de belasting van {before} naar {after} van {budget} verzoeken per minuut. De entiteiten verschijnen ongeveer 30 seconden na het opslaan. Wacht tot ze verschijnen voordat u iets wijzigt: het systeem wordt nog één keer herladen wanneer ze verschijnen, en het herladen schakelt elke vermogensregelfunctie uit die daarvoor was ingeschakeld.\n\nBij een omvormer die SAJ Local niet ondersteunt, verschijnen de bedieningselementen maar blijven ze vergrendeld, omdat SAJ Local niet naar een niet-ondersteunde omvormer schrijft.\n\nBediening toestaan?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Voer een geldige poort en een geldig Unit-ID in.",
       "invalid_scan_interval": "Voer een geheel pollinginterval in van minimaal 10 seconden.",
       "cannot_connect": "Kon geen verbinding maken met de omvormer of deze niet uitlezen. Controleer het eindpunt en probeer het opnieuw.",
-      "unsupported_device": "Het apparaat meldt type {device_type}, dat niet automatisch wordt herkend. Kies het model handmatig.",
+      "unsupported_device": "Het apparaat meldt type {device_type}, dus de omvormer wordt niet ondersteund en is niet automatisch herkend. Kies het model handmatig om de omvormer zonder bediening uit te lezen, of bekijk wat u hierna kunt doen: {documentation_url}/nl/user/troubleshooting.md",
       "invalid_device_data": "De omvormer gaf ongeldige identiteits- of telemetriegegevens terug.",
       "timeout": "De omvormer antwoordde niet op tijd. Controleer het eindpunt en probeer het opnieuw.",
       "read_rejected": "De omvormer weigerde het uitlezen van een vereist register. Controleer of dit een ondersteund SAJ-apparaat en model is.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Bediening toestaan staat uit, dus een schema zou niets kunnen doen. Schakel eerst Bediening toestaan in bij Configureren.",
+        "model_unverified": "De omvormer wordt niet ondersteund, dus de bedieningselementen zijn vergrendeld en een schema zou niets kunnen doen. Bekijk wat u hierna kunt doen: {documentation_url}/nl/user/troubleshooting.md",
         "function_already_scheduled": "Deze functie volgt al een schema in dit systeem.",
         "schedule_in_use": "Deze schemahelper wordt al gebruikt door een ander schema voor vermogensregeling van dit systeem.",
         "schedule_not_registered": "Deze schemahelper heeft geen vermelding in het entiteitenregister, dus het schema voor vermogensregeling kon een hernoeming van de helper niet volgen. Kies een schemahelper die in de interface is aangemaakt."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} bereikt een niet-herkend apparaat",
-      "description": "Het apparaat op het adres van {installation} meldt type {device_type}, dat geen herkend model is. Het is niet geladen. Bij Configureren kan een model worden gekozen, dat dan niet geverifieerd wordt gebruikt."
+      "description": "Het apparaat op het adres van {installation} meldt type {device_type}, dus de omvormer wordt niet ondersteund. Hij is niet geladen. Kies bij Configureren een model om de omvormer niet-geverifieerd te gebruiken: de metingen verschijnen, maar SAJ Local schrijft er nooit naar. Zie [wat u hierna kunt doen]({documentation_url}/nl/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} heeft vergrendelde bedieningselementen",
+      "description": "Bediening toestaan staat aan voor {installation}, maar de omvormer wordt niet ondersteund, dus de bedieningselementen zijn vergrendeld en SAJ Local schrijft er nooit naar. Lees [wat u hierna kunt doen]({documentation_url}/nl/user/troubleshooting.md) en meld de omvormer op de [issue tracker]({issue_tracker_url}). Deze reparatie verdwijnt wanneer Bediening toestaan uit staat of de omvormer wordt ondersteund."
     },
     "registers_refused": {
       "title": "{installation} heeft metingen die de omvormer weigert",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "Het aangesloten apparaat meldt type {device_type}, dat niet wordt herkend. Kies het model bij Configureren."
+      "message": "Het aangesloten apparaat meldt type {device_type}, dus de omvormer wordt niet ondersteund. Kies het model bij Configureren om de omvormer zonder bediening uit te lezen, of bekijk wat u hierna kunt doen: {documentation_url}/nl/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "De omvormer gaf ongeldige identiteits- of telemetriegegevens terug."
@@ -3219,7 +3224,7 @@
       "message": "Bediening is niet ingeschakeld voor deze installatie, dus de omvormer is niet gewijzigd. Om wijzigingen toe te staan, opent u Instellingen, Apparaten & services, SAJ Local, Configureren en schakelt u Bediening toestaan in."
     },
     "model_unverified": {
-      "message": "Het model van deze omvormer kon niet worden geverifieerd, dus de instellingen kunnen niet worden gewijzigd. De omvormer is niet gewijzigd."
+      "message": "Deze omvormer wordt niet ondersteund, dus SAJ Local schrijft er niet naar en de instellingen kunnen niet worden gewijzigd. De omvormer is niet gewijzigd. Bekijk wat u hierna kunt doen: {documentation_url}/nl/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} is een instelling voor ingebruikname en kan niet vanuit Home Assistant worden gewijzigd. De omvormer is niet gewijzigd."

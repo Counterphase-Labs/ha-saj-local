@@ -28,14 +28,15 @@ SAJ Local zgłasza problem do naprawy dla stanu, na który możesz zareagować.
 | --- | --- | --- |
 | System ma ustawiony zły model | Falownik pod adresem identyfikuje się jako inny model niż wybrany. | Naprawa przyjmuje model, który znalazł SAJ Local. Zobacz [wymianę falownika](replacing-the-inverter.md). |
 | System łączy się teraz z innym falownikiem | Falownik pod adresem ma inny numer seryjny. | Naprawa przyjmuje nowy falownik. Zobacz [wymianę falownika](replacing-the-inverter.md). |
-| System łączy się z nierozpoznanym urządzeniem | Typ urządzenia nie jest rozpoznanym modelem. | Wybierz model w Skonfiguruj. SAJ Local używa wtedy modelu jako niezweryfikowanego. |
+| System łączy się z nierozpoznanym urządzeniem | Typ urządzenia nie jest rozpoznanym modelem, więc falownik nie jest obsługiwany. | Wybierz model w Skonfiguruj. SAJ Local odczytuje wtedy falownik jako niezweryfikowany i nigdy nie zapisuje do niego danych. Zgłoś typ urządzenia, zobacz [rozwiązywanie problemów](troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane). |
+| System ma zablokowane elementy sterowania | Zezwól na sterowanie jest włączone, ale model jest niezweryfikowany, więc falownik nie jest obsługiwany. | Zgłoś falownik w systemie zgłoszeń, zobacz [rozwiązywanie problemów](troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane). Zgłoszenie znika, gdy Zezwól na sterowanie jest wyłączone albo falownik jest obsługiwany. Zgłoszenie nie ma poprawki. |
 | System ma odczyty, których falownik odmawia | Falownik odmówił odczytów trzy razy z rzędu. | Naprawa wyłącza wymienione encje, więc SAJ Local przestaje je odczytywać. Zobacz [ochronę falownika](protecting-the-inverter.md#gdy-falownik-odmawia-odczytu). |
 | System przestał odpowiadać | Falownik nie odpowiada od 15 minut. | Sprawdź zasilanie, sieć i innych klientów Modbus. Problem znika przy pierwszym poprawnym odczycie. |
 | Wyposażenie nie jest już wykrywane | Wyposażenie, które SAJ Local wykrył wcześniej, nie jest już wykrywane. | Sprawdź wyposażenie albo ustaw je na Niezainstalowane w Skonfiguruj. Zobacz [wyposażenie opcjonalne](optional-equipment.md#gdy-zapamiętane-wyposażenie-nie-jest-już-wykrywane). |
 
 ![Problem do naprawy w Home Assistancie, który mówi, że SAJ HS3MOCK000000000003 ma odczyty, których falownik odmawia](../../images/pl/faults-and-repairs-repair-issue.png)
 
-Pierwsze trzy problemy to problemy modelu. Dla systemu otwarty jest tylko jeden z problemów modelu, a problem, że system przestał odpowiadać, nie jest zgłaszany, gdy otwarty jest problem modelu.
+Pierwsze trzy problemy to problemy modelu. Problem zablokowanych elementów sterowania nie jest problemem modelu, a system może go mieć razem z innymi problemami. Dla systemu otwarty jest tylko jeden z problemów modelu, a problem, że system przestał odpowiadać, nie jest zgłaszany, gdy otwarty jest problem modelu.
 
 Problem do naprawy znika, gdy kończy się jego przyczyna albo gdy usuniesz system. Problem odrzuconych odczytów znika też, gdy wyłączysz wymienioną encję.
 

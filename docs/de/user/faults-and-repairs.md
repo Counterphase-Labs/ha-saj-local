@@ -28,14 +28,15 @@ SAJ Local löst eine Reparaturmeldung für einen Zustand aus, auf den du reagier
 | --- | --- | --- |
 | Das System ist auf das falsche Modell eingestellt | Der Wechselrichter an der Adresse meldet sich als ein anderes Modell als das gewählte. | Eine Behebung übernimmt das Modell, das SAJ Local gefunden hat. Siehe [Den Wechselrichter austauschen](replacing-the-inverter.md). |
 | Das System erreicht jetzt einen anderen Wechselrichter | Der Wechselrichter an der Adresse hat eine andere Seriennummer. | Eine Behebung übernimmt den neuen Wechselrichter. Siehe [Den Wechselrichter austauschen](replacing-the-inverter.md). |
-| Das System erreicht ein nicht erkanntes Gerät | Der Gerätetyp ist kein erkanntes Modell. | Wähle das Modell in Konfigurieren. SAJ Local verwendet das Modell dann ungeprüft. |
+| Das System erreicht ein nicht erkanntes Gerät | Der Gerätetyp ist kein erkanntes Modell, daher wird der Wechselrichter nicht unterstützt. | Wähle das Modell in Konfigurieren. SAJ Local liest den Wechselrichter dann ungeprüft und schreibt nie darauf. Melde den Gerätetyp, siehe [Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt). |
+| Das System hat gesperrte Steuerungen | Steuerung zulassen ist an, aber das Modell ist ungeprüft, daher wird der Wechselrichter nicht unterstützt. | Melde den Wechselrichter im Issue-Tracker, siehe [Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt). Die Meldung verschwindet, wenn Steuerung zulassen aus ist oder der Wechselrichter unterstützt wird. Die Meldung hat keine Behebung. |
 | Das System hat Messwerte, die der Wechselrichter verweigert | Der Wechselrichter hat die Messwerte dreimal hintereinander verweigert. | Eine Behebung deaktiviert die aufgelisteten Entitäten, sodass SAJ Local die Entitäten nicht mehr liest. Siehe [Den Wechselrichter schützen](protecting-the-inverter.md#wenn-der-wechselrichter-ein-lesen-verweigert). |
 | Das System antwortet nicht mehr | Der Wechselrichter hat 15 Minuten lang nicht geantwortet. | Prüfe die Stromversorgung, das Netzwerk und andere Modbus-Clients. Die Meldung verschwindet beim ersten guten Messwert. |
 | Ausstattung wird nicht mehr erkannt | Ausstattung, die SAJ Local früher erkannt hat, wird nicht mehr erkannt. | Prüfe die Ausstattung oder stelle die Ausstattung in Konfigurieren auf Nicht vorhanden. Siehe [optionale Ausstattung](optional-equipment.md#wenn-gemerkte-ausstattung-nicht-mehr-erkannt-wird). |
 
 ![Eine Reparaturmeldung in Home Assistant, die sagt, dass SAJ HS3MOCK000000000003 Messwerte hat, die der Wechselrichter verweigert](../../images/de/faults-and-repairs-repair-issue.png)
 
-Die ersten drei Meldungen sind die Modellmeldungen. Von den Modellmeldungen ist für ein System immer nur eine offen, und die Meldung, dass das System nicht mehr antwortet, wird nicht ausgelöst, solange eine Modellmeldung offen ist.
+Die ersten drei Meldungen sind die Modellmeldungen. Die Meldung über gesperrte Steuerungen ist keine Modellmeldung, und ein System kann sie zusammen mit anderen Meldungen haben. Von den Modellmeldungen ist für ein System immer nur eine offen, und die Meldung, dass das System nicht mehr antwortet, wird nicht ausgelöst, solange eine Modellmeldung offen ist.
 
 Eine Reparaturmeldung verschwindet, wenn der Zustand der Meldung endet oder wenn du das System entfernst. Die Meldung über verweigerte Messwerte verschwindet auch, wenn du eine aufgelistete Entität deaktivierst.
 

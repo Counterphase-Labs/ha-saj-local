@@ -19,10 +19,21 @@ La confirmación advierte de que un ajuste erróneo puede detener el inversor, c
 - Activar las funciones de EMS desactiva la protección contra corriente inversa del inversor.
 - Cuando Home Assistant se detiene, o el sistema se recarga, SAJ Local intenta desactivar las funciones que activaste desde Home Assistant. La desactivación se hace lo posible, sin garantía.
 - Permitir el control habilita entidades de control, y leer las entidades sube la carga de solicitudes. El diálogo muestra el número de entidades y la carga antes y después.
+- En un inversor que SAJ Local no admite, los controles aparecen pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite.
 
 Solo HS3: la confirmación en la configuración también pide el latido de EMS. En Configurar el latido es un campo del formulario principal. Consulta [EMS](#ems).
 
 Desactivar Permitir control no necesita confirmación. Cada sistema tiene un sensor binario Control permitido, en la categoría de diagnóstico, que está activo mientras el sistema acepta cambios. Las [tarjetas del panel](cards/README.md) leen el sensor y bloquean los controles mientras el sensor está apagado. El sensor es de solo lectura, porque un interruptor en un panel activaría la escritura sin la advertencia.
+
+El atributo `reason` del sensor dice por qué los controles están bloqueados:
+
+| Valor | Significado |
+| --- | --- |
+| `allowed` | El sistema acepta cambios. |
+| `control_off` | Permitir control está desactivado. Activa Permitir control en Configurar. |
+| `model_unverified` | Permitir control está activado, pero el inversor no es compatible. Activar Permitir control no desbloquea los controles. Consulta la [solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). |
+
+Mientras el motivo es `model_unverified`, hay un aviso de reparación abierto, consulta [fallos del dispositivo y reparaciones](faults-and-repairs.md#avisos-de-reparación).
 
 ## El conjunto de control
 
@@ -35,7 +46,7 @@ La mayoría de las franjas del horario y muchos ajustes se crean deshabilitados,
 - los interruptores y objetivos del control de potencia, consulta el [control de potencia](power-control.md);
 - el modo LED, el zumbador (solo H2) y los botones Sincronizar reloj y Borrar fallo actual.
 
-Las lecturas de los módulos de batería y las demás entidades de solo lectura no forman parte del conjunto.
+Las lecturas de los módulos de batería y las demás entidades de solo lectura no forman parte del conjunto. En un modelo sin verificar, activar Permitir control habilita el conjunto de la misma manera, y cada control está bloqueado.
 
 - **Las entidades aparecen después de unos 30 segundos.** Home Assistant recarga un sistema 30 segundos después de habilitar una entidad del sistema. Espera a que aparezcan las entidades antes de cambiar nada, porque la recarga desactiva cualquier función de control de potencia que hayas activado entretanto. Sigue otra recarga cuando aparece más tarde un nuevo miembro del conjunto, como las franjas del cargador de VE después de detectar un cargador de VE.
 - **Desactivar Permitir control** deshabilita las entidades que SAJ Local habilitó, y no sigue ninguna recarga.
@@ -46,7 +57,7 @@ Las lecturas de los módulos de batería y las demás entidades de solo lectura 
 SAJ Local comprueba un cambio antes de enviar nada. SAJ Local rechaza el cambio, con un mensaje distinto para cada caso, cuando:
 
 - Permitir control está desactivado;
-- el modelo está sin verificar. Un sistema con un modelo que no se pudo verificar nunca recibe escrituras, consulta los [primeros pasos](getting-started.md#cuando-no-se-reconoce-el-inversor);
+- el modelo está sin verificar. Un sistema con un modelo que no se pudo verificar nunca recibe escrituras, consulta los [primeros pasos](getting-started.md#cuando-no-se-reconoce-el-inversor). El mensaje dice que el inversor no es compatible, indica el paso siguiente y enlaza con la [página de solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado);
 - el ajuste es un ajuste de puesta en servicio;
 - el valor no es válido;
 - el inversor no es accesible;

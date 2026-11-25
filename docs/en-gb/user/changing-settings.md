@@ -19,10 +19,21 @@ The confirmation warns that a wrong setting can stop the inverter, change how th
 - Enabling EMS functions disables the inverter's reverse-current protection.
 - When Home Assistant stops, or the system reloads, SAJ Local tries to switch off the functions you switched on from Home Assistant. The switch-off is a best effort and not a guarantee.
 - Allowing control enables control entities, and reading the entities raises the request load. The dialog shows the number of entities and the load before and after.
+- On an inverter that SAJ Local does not support, the controls appear but stay locked, because SAJ Local does not write to an inverter that it does not support.
 
 HS3 only: the confirmation at setup also asks for the EMS heartbeat. In Configure the heartbeat is a field on the main form. See [EMS](#ems).
 
 Switching Allow control off needs no confirmation. Each system has a Control allowed binary sensor, in the diagnostic category, that is on while the system accepts changes. The [dashboard cards](cards/README.md) read the sensor and lock the controls while the sensor is off. The sensor is read only, because a switch on a dashboard would switch writing on without the warning.
+
+The `reason` attribute of the sensor says why the controls are locked:
+
+| Value | Meaning |
+| --- | --- |
+| `allowed` | The system accepts changes. |
+| `control_off` | Allow control is off. Switch Allow control on in Configure. |
+| `model_unverified` | Allow control is on, but the inverter is not supported. Switching Allow control on does not unlock the controls. See [troubleshooting](troubleshooting.md#allow-control-is-on-but-control-is-locked). |
+
+While the reason is `model_unverified`, a repair issue is open, see [device faults and repairs](faults-and-repairs.md#repair-issues).
 
 ## The control set
 
@@ -35,7 +46,7 @@ Most schedule slots and many settings are created disabled, so a dashboard card 
 - the power control switches and targets, see [power control](power-control.md);
 - the LED mode, the buzzer (H2 only) and the Synchronise clock and Clear current fault buttons.
 
-Battery pack readings and other read-only entities are not part of the set.
+Battery pack readings and other read-only entities are not part of the set. On an unverified model, switching Allow control on enables the set in the same way, and each control is locked.
 
 - **The entities appear after about 30 seconds.** Home Assistant reloads a system 30 seconds after an entity of the system is enabled. Wait until the entities appear before you change anything, because the reload switches off any power control function you switched on in between. Another reload follows when a new member of the set appears later, such as the EV charger slots after an EV charger is detected.
 - **Switching Allow control off** disables the entities that SAJ Local enabled, and no reload follows.
@@ -46,7 +57,7 @@ Battery pack readings and other read-only entities are not part of the set.
 SAJ Local checks a change before SAJ Local sends anything. SAJ Local refuses the change, with a separate message for each case, when:
 
 - Allow control is off;
-- the model is unverified. A system on a model that could not be verified is never written to, see [get started](getting-started.md#when-the-inverter-is-not-recognised);
+- the model is unverified. A system on a model that could not be verified is never written to, see [get started](getting-started.md#when-the-inverter-is-not-recognised). The message says that the inverter is not supported, gives the next step and links to the [troubleshooting page](troubleshooting.md#allow-control-is-on-but-control-is-locked);
 - the setting is a commissioning setting;
 - the value is invalid;
 - the inverter is not reachable;

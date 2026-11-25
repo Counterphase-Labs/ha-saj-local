@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Tres ajustes eligen qué inversor juega el simulador:
+
+- **El escenario `hs3-one-phase.yaml`** juega un HS3 monofásico de 5 kW con tipo de dispositivo `0x1410`, como un HS3-5K-S2 real. Tiene una fase, dos strings solares y una batería, para que un desarrollador pueda comprobar la detección automática y las entidades de un HS3 monofásico.
+- **El escenario `hs3-unsupported.yaml`** juega un HS3 trifásico de 12 kW con tipo de dispositivo `0xF0F0`, que SAJ Local no reconoce. SAJ Local lee los datos del simulador, pero los controles siguen bloqueados. El servicio de Compose `mock-unsupported` ejecuta el escenario en el puerto 5023 del host para Modbus y en el puerto 5083 del host para la página del simulador.
+- **El ajuste de escenario `device.device_type`** fija el tipo de dispositivo que informa el controlador simulado. Sin el ajuste, se aplica el tipo de dispositivo del modelo. Fija un tipo de dispositivo que SAJ Local no reconoce, elige después el modelo a mano y activa Permitir control, para comprobar los controles bloqueados, el aviso de reparación y el mensaje de que el inversor no es compatible.
+
 Una clave errónea o una combinación imposible detiene el simulador al iniciar y nombra la clave. El simulador escribe la línea en la salida de error y termina:
 
 ```text

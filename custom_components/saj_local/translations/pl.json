@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Opcjonalnie. Dodaje prefiks do ID encji tej instalacji, na przykład sensor.saj_house_pv_power zamiast sensor.saj_pv_power. Użyj go, gdy masz więcej niż jeden system SAJ. Tylko małe litery i cyfry, bez podkreśleń, do 32 znaków, a dwie instalacje nie mogą mieć tego samego prefiksu.",
-          "allow_control": "Domyślnie wyłączone. Po włączeniu zmiany encji, przyciski i automatyzacje mogą zmieniać ustawienia falownika. Ustawienia uruchomieniowe falownika (licznik, RS485, protokół baterii, sieć, połączenie ładowarki EV) pozostają tylko do odczytu. Po włączeniu zostaniesz poproszony o potwierdzenie."
+          "allow_control": "Domyślnie wyłączone. Po włączeniu zmiany encji, przyciski i automatyzacje mogą zmieniać ustawienia falownika. Ustawienia uruchomieniowe falownika (licznik, RS485, protokół baterii, sieć, połączenie ładowarki EV) pozostają tylko do odczytu. Po włączeniu zostaniesz poproszony o potwierdzenie. W falowniku, którego SAJ Local nie obsługuje, elementy sterujące pojawiają się, ale pozostają zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika."
         }
       },
       "confirm_model": {
         "title": "Potwierdź model",
-        "description": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany jako {model}, więc nie dało się zweryfikować, że to ten model. Wymagane rejestry odpowiedziały, ale odczyty mogą być błędne, jeśli to inny model. Użyć mimo to modelu {model}?"
+        "description": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany jako {model}, więc nie dało się zweryfikować, że to ten model. Wymagane rejestry odpowiedziały, ale odczyty mogą być błędne, jeśli to inny model. Jego elementy sterujące pojawią się po włączeniu Zezwól na sterowanie, ale pozostaną zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika. Użyć mimo to modelu {model}?"
       },
       "confirm_control": {
         "title": "Potwierdź zezwolenie na sterowanie",
-        "description": "Gdy sterowanie jest dozwolone, zmiany encji i automatyzacje będą zmieniać ustawienia Twojego falownika. Błędne ustawienie może zatrzymać falownik, zmienić sposób, w jaki korzysta z baterii lub sieci, albo narazić Cię na koszty.\n\nWłączenie funkcji EMS wyłącza ochronę falownika przed prądem zwrotnym.\n\nGdy Home Assistant zatrzymuje się lub ta instalacja jest przeładowywana, próbuje wyłączyć funkcje włączone z Home Assistanta. To działanie w miarę możliwości, bez gwarancji. Jeśli falownik jest nieosiągalny albo Home Assistant zatrzyma się nagle, funkcje mogą pozostać włączone. Limit czasu EMS falownika może je wtedy zakończyć, ale nie okazał się niezawodny.\n\nZezwolenie na sterowanie włącza też do {count} encji sterowania tego systemu, takich jak przedziały harmonogramu i limity baterii, aby można je było pokazywać i zmieniać na pulpitach. Ich odczyt zwiększa obciążenie z {before} do {after} z {budget} żądań na minutę. Encje pojawiają się około 30 sekund po zapisaniu. Poczekaj, aż się pojawią, zanim cokolwiek zmienisz: system przeładowuje się jeszcze raz, gdy się pojawią, a przeładowanie wyłącza każdą funkcję sterowania mocą włączoną wcześniej.\n\nZezwolić na sterowanie?",
+        "description": "Gdy sterowanie jest dozwolone, zmiany encji i automatyzacje będą zmieniać ustawienia Twojego falownika. Błędne ustawienie może zatrzymać falownik, zmienić sposób, w jaki korzysta z baterii lub sieci, albo narazić Cię na koszty.\n\nWłączenie funkcji EMS wyłącza ochronę falownika przed prądem zwrotnym.\n\nGdy Home Assistant zatrzymuje się lub ta instalacja jest przeładowywana, próbuje wyłączyć funkcje włączone z Home Assistanta. To działanie w miarę możliwości, bez gwarancji. Jeśli falownik jest nieosiągalny albo Home Assistant zatrzyma się nagle, funkcje mogą pozostać włączone. Limit czasu EMS falownika może je wtedy zakończyć, ale nie okazał się niezawodny.\n\nZezwolenie na sterowanie włącza też do {count} encji sterowania tego systemu, takich jak przedziały harmonogramu i limity baterii, aby można je było pokazywać i zmieniać na pulpitach. Ich odczyt zwiększa obciążenie z {before} do {after} z {budget} żądań na minutę. Encje pojawiają się około 30 sekund po zapisaniu. Poczekaj, aż się pojawią, zanim cokolwiek zmienisz: system przeładowuje się jeszcze raz, gdy się pojawią, a przeładowanie wyłącza każdą funkcję sterowania mocą włączoną wcześniej.\n\nW falowniku, którego SAJ Local nie obsługuje, elementy sterujące pojawiają się, ale pozostają zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika.\n\nZezwolić na sterowanie?",
         "data": {
           "ems_heartbeat": "Sygnał życia EMS (sekundy)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Podaj nazwę hosta lub adres IP.",
       "invalid_unit_id": "Podaj całkowity ID jednostki od 1 do 247.",
       "cannot_connect": "Nie udało się połączyć z falownikiem lub go odczytać. Sprawdź punkt końcowy i spróbuj ponownie.",
-      "unsupported_device": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany automatycznie. Wybierz jego model ręcznie.",
+      "unsupported_device": "Urządzenie zgłasza typ {device_type}, więc falownik nie jest obsługiwany i nie został rozpoznany automatycznie. Wybierz jego model ręcznie, aby odczytywać go bez sterowania, albo sprawdź, co dalej zrobić: {documentation_url}/pl/user/troubleshooting.md",
       "invalid_device_data": "Falownik zwrócił nieprawidłowe dane tożsamości lub telemetrii.",
       "timeout": "Falownik nie odpowiedział na czas. Sprawdź punkt końcowy i spróbuj ponownie.",
       "read_rejected": "Falownik odrzucił odczyt wymaganego rejestru. Sprawdź, czy to obsługiwane urządzenie SAJ i model.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Opcjonalnie. Dodaje prefiks do ID encji tej instalacji, na przykład sensor.saj_house_pv_power zamiast sensor.saj_pv_power. Użyj go, gdy masz więcej niż jeden system SAJ. Tylko małe litery i cyfry, bez podkreśleń, do 32 znaków, a dwie instalacje nie mogą mieć tego samego prefiksu. Zmiana zmienia nazwy encji tej instalacji po potwierdzeniu.",
-          "allow_control": "Domyślnie wyłączone. Po włączeniu zmiany encji, przyciski i automatyzacje mogą zmieniać ustawienia falownika. Ustawienia uruchomieniowe falownika (licznik, RS485, protokół baterii, sieć, połączenie ładowarki EV) pozostają tylko do odczytu. Po włączeniu zostaniesz poproszony o potwierdzenie.",
+          "allow_control": "Domyślnie wyłączone. Po włączeniu zmiany encji, przyciski i automatyzacje mogą zmieniać ustawienia falownika. Ustawienia uruchomieniowe falownika (licznik, RS485, protokół baterii, sieć, połączenie ładowarki EV) pozostają tylko do odczytu. Po włączeniu zostaniesz poproszony o potwierdzenie. W falowniku, którego SAJ Local nie obsługuje, elementy sterujące pojawiają się, ale pozostają zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika.",
           "ems_heartbeat": "Jak często odczytywane są wartości zadane funkcji EMS włączonych z Home Assistanta oraz limity EMS, aby utrzymać je aktywne, od 30 do 3600 sekund. Limit czasu EMS falownika musi być dłuższy. Pokazywane tylko dla modeli z EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Potwierdź model",
-        "description": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany jako {model}, więc nie dało się zweryfikować, że to ten model. Wymagane rejestry odpowiedziały, ale odczyty mogą być błędne, jeśli to inny model. Użyć mimo to modelu {model}?"
+        "description": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany jako {model}, więc nie dało się zweryfikować, że to ten model. Wymagane rejestry odpowiedziały, ale odczyty mogą być błędne, jeśli to inny model. Jego elementy sterujące pojawią się po włączeniu Zezwól na sterowanie, ale pozostaną zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika. Użyć mimo to modelu {model}?"
       },
       "confirm_prefix": {
         "title": "Potwierdź zmianę ID encji",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Potwierdź zezwolenie na sterowanie",
-        "description": "Gdy sterowanie jest dozwolone, zmiany encji i automatyzacje będą zmieniać ustawienia Twojego falownika. Błędne ustawienie może zatrzymać falownik, zmienić sposób, w jaki korzysta z baterii lub sieci, albo narazić Cię na koszty.\n\nWłączenie funkcji EMS wyłącza ochronę falownika przed prądem zwrotnym.\n\nGdy Home Assistant zatrzymuje się lub ta instalacja jest przeładowywana, próbuje wyłączyć funkcje włączone z Home Assistanta. To działanie w miarę możliwości, bez gwarancji. Jeśli falownik jest nieosiągalny albo Home Assistant zatrzyma się nagle, funkcje mogą pozostać włączone. Limit czasu EMS falownika może je wtedy zakończyć, ale nie okazał się niezawodny.\n\nZezwolenie na sterowanie włącza też {count} encji sterowania tego systemu, takich jak przedziały harmonogramu i limity baterii, aby można je było pokazywać i zmieniać na pulpitach. Ich odczyt zwiększa obciążenie z {before} do {after} z {budget} żądań na minutę. Encje pojawiają się około 30 sekund po zapisaniu. Poczekaj, aż się pojawią, zanim cokolwiek zmienisz: system przeładowuje się jeszcze raz, gdy się pojawią, a przeładowanie wyłącza każdą funkcję sterowania mocą włączoną wcześniej.\n\nZezwolić na sterowanie?"
+        "description": "Gdy sterowanie jest dozwolone, zmiany encji i automatyzacje będą zmieniać ustawienia Twojego falownika. Błędne ustawienie może zatrzymać falownik, zmienić sposób, w jaki korzysta z baterii lub sieci, albo narazić Cię na koszty.\n\nWłączenie funkcji EMS wyłącza ochronę falownika przed prądem zwrotnym.\n\nGdy Home Assistant zatrzymuje się lub ta instalacja jest przeładowywana, próbuje wyłączyć funkcje włączone z Home Assistanta. To działanie w miarę możliwości, bez gwarancji. Jeśli falownik jest nieosiągalny albo Home Assistant zatrzyma się nagle, funkcje mogą pozostać włączone. Limit czasu EMS falownika może je wtedy zakończyć, ale nie okazał się niezawodny.\n\nZezwolenie na sterowanie włącza też {count} encji sterowania tego systemu, takich jak przedziały harmonogramu i limity baterii, aby można je było pokazywać i zmieniać na pulpitach. Ich odczyt zwiększa obciążenie z {before} do {after} z {budget} żądań na minutę. Encje pojawiają się około 30 sekund po zapisaniu. Poczekaj, aż się pojawią, zanim cokolwiek zmienisz: system przeładowuje się jeszcze raz, gdy się pojawią, a przeładowanie wyłącza każdą funkcję sterowania mocą włączoną wcześniej.\n\nW falowniku, którego SAJ Local nie obsługuje, elementy sterujące pojawiają się, ale pozostają zablokowane, ponieważ SAJ Local nie zapisuje danych do nieobsługiwanego falownika.\n\nZezwolić na sterowanie?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Podaj prawidłowy port i ID jednostki.",
       "invalid_scan_interval": "Podaj całkowity odstęp odpytywania wynoszący co najmniej 10 sekund.",
       "cannot_connect": "Nie udało się połączyć z falownikiem lub go odczytać. Sprawdź punkt końcowy i spróbuj ponownie.",
-      "unsupported_device": "Urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany automatycznie. Wybierz jego model ręcznie.",
+      "unsupported_device": "Urządzenie zgłasza typ {device_type}, więc falownik nie jest obsługiwany i nie został rozpoznany automatycznie. Wybierz jego model ręcznie, aby odczytywać go bez sterowania, albo sprawdź, co dalej zrobić: {documentation_url}/pl/user/troubleshooting.md",
       "invalid_device_data": "Falownik zwrócił nieprawidłowe dane tożsamości lub telemetrii.",
       "timeout": "Falownik nie odpowiedział na czas. Sprawdź punkt końcowy i spróbuj ponownie.",
       "read_rejected": "Falownik odrzucił odczyt wymaganego rejestru. Sprawdź, czy to obsługiwane urządzenie SAJ i model.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Zezwól na sterowanie jest wyłączone, więc harmonogram nic by nie zrobił. Najpierw włącz Zezwól na sterowanie w Skonfiguruj.",
+        "model_unverified": "Falownik nie jest obsługiwany, więc jego elementy sterujące są zablokowane, a harmonogram nic by nie zrobił. Sprawdź, co dalej zrobić: {documentation_url}/pl/user/troubleshooting.md",
         "function_already_scheduled": "Ta funkcja już podąża za harmonogramem w tym systemie.",
         "schedule_in_use": "Ten pomocnik harmonogramu jest już używany przez inny harmonogram sterowania mocą tego systemu.",
         "schedule_not_registered": "Ten pomocnik harmonogramu nie ma wpisu w rejestrze encji, więc harmonogram sterowania mocą nie mógłby podążyć za zmianą nazwy pomocnika. Wybierz pomocnika harmonogramu utworzonego w interfejsie."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "Instalacja {installation} łączy się z nierozpoznanym urządzeniem",
-      "description": "Urządzenie pod adresem instalacji {installation} zgłasza typ {device_type}, który nie jest rozpoznanym modelem. Nie zostało załadowane. Model można wybrać w Skonfiguruj, gdzie jest używany jako niezweryfikowany."
+      "description": "Urządzenie pod adresem instalacji {installation} zgłasza typ {device_type}, więc falownik nie jest obsługiwany. Nie został załadowany. Wybierz model w Skonfiguruj, aby używać falownika jako niezweryfikowanego: jego odczyty się pojawią, ale SAJ Local nigdy nie zapisuje do niego danych. Zobacz [co dalej zrobić]({documentation_url}/pl/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} ma zablokowane elementy sterujące",
+      "description": "Zezwól na sterowanie jest włączone dla {installation}, ale falownik nie jest obsługiwany, więc jego elementy sterujące są zablokowane, a SAJ Local nigdy nie zapisuje do niego danych. Przeczytaj [co dalej zrobić]({documentation_url}/pl/user/troubleshooting.md) i zgłoś falownik w [systemie zgłoszeń]({issue_tracker_url}). Ta naprawa znika, gdy Zezwól na sterowanie jest wyłączone lub falownik jest obsługiwany."
     },
     "registers_refused": {
       "title": "Instalacja {installation} ma odczyty, których falownik odmawia",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "Podłączone urządzenie zgłasza typ {device_type}, który nie jest rozpoznawany. Wybierz jego model w Skonfiguruj."
+      "message": "Podłączone urządzenie zgłasza typ {device_type}, więc falownik nie jest obsługiwany. Wybierz jego model w Skonfiguruj, aby odczytywać go bez sterowania, albo sprawdź, co dalej zrobić: {documentation_url}/pl/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "Falownik zwrócił nieprawidłowe dane tożsamości lub telemetrii."
@@ -3219,7 +3224,7 @@
       "message": "Sterowanie nie jest włączone dla tej instalacji, więc falownik nie został zmieniony. Aby zezwolić na zmiany, otwórz Ustawienia, Urządzenia i usługi, SAJ Local, Skonfiguruj i włącz Zezwól na sterowanie."
     },
     "model_unverified": {
-      "message": "Nie udało się zweryfikować modelu tego falownika, więc jego ustawień nie można zmieniać. Falownik nie został zmieniony."
+      "message": "Ten falownik nie jest obsługiwany, więc SAJ Local nie zapisuje do niego danych, a jego ustawień nie można zmieniać. Falownik nie został zmieniony. Sprawdź, co dalej zrobić: {documentation_url}/pl/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} to ustawienie uruchomieniowe i nie można go zmienić z Home Assistanta. Falownik nie został zmieniony."

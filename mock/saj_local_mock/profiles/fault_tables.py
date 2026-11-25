@@ -285,9 +285,9 @@ def _ev_entries() -> list[FaultEntry]:
 def build_fault_map(*, scenario: Scenario) -> FaultMap:
     """The fault bits of the equipment this scenario fits, and its battery packs."""
     model = scenario.device.model
-    entries = _inverter_entries(model=model.name)
+    entries = _inverter_entries(model=model.family)
     if scenario.battery.modules:
-        entries += _battery_entries(model=model.name)
+        entries += _battery_entries(model=model.family)
     if scenario.ev_charger.installed:
         entries += _ev_entries()
     return FaultMap(

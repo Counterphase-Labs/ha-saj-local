@@ -27,7 +27,7 @@ De entiteits-ID in het voorbeeld heeft geen voorvoegsel. Als u een [voorvoegsel]
 - Zeven benoemde dagknoppen beginnen op uw eerste dag van de week, die uit de Home Assistant-instellingen of uw taal komt.
 - SAJ Local verstuurt de wijziging 1,5 seconde na de laatste druk, zodat u in één wijziging meerdere dagen kunt kiezen.
 - De omvormer slaat de dagen op als één getal dat niet meebeweegt met uw eerste dag van de week. Maandag is het laagste bit en zondag het hoogste op elk model, dus maandag tot en met vrijdag is 31, zoals in de schermafbeelding, en maandag, woensdag en vrijdag is 21.
-- De knoppen zijn uitgeschakeld zolang [Bediening toestaan](../changing-settings.md#bediening-toestaan) uit staat voor het systeem.
+- De knoppen zijn uitgeschakeld zolang [Bediening toestaan](../changing-settings.md#bediening-toestaan) uit staat voor het systeem, of zolang de bediening is vergrendeld omdat de omvormer niet wordt ondersteund. Een regel onder de knoppen geeft de reden.
 
 De [schemakaarten](schedule-cards.md) gebruiken de knoppen in de tijdvakeditor.
 

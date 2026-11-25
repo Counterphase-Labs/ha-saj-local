@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Valfritt. Lägger till ett prefix i entitets-ID:na för den här anläggningen, till exempel sensor.saj_house_pv_power i stället för sensor.saj_pv_power. Använd det när du har fler än ett SAJ-system. Endast gemener och siffror, inga understreck, högst 32 tecken, och två anläggningar kan inte dela samma prefix.",
-          "allow_control": "Av som standard. När det är på kan entitetsändringar, knappar och automationer ändra växelriktarens inställningar. Inställningar som tar växelriktaren i drift (mätare, RS485, batteriprotokoll, nätverk, länk till elbilsladdare) förblir skrivskyddade. Du ombeds bekräfta när du slår på det."
+          "allow_control": "Av som standard. När det är på kan entitetsändringar, knappar och automationer ändra växelriktarens inställningar. Inställningar som tar växelriktaren i drift (mätare, RS485, batteriprotokoll, nätverk, länk till elbilsladdare) förblir skrivskyddade. Du ombeds bekräfta när du slår på det. På en växelriktare som SAJ Local inte stöder visas reglagen men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds."
         }
       },
       "confirm_model": {
         "title": "Bekräfta modell",
-        "description": "Enheten rapporterar typen {device_type}, som inte känns igen som {model}, så den kunde inte verifieras som den modellen. De register som krävs svarade, men avläsningarna kan vara felaktiga om det är en annan modell. Använda {model} ändå?"
+        "description": "Enheten rapporterar typen {device_type}, som inte känns igen som {model}, så den kunde inte verifieras som den modellen. De register som krävs svarade, men avläsningarna kan vara felaktiga om det är en annan modell. Dess reglage visas när du slår på Tillåt styrning, men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds. Använda {model} ändå?"
       },
       "confirm_control": {
         "title": "Bekräfta att styrning tillåts",
-        "description": "När styrning är tillåten ändrar entitetsändringar och automationer inställningarna i din växelriktare. En felaktig inställning kan stoppa växelriktaren, ändra hur den använder batteriet eller nätet, eller kosta dig pengar.\n\nAtt aktivera EMS-funktioner stänger av växelriktarens skydd mot omvänd ström.\n\nNär Home Assistant stoppas eller den här anläggningen läses in igen försöker den stänga av de funktioner som du slagit på från Home Assistant. Det görs efter bästa förmåga, utan garanti. Om växelriktaren inte kan nås eller Home Assistant stoppas tvärt kan de förbli på. Växelriktarens egen EMS-tidsgräns kan då avsluta dem, men den har inte visat sig vara tillförlitlig.\n\nAtt tillåta styrning aktiverar också upp till {count} styrentiteter i det här systemet, till exempel tidsluckor och batterigränser, så att de kan visas och ändras på instrumentpaneler. Att läsa dem höjer belastningen från {before} till upp till {after} av {budget} förfrågningar per minut. Entiteterna visas ungefär 30 sekunder efter att du sparat. Vänta tills de visas innan du ändrar något: systemet läses in igen en gång till när de visas, och omläsningen stänger av alla effektstyrningsfunktioner som slagits på före dess.\n\nTillåta styrning?",
+        "description": "När styrning är tillåten ändrar entitetsändringar och automationer inställningarna i din växelriktare. En felaktig inställning kan stoppa växelriktaren, ändra hur den använder batteriet eller nätet, eller kosta dig pengar.\n\nAtt aktivera EMS-funktioner stänger av växelriktarens skydd mot omvänd ström.\n\nNär Home Assistant stoppas eller den här anläggningen läses in igen försöker den stänga av de funktioner som du slagit på från Home Assistant. Det görs efter bästa förmåga, utan garanti. Om växelriktaren inte kan nås eller Home Assistant stoppas tvärt kan de förbli på. Växelriktarens egen EMS-tidsgräns kan då avsluta dem, men den har inte visat sig vara tillförlitlig.\n\nAtt tillåta styrning aktiverar också upp till {count} styrentiteter i det här systemet, till exempel tidsluckor och batterigränser, så att de kan visas och ändras på instrumentpaneler. Att läsa dem höjer belastningen från {before} till upp till {after} av {budget} förfrågningar per minut. Entiteterna visas ungefär 30 sekunder efter att du sparat. Vänta tills de visas innan du ändrar något: systemet läses in igen en gång till när de visas, och omläsningen stänger av alla effektstyrningsfunktioner som slagits på före dess.\n\nPå en växelriktare som SAJ Local inte stöder visas reglagen men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds.\n\nTillåta styrning?",
         "data": {
           "ems_heartbeat": "EMS-hjärtslag (sekunder)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Ange ett värdnamn eller en IP-adress.",
       "invalid_unit_id": "Ange ett heltal från 1 till 247 som enhets-ID.",
       "cannot_connect": "Det gick inte att ansluta till eller läsa av växelriktaren. Kontrollera slutpunkten och försök igen.",
-      "unsupported_device": "Enheten rapporterar typen {device_type}, som inte känns igen automatiskt. Välj dess modell manuellt.",
+      "unsupported_device": "Enheten rapporterar typen {device_type}, så växelriktaren stöds inte och kändes inte igen automatiskt. Välj dess modell manuellt för att läsa av den utan styrning, eller se vad du gör härnäst: {documentation_url}/sv/user/troubleshooting.md",
       "invalid_device_data": "Växelriktaren returnerade ogiltiga identitets- eller telemetridata.",
       "timeout": "Växelriktaren svarade inte i tid. Kontrollera slutpunkten och försök igen.",
       "read_rejected": "Växelriktaren nekade en nödvändig registeravläsning. Kontrollera att det är en SAJ-enhet och modell som stöds.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Valfritt. Lägger till ett prefix i entitets-ID:na för den här anläggningen, till exempel sensor.saj_house_pv_power i stället för sensor.saj_pv_power. Använd det när du har fler än ett SAJ-system. Endast gemener och siffror, inga understreck, högst 32 tecken, och två anläggningar kan inte dela samma prefix. Om du ändrar det byter den här anläggningens entiteter namn efter att du bekräftat.",
-          "allow_control": "Av som standard. När det är på kan entitetsändringar, knappar och automationer ändra växelriktarens inställningar. Inställningar som tar växelriktaren i drift (mätare, RS485, batteriprotokoll, nätverk, länk till elbilsladdare) förblir skrivskyddade. Du ombeds bekräfta när du slår på det.",
+          "allow_control": "Av som standard. När det är på kan entitetsändringar, knappar och automationer ändra växelriktarens inställningar. Inställningar som tar växelriktaren i drift (mätare, RS485, batteriprotokoll, nätverk, länk till elbilsladdare) förblir skrivskyddade. Du ombeds bekräfta när du slår på det. På en växelriktare som SAJ Local inte stöder visas reglagen men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds.",
           "ems_heartbeat": "Hur ofta målen för de EMS-funktioner som du slår på från Home Assistant, och EMS-gränserna, läses för att hålla dem vid liv, från 30 till 3600 sekunder. Växelriktarens EMS-tidsgräns måste vara längre än detta. Visas bara för modeller med EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Bekräfta modell",
-        "description": "Enheten rapporterar typen {device_type}, som inte känns igen som {model}, så den kunde inte verifieras som den modellen. De register som krävs svarade, men avläsningarna kan vara felaktiga om det är en annan modell. Använda {model} ändå?"
+        "description": "Enheten rapporterar typen {device_type}, som inte känns igen som {model}, så den kunde inte verifieras som den modellen. De register som krävs svarade, men avläsningarna kan vara felaktiga om det är en annan modell. Dess reglage visas när du slår på Tillåt styrning, men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds. Använda {model} ändå?"
       },
       "confirm_prefix": {
         "title": "Bekräfta ändring av entitets-ID",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Bekräfta att styrning tillåts",
-        "description": "När styrning är tillåten ändrar entitetsändringar och automationer inställningarna i din växelriktare. En felaktig inställning kan stoppa växelriktaren, ändra hur den använder batteriet eller nätet, eller kosta dig pengar.\n\nAtt aktivera EMS-funktioner stänger av växelriktarens skydd mot omvänd ström.\n\nNär Home Assistant stoppas eller den här anläggningen läses in igen försöker den stänga av de funktioner som du slagit på från Home Assistant. Det görs efter bästa förmåga, utan garanti. Om växelriktaren inte kan nås eller Home Assistant stoppas tvärt kan de förbli på. Växelriktarens egen EMS-tidsgräns kan då avsluta dem, men den har inte visat sig vara tillförlitlig.\n\nAtt tillåta styrning aktiverar också {count} styrentiteter i det här systemet, till exempel tidsluckor och batterigränser, så att de kan visas och ändras på instrumentpaneler. Att läsa dem höjer belastningen från {before} till {after} av {budget} förfrågningar per minut. Entiteterna visas ungefär 30 sekunder efter att du sparat. Vänta tills de visas innan du ändrar något: systemet läses in igen en gång till när de visas, och omläsningen stänger av alla effektstyrningsfunktioner som slagits på före dess.\n\nTillåta styrning?"
+        "description": "När styrning är tillåten ändrar entitetsändringar och automationer inställningarna i din växelriktare. En felaktig inställning kan stoppa växelriktaren, ändra hur den använder batteriet eller nätet, eller kosta dig pengar.\n\nAtt aktivera EMS-funktioner stänger av växelriktarens skydd mot omvänd ström.\n\nNär Home Assistant stoppas eller den här anläggningen läses in igen försöker den stänga av de funktioner som du slagit på från Home Assistant. Det görs efter bästa förmåga, utan garanti. Om växelriktaren inte kan nås eller Home Assistant stoppas tvärt kan de förbli på. Växelriktarens egen EMS-tidsgräns kan då avsluta dem, men den har inte visat sig vara tillförlitlig.\n\nAtt tillåta styrning aktiverar också {count} styrentiteter i det här systemet, till exempel tidsluckor och batterigränser, så att de kan visas och ändras på instrumentpaneler. Att läsa dem höjer belastningen från {before} till {after} av {budget} förfrågningar per minut. Entiteterna visas ungefär 30 sekunder efter att du sparat. Vänta tills de visas innan du ändrar något: systemet läses in igen en gång till när de visas, och omläsningen stänger av alla effektstyrningsfunktioner som slagits på före dess.\n\nPå en växelriktare som SAJ Local inte stöder visas reglagen men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som inte stöds.\n\nTillåta styrning?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Ange en giltig port och ett giltigt enhets-ID.",
       "invalid_scan_interval": "Ange ett avfrågningsintervall som är ett heltal på minst 10 sekunder.",
       "cannot_connect": "Det gick inte att ansluta till eller läsa av växelriktaren. Kontrollera slutpunkten och försök igen.",
-      "unsupported_device": "Enheten rapporterar typen {device_type}, som inte känns igen automatiskt. Välj dess modell manuellt.",
+      "unsupported_device": "Enheten rapporterar typen {device_type}, så växelriktaren stöds inte och kändes inte igen automatiskt. Välj dess modell manuellt för att läsa av den utan styrning, eller se vad du gör härnäst: {documentation_url}/sv/user/troubleshooting.md",
       "invalid_device_data": "Växelriktaren returnerade ogiltiga identitets- eller telemetridata.",
       "timeout": "Växelriktaren svarade inte i tid. Kontrollera slutpunkten och försök igen.",
       "read_rejected": "Växelriktaren nekade en nödvändig registeravläsning. Kontrollera att det är en SAJ-enhet och modell som stöds.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Tillåt styrning är av, så ett schema skulle inte kunna göra något. Slå först på Tillåt styrning i Konfigurera.",
+        "model_unverified": "Växelriktaren stöds inte, så dess reglage är låsta och ett schema skulle inte kunna göra något. Se vad du gör härnäst: {documentation_url}/sv/user/troubleshooting.md",
         "function_already_scheduled": "Den här funktionen följer redan ett schema i det här systemet.",
         "schedule_in_use": "Den här schemahjälparen används redan av ett annat schema för effektstyrning i det här systemet.",
         "schedule_not_registered": "Den här schemahjälparen saknar post i entitetsregistret, så schemat för effektstyrning kunde inte följa ett namnbyte av hjälparen. Välj en schemahjälpare som skapats i gränssnittet."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} når en enhet som inte känns igen",
-      "description": "Enheten på adressen för {installation} rapporterar typen {device_type}, som inte är en modell som känns igen. Den lästes inte in. En modell kan väljas i Konfigurera, där den används overifierad."
+      "description": "Enheten på adressen för {installation} rapporterar typen {device_type}, så växelriktaren stöds inte. Den lästes inte in. Välj en modell i Konfigurera för att använda växelriktaren overifierad: dess avläsningar visas, men SAJ Local skriver aldrig till den. Se [vad du gör härnäst]({documentation_url}/sv/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} har låsta reglage",
+      "description": "Tillåt styrning är på för {installation}, men växelriktaren stöds inte, så dess reglage är låsta och SAJ Local skriver aldrig till den. Läs [vad du gör härnäst]({documentation_url}/sv/user/troubleshooting.md) och rapportera växelriktaren i [ärendehanteraren]({issue_tracker_url}). Den här reparationen försvinner när Tillåt styrning är av eller växelriktaren stöds."
     },
     "registers_refused": {
       "title": "{installation} har avläsningar som växelriktaren nekar",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "Den anslutna enheten rapporterar typen {device_type}, som inte känns igen. Välj dess modell i Konfigurera."
+      "message": "Den anslutna enheten rapporterar typen {device_type}, så växelriktaren stöds inte. Välj dess modell i Konfigurera för att läsa av den utan styrning, eller se vad du gör härnäst: {documentation_url}/sv/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "Växelriktaren returnerade ogiltiga identitets- eller telemetridata."
@@ -3219,7 +3224,7 @@
       "message": "Styrning är inte aktiverad för den här anläggningen, så växelriktaren ändrades inte. För att tillåta ändringar, öppna Inställningar, Enheter och tjänster, SAJ Local, Konfigurera och slå på Tillåt styrning."
     },
     "model_unverified": {
-      "message": "Den här växelriktarens modell kunde inte verifieras, så dess inställningar kan inte ändras. Växelriktaren ändrades inte."
+      "message": "Den här växelriktaren stöds inte, så SAJ Local skriver inte till den och dess inställningar kan inte ändras. Växelriktaren ändrades inte. Se vad du gör härnäst: {documentation_url}/sv/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} är en driftsättningsinställning och kan inte ändras från Home Assistant. Växelriktaren ändrades inte."

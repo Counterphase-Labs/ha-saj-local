@@ -9,7 +9,7 @@ I termini che SAJ Local, le schede della plancia e la documentazione usano, cias
 | Termine | Significato |
 | --- | --- |
 | Inverter | L'unità SAJ che trasforma la corrente continua del solare e della batteria in corrente alternata per la casa e per la rete. |
-| HS3 | Il modello di inverter ibrido SAJ HS3, un modello trifase. |
+| HS3 | Il modello di inverter ibrido SAJ HS3, con tre fasi o, per l'HS3-5K-S2, con una fase. |
 | H2 | Il modello di inverter ibrido SAJ H2, un modello monofase. |
 | Modello | Il tipo di inverter che SAJ Local usa per scegliere l'elenco dei registri: Automatico, HS3 o H2. |
 | Automatico | La scelta del modello che riconosce il modello dal tipo di dispositivo comunicato dall'inverter. |

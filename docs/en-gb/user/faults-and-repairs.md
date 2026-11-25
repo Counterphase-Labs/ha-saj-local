@@ -28,14 +28,15 @@ SAJ Local raises a repair issue for a condition you can act on.
 | --- | --- | --- |
 | The system is set to the wrong model | The inverter at the address identifies as another model than the one chosen. | A fix adopts the model that SAJ Local found. See [replacing the inverter](replacing-the-inverter.md). |
 | The system now reaches a different inverter | The inverter at the address has another serial number. | A fix adopts the new inverter. See [replacing the inverter](replacing-the-inverter.md). |
-| The system reaches an unrecognised device | The device type is not a recognised model. | Choose the model in Configure. SAJ Local then uses the model unverified. |
+| The system reaches an unrecognised device | The device type is not a recognised model, so the inverter is not supported. | Choose the model in Configure. SAJ Local then reads the inverter unverified and never writes to it. Report the device type, see [troubleshooting](troubleshooting.md#allow-control-is-on-but-control-is-locked). |
+| The system has locked controls | Allow control is on, but the model is unverified, so the inverter is not supported. | Report the inverter on the issue tracker, see [troubleshooting](troubleshooting.md#allow-control-is-on-but-control-is-locked). The issue goes away when Allow control is off or the inverter is supported. The issue has no fix. |
 | The system has readings the inverter refuses | The inverter refused the readings three times in a row. | A fix disables the listed entities, so SAJ Local no longer reads the entities. See [protecting the inverter](protecting-the-inverter.md#when-the-inverter-refuses-a-reading). |
 | The system has stopped answering | The inverter has not answered for 15 minutes. | Check the power, the network and other Modbus clients. The issue goes away at the first good reading. |
 | Equipment is no longer detected | Equipment that SAJ Local detected before is no longer detected. | Check the equipment, or set the equipment to Not fitted in Configure. See [optional equipment](optional-equipment.md#when-remembered-equipment-is-no-longer-detected). |
 
 ![A repair issue in Home Assistant that says SAJ HS3MOCK000000000003 has readings the inverter refuses](../../images/en-gb/faults-and-repairs-repair-issue.png)
 
-The first three issues are the model issues. Only one of the model issues is open for a system, and the issue that the system has stopped answering is not raised while a model issue is open.
+The first three issues are the model issues. The locked controls issue is not a model issue, and a system can have it together with other issues. Only one of the model issues is open for a system, and the issue that the system has stopped answering is not raised while a model issue is open.
 
 A repair issue goes away when the condition of the issue ends, or when you remove the system. The issue about refused readings also goes away when you disable a listed entity.
 

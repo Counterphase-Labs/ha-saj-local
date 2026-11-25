@@ -5,6 +5,7 @@ import {
     deviceDetailPath,
     fireMoreInfo,
     fireNavigate,
+    fireOpenUrl,
 } from "../src/actions";
 
 const capture = (
@@ -45,6 +46,22 @@ describe("actions", () => {
             action: "tap",
             config: {
                 tap_action: { action: "navigate", navigation_path: "/config" },
+            },
+        });
+    });
+
+    it("fires a url action to the address", () => {
+        const event = capture((host) => {
+            fireOpenUrl({ host, url: "https://example.com/page" });
+        });
+
+        expect(event?.detail).toEqual({
+            action: "tap",
+            config: {
+                tap_action: {
+                    action: "url",
+                    url_path: "https://example.com/page",
+                },
             },
         });
     });

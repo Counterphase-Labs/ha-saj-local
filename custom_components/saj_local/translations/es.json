@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Opcional. Añade un prefijo a los ID de entidad de esta instalación, por ejemplo sensor.saj_house_pv_power en lugar de sensor.saj_pv_power. Úsalo cuando tengas más de un sistema SAJ. Solo letras minúsculas y dígitos, sin guiones bajos, hasta 32 caracteres, y dos instalaciones no pueden compartir el mismo.",
-          "allow_control": "Desactivado por defecto. Si se activa, los cambios de entidades, los botones y las automatizaciones pueden cambiar los ajustes del inversor. Los ajustes que ponen en servicio el inversor (contador, RS485, protocolo de batería, red, enlace del cargador de VE) siguen siendo de solo lectura. Se te pide confirmación al activarlo."
+          "allow_control": "Desactivado por defecto. Si se activa, los cambios de entidades, los botones y las automatizaciones pueden cambiar los ajustes del inversor. Los ajustes que ponen en servicio el inversor (contador, RS485, protocolo de batería, red, enlace del cargador de VE) siguen siendo de solo lectura. Se te pide confirmación al activarlo. En un inversor que SAJ Local no admite, los controles aparecen pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite."
         }
       },
       "confirm_model": {
         "title": "Confirmar modelo",
-        "description": "El dispositivo informa del tipo {device_type}, que no se reconoce como {model}, por lo que no se pudo verificar que sea ese modelo. Sus registros necesarios respondieron, pero las lecturas pueden ser incorrectas si es otro modelo. ¿Usar {model} de todos modos?"
+        "description": "El dispositivo informa del tipo {device_type}, que no se reconoce como {model}, por lo que no se pudo verificar que sea ese modelo. Sus registros necesarios respondieron, pero las lecturas pueden ser incorrectas si es otro modelo. Sus controles aparecen al activar Permitir control, pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite. ¿Usar {model} de todos modos?"
       },
       "confirm_control": {
         "title": "Confirmar que se permite el control",
-        "description": "Con el control permitido, los cambios de entidades y las automatizaciones cambiarán los ajustes de tu inversor. Un ajuste erróneo puede detener el inversor, cambiar cómo usa la batería o la red, o costarte dinero.\n\nActivar las funciones de EMS desactiva la protección contra corriente inversa del inversor.\n\nCuando Home Assistant se detiene o esta instalación se recarga, intenta desactivar las funciones que activaste desde Home Assistant. Se hace lo posible, sin garantía. Si no se puede alcanzar el inversor o Home Assistant se detiene de golpe, pueden quedar activadas. El tiempo de espera de EMS del propio inversor puede entonces terminarlas, pero no ha demostrado ser fiable.\n\nPermitir el control también habilita hasta {count} entidades de control de este sistema, como las franjas del horario y los límites de la batería, para que se puedan mostrar y cambiar en los paneles. Leerlas sube la carga de {before} a hasta {after} de {budget} solicitudes por minuto. Las entidades aparecen unos 30 segundos después de guardar. Espera a que aparezcan antes de cambiar nada: el sistema se recarga una vez más cuando aparecen, y la recarga desactiva cualquier función de control de potencia activada antes.\n\n¿Permitir el control?",
+        "description": "Con el control permitido, los cambios de entidades y las automatizaciones cambiarán los ajustes de tu inversor. Un ajuste erróneo puede detener el inversor, cambiar cómo usa la batería o la red, o costarte dinero.\n\nActivar las funciones de EMS desactiva la protección contra corriente inversa del inversor.\n\nCuando Home Assistant se detiene o esta instalación se recarga, intenta desactivar las funciones que activaste desde Home Assistant. Se hace lo posible, sin garantía. Si no se puede alcanzar el inversor o Home Assistant se detiene de golpe, pueden quedar activadas. El tiempo de espera de EMS del propio inversor puede entonces terminarlas, pero no ha demostrado ser fiable.\n\nPermitir el control también habilita hasta {count} entidades de control de este sistema, como las franjas del horario y los límites de la batería, para que se puedan mostrar y cambiar en los paneles. Leerlas sube la carga de {before} a hasta {after} de {budget} solicitudes por minuto. Las entidades aparecen unos 30 segundos después de guardar. Espera a que aparezcan antes de cambiar nada: el sistema se recarga una vez más cuando aparecen, y la recarga desactiva cualquier función de control de potencia activada antes.\n\nEn un inversor que SAJ Local no admite, los controles aparecen pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite.\n\n¿Permitir el control?",
         "data": {
           "ems_heartbeat": "Latido de EMS (segundos)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Introduce un nombre de host o una dirección IP.",
       "invalid_unit_id": "Introduce un ID de unidad entero de 1 a 247.",
       "cannot_connect": "No se pudo conectar con el inversor o leerlo. Comprueba el punto de conexión e inténtalo de nuevo.",
-      "unsupported_device": "El dispositivo informa del tipo {device_type}, que no se reconoce automáticamente. Elige su modelo manualmente.",
+      "unsupported_device": "El dispositivo informa del tipo {device_type}, por lo que el inversor no se admite y no se reconoció automáticamente. Elige su modelo manualmente para leerlo sin control, o consulta qué hacer a continuación: {documentation_url}/es/user/troubleshooting.md",
       "invalid_device_data": "El inversor devolvió datos de identidad o de telemetría no válidos.",
       "timeout": "El inversor no respondió a tiempo. Comprueba el punto de conexión e inténtalo de nuevo.",
       "read_rejected": "El inversor rechazó la lectura de un registro necesario. Comprueba que sea un dispositivo y un modelo SAJ compatibles.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Opcional. Añade un prefijo a los ID de entidad de esta instalación, por ejemplo sensor.saj_house_pv_power en lugar de sensor.saj_pv_power. Úsalo cuando tengas más de un sistema SAJ. Solo letras minúsculas y dígitos, sin guiones bajos, hasta 32 caracteres, y dos instalaciones no pueden compartir el mismo. Cambiarlo renombra las entidades de esta instalación después de que confirmes.",
-          "allow_control": "Desactivado por defecto. Si se activa, los cambios de entidades, los botones y las automatizaciones pueden cambiar los ajustes del inversor. Los ajustes que ponen en servicio el inversor (contador, RS485, protocolo de batería, red, enlace del cargador de VE) siguen siendo de solo lectura. Se te pide confirmación al activarlo.",
+          "allow_control": "Desactivado por defecto. Si se activa, los cambios de entidades, los botones y las automatizaciones pueden cambiar los ajustes del inversor. Los ajustes que ponen en servicio el inversor (contador, RS485, protocolo de batería, red, enlace del cargador de VE) siguen siendo de solo lectura. Se te pide confirmación al activarlo. En un inversor que SAJ Local no admite, los controles aparecen pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite.",
           "ems_heartbeat": "Con qué frecuencia se leen los objetivos de las funciones de EMS que activas desde Home Assistant, y los límites de EMS, para mantenerlos activos, de 30 a 3600 segundos. El tiempo de espera de EMS del inversor debe ser mayor que este valor. Solo se muestra en los modelos con EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Confirmar modelo",
-        "description": "El dispositivo informa del tipo {device_type}, que no se reconoce como {model}, por lo que no se pudo verificar que sea ese modelo. Sus registros necesarios respondieron, pero las lecturas pueden ser incorrectas si es otro modelo. ¿Usar {model} de todos modos?"
+        "description": "El dispositivo informa del tipo {device_type}, que no se reconoce como {model}, por lo que no se pudo verificar que sea ese modelo. Sus registros necesarios respondieron, pero las lecturas pueden ser incorrectas si es otro modelo. Sus controles aparecen al activar Permitir control, pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite. ¿Usar {model} de todos modos?"
       },
       "confirm_prefix": {
         "title": "Confirmar el cambio de ID de entidad",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Confirmar que se permite el control",
-        "description": "Con el control permitido, los cambios de entidades y las automatizaciones cambiarán los ajustes de tu inversor. Un ajuste erróneo puede detener el inversor, cambiar cómo usa la batería o la red, o costarte dinero.\n\nActivar las funciones de EMS desactiva la protección contra corriente inversa del inversor.\n\nCuando Home Assistant se detiene o esta instalación se recarga, intenta desactivar las funciones que activaste desde Home Assistant. Se hace lo posible, sin garantía. Si no se puede alcanzar el inversor o Home Assistant se detiene de golpe, pueden quedar activadas. El tiempo de espera de EMS del propio inversor puede entonces terminarlas, pero no ha demostrado ser fiable.\n\nPermitir el control también habilita {count} entidades de control de este sistema, como las franjas del horario y los límites de la batería, para que se puedan mostrar y cambiar en los paneles. Leerlas sube la carga de {before} a {after} de {budget} solicitudes por minuto. Las entidades aparecen unos 30 segundos después de guardar. Espera a que aparezcan antes de cambiar nada: el sistema se recarga una vez más cuando aparecen, y la recarga desactiva cualquier función de control de potencia activada antes.\n\n¿Permitir el control?"
+        "description": "Con el control permitido, los cambios de entidades y las automatizaciones cambiarán los ajustes de tu inversor. Un ajuste erróneo puede detener el inversor, cambiar cómo usa la batería o la red, o costarte dinero.\n\nActivar las funciones de EMS desactiva la protección contra corriente inversa del inversor.\n\nCuando Home Assistant se detiene o esta instalación se recarga, intenta desactivar las funciones que activaste desde Home Assistant. Se hace lo posible, sin garantía. Si no se puede alcanzar el inversor o Home Assistant se detiene de golpe, pueden quedar activadas. El tiempo de espera de EMS del propio inversor puede entonces terminarlas, pero no ha demostrado ser fiable.\n\nPermitir el control también habilita {count} entidades de control de este sistema, como las franjas del horario y los límites de la batería, para que se puedan mostrar y cambiar en los paneles. Leerlas sube la carga de {before} a {after} de {budget} solicitudes por minuto. Las entidades aparecen unos 30 segundos después de guardar. Espera a que aparezcan antes de cambiar nada: el sistema se recarga una vez más cuando aparecen, y la recarga desactiva cualquier función de control de potencia activada antes.\n\nEn un inversor que SAJ Local no admite, los controles aparecen pero siguen bloqueados, porque SAJ Local no escribe en un inversor que no admite.\n\n¿Permitir el control?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Introduce un puerto y un ID de unidad válidos.",
       "invalid_scan_interval": "Introduce un intervalo de sondeo entero de al menos 10 segundos.",
       "cannot_connect": "No se pudo conectar con el inversor o leerlo. Comprueba el punto de conexión e inténtalo de nuevo.",
-      "unsupported_device": "El dispositivo informa del tipo {device_type}, que no se reconoce automáticamente. Elige su modelo manualmente.",
+      "unsupported_device": "El dispositivo informa del tipo {device_type}, por lo que el inversor no se admite y no se reconoció automáticamente. Elige su modelo manualmente para leerlo sin control, o consulta qué hacer a continuación: {documentation_url}/es/user/troubleshooting.md",
       "invalid_device_data": "El inversor devolvió datos de identidad o de telemetría no válidos.",
       "timeout": "El inversor no respondió a tiempo. Comprueba el punto de conexión e inténtalo de nuevo.",
       "read_rejected": "El inversor rechazó la lectura de un registro necesario. Comprueba que sea un dispositivo y un modelo SAJ compatibles.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Permitir control está desactivado, así que una programación no podría hacer nada. Activa primero Permitir control en Configurar.",
+        "model_unverified": "El inversor no se admite, así que sus controles están bloqueados y una programación no podría hacer nada. Consulta qué hacer a continuación: {documentation_url}/es/user/troubleshooting.md",
         "function_already_scheduled": "Esta función ya sigue una programación en este sistema.",
         "schedule_in_use": "Este ayudante de programación ya lo usa otra programación de control de potencia de este sistema.",
         "schedule_not_registered": "Este ayudante de programación no tiene entrada en el registro de entidades, por lo que la programación de control de potencia no podría seguir un cambio de nombre del ayudante. Elige un ayudante de programación creado en la interfaz."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} llega a un dispositivo no reconocido",
-      "description": "El dispositivo de la dirección de {installation} informa del tipo {device_type}, que no es un modelo reconocido. No se cargó. Se puede elegir un modelo en Configurar, donde se usa sin verificar."
+      "description": "El dispositivo de la dirección de {installation} informa del tipo {device_type}, por lo que el inversor no se admite. No se cargó. Elige un modelo en Configurar para usar el inversor sin verificar: sus lecturas aparecen, pero SAJ Local nunca escribe en él. Consulta [qué hacer a continuación]({documentation_url}/es/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} tiene los controles bloqueados",
+      "description": "Permitir control está activado en {installation}, pero el inversor no se admite, así que sus controles están bloqueados y SAJ Local nunca escribe en él. Lee [qué hacer a continuación]({documentation_url}/es/user/troubleshooting.md) e informa del inversor en el [gestor de incidencias]({issue_tracker_url}). Esta reparación desaparece cuando Permitir control se desactiva o el inversor se admite."
     },
     "registers_refused": {
       "title": "{installation} tiene lecturas que el inversor rechaza",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "El dispositivo conectado informa del tipo {device_type}, que no se reconoce. Elige su modelo en Configurar."
+      "message": "El dispositivo conectado informa del tipo {device_type}, por lo que el inversor no se admite. Elige su modelo en Configurar para leerlo sin control, o consulta qué hacer a continuación: {documentation_url}/es/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "El inversor devolvió datos de identidad o de telemetría no válidos."
@@ -3219,7 +3224,7 @@
       "message": "El control no está habilitado para esta instalación, por lo que no se cambió el inversor. Para permitir cambios, abre Ajustes, Dispositivos y servicios, SAJ Local, Configurar y activa Permitir control."
     },
     "model_unverified": {
-      "message": "No se pudo verificar el modelo de este inversor, por lo que no se pueden cambiar sus ajustes. No se cambió el inversor."
+      "message": "Este inversor no se admite, así que SAJ Local no escribe en él y no se pueden cambiar sus ajustes. No se cambió el inversor. Consulta qué hacer a continuación: {documentation_url}/es/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} es un ajuste de puesta en servicio y no se puede cambiar desde Home Assistant. No se cambió el inversor."

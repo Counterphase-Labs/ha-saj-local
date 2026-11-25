@@ -18,13 +18,13 @@ The Get started page adds your SAJ system to Home Assistant and says what you ge
 | Port | The Modbus TCP port. The default is 502. |
 | Unit ID | The Modbus unit ID, from 1 to 247. The default is 1. |
 | Seconds between updates | How often every enabled entity is read. The default is 60 and the lowest is 10. See [polling](polling.md). |
-| Model | Leave on Automatic. SAJ Local recognises the HS3 and the single-phase H2 from the device type that the inverter reports. |
+| Model | Leave on Automatic. SAJ Local recognises the three-phase HS3, the single-phase HS3 and the single-phase H2 from the device type that the inverter reports. |
 | Prefix | Optional. Leave empty for the first system. See [entities and the prefix](entities-and-prefix.md#the-prefix). |
 | Allow control | Off by default, so nothing can change a setting. See [changing settings](changing-settings.md). |
 
 SAJ Local connects to the inverter, reads the identity of the inverter and six core readings (operating mode, battery state of charge, load power, solar power, battery power and grid power) and creates the system. A register that one unit lacks does not stop setup. The system is titled SAJ followed by the serial number of the inverter.
 
-When setup fails, the form says what went wrong: no connection, no answer in time, a refused reading, invalid data, a device that is not recognised or a model that does not match the inverter. Nothing is saved until the check passes.
+When setup fails, the form says what went wrong: no connection, no answer in time, a refused reading, invalid data, an inverter that is not supported or a model that does not match the inverter. Nothing is saved until the check passes.
 
 ## What you get
 
@@ -39,13 +39,16 @@ Add SAJ Local again from Devices & services. SAJ Local refuses an endpoint or an
 
 ## When the inverter is not recognised
 
-When the inverter reports a device type that SAJ Local does not recognise, Automatic fails with an error that asks you to choose the model by hand. Choose HS3 or H2 in the Model field.
+When the inverter reports a device type that SAJ Local does not recognise, the inverter is not supported. Automatic fails with an error that says so, gives the next step and links to the [troubleshooting page](troubleshooting.md#allow-control-is-on-but-control-is-locked). To read the inverter without control, choose HS3 or H2 in the Model field.
 
 ![The Model field open, with Automatic, HS3 and H2](../../images/en-gb/getting-started-manual-model.png)
 
 - A choice that contradicts a recognised inverter is refused. Choose the model the error names, or Automatic.
 - For an unrecognised inverter, SAJ Local reads the required registers and asks you to confirm the model. The registers must answer first.
+- The confirmation says that the controls of an unsupported inverter appear when you switch on Allow control, but stay locked.
 - The device then shows the model as unverified. Readings can be wrong, because SAJ Local cannot check the readings against the device type, and every attempt to change a setting is refused.
+- If you choose HS3 by hand for a device type that the HS3 recognises, the model is verified.
+- Report the device type and the label of the inverter on the [issue tracker](https://github.com/Counterphase-Labs/ha-saj-local/issues), so that support can be added.
 
 ## Change a system later
 
@@ -53,5 +56,5 @@ Open Configure, the gear on the system's row on the SAJ Local integration page. 
 
 ## Not supported yet
 
-- Products other than the HS3 and the single-phase H2. See [supported equipment](supported-equipment.md).
+- Products other than the HS3 (three-phase or single-phase) and the single-phase H2. See [supported equipment](supported-equipment.md).
 - Finding the inverter on the network. You enter the address of the inverter.

@@ -1,6 +1,6 @@
 # Simulator Features
 
-The simulator is a standalone Docker service that answers Modbus TCP like an SAJ HS3 or H2 inverter, with a web page to watch and steer the simulated system. Developers use it to run the integration without real hardware.
+The simulator is a standalone Docker service that answers Modbus TCP like an SAJ HS3 (three-phase or one-phase) or H2 inverter, with a web page to watch and steer the simulated system. Developers use it to run the integration without real hardware.
 
 ## Simulated models
 
@@ -10,7 +10,8 @@ Files: [models.py](../saj_local_mock/models.py), [service.py](../saj_local_mock/
 
 Requirements: [Simulated models](requirements.md#simulated-models)
 
-- The simulator plays a three-phase HS3 of 5 to 12 kW, or a single-phase H2 of 3 to 6 kW, each reporting its own device type and serial.
+- The simulator plays a three-phase HS3 of 5 to 12 kW, a one-phase HS3 of 5 kW, or a one-phase H2 of 3 to 6 kW, each reporting its own device type and serial.
+- The one-phase HS3 reports device type `0x1410`, as a real HS3-5K-S2 does. It has one phase and at most two solar strings, so the second and third phase voltages read 0 on the grid output and on Meter A and Meter B. It serves the same registers, faults and settings as the three-phase HS3, including the EV charger.
 - Each simulator answers Modbus TCP reads and writes on its own port and unit ID, and accepts two clients at once by default.
 - The simulator serves the registers each model documents. The HS3 also answers a set of undocumented settings registers with fixed values.
 - On the HS3, the registers that real units serve with other meanings are served that way: the load power register holds solar plus battery power, the grid power register and the grid phase power registers hold inverter values, and the on-grid output phase powers hold the household load.
@@ -27,11 +28,12 @@ Requirements: [Simulated models](requirements.md#simulated-models)
 
 A scenario file sets up the simulated system: the model, its equipment and how it starts.
 
-Files: [scenario.py](../saj_local_mock/scenario.py), [hs3-battery.yaml](../scenarios/hs3-battery.yaml), [hs3-no-battery.yaml](../scenarios/hs3-no-battery.yaml), [hs3-ev.yaml](../scenarios/hs3-ev.yaml), [hs3-off-grid.yaml](../scenarios/hs3-off-grid.yaml), [hs3-full-house.yaml](../scenarios/hs3-full-house.yaml), [h2-battery.yaml](../scenarios/h2-battery.yaml), [h2-no-battery.yaml](../scenarios/h2-no-battery.yaml)
+Files: [scenario.py](../saj_local_mock/scenario.py), [hs3-battery.yaml](../scenarios/hs3-battery.yaml), [hs3-no-battery.yaml](../scenarios/hs3-no-battery.yaml), [hs3-one-phase.yaml](../scenarios/hs3-one-phase.yaml), [hs3-ev.yaml](../scenarios/hs3-ev.yaml), [hs3-off-grid.yaml](../scenarios/hs3-off-grid.yaml), [hs3-full-house.yaml](../scenarios/hs3-full-house.yaml), [hs3-unsupported.yaml](../scenarios/hs3-unsupported.yaml), [h2-battery.yaml](../scenarios/h2-battery.yaml), [h2-no-battery.yaml](../scenarios/h2-no-battery.yaml)
 
 Requirements: [Scenarios](requirements.md#scenarios)
 
-- Seven scenarios ship with the simulator: an HS3 with a battery, without a battery, with an EV charger, off grid, and with everything fitted, and an H2 with and without a battery.
+- Nine scenarios ship with the simulator: an HS3 with a battery, without a battery, with an EV charger, off grid, and with everything fitted, a one-phase HS3 with a battery, an HS3 with a battery that reports a device type SAJ Local does not recognise, and an H2 with and without a battery.
+- A scenario can set the device type the simulated controller reports, as a real controller of a different hardware version does. Without the setting, the device type of the model applies. A developer uses the setting to run a controller with a device type that no profile of SAJ Local recognises.
 - A scenario sets the model, rated power and serial; the Modbus port, unit ID, client limit and page port; the seed, start time and clock speed; whether the grid is connected; the solar strings; and the household load.
 - A scenario sets the battery's module count, module capacity and starting state of charge, Meter A and Meter B, the EV charger with its plug-in sessions, and one or two parallel inverters.
 - A scenario can also set the variation, faults and link faults the simulator starts with.

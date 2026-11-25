@@ -12,7 +12,7 @@ De pagina Statuskaart legt de statuskaart uit, die een systeem op één plek sam
 - Het laadniveau van de batterij, de temperaturen van de omvormer en de batterij en de modus buiten het net.
 - Met Energie van vandaag tonen aan, wat de standaard is, toont de kaart de zonne-, huis-, netafname-, netteruglevering-, batterijoplaad- en batterijontlaadenergie van vandaag.
 - Het aantal onderdelen van de apparatuur met een actieve storing, of dat er geen storingen zijn. Zie [apparaatstoringen](../faults-and-repairs.md#apparaatstoringen).
-- Of bediening is toegestaan voor het systeem. Zie [Bediening toestaan](../changing-settings.md#bediening-toestaan).
+- Of bediening is toegestaan voor het systeem. Wanneer de bediening is vergrendeld omdat de omvormer niet wordt ondersteund, zegt de kaart Omvormer niet ondersteund in plaats van Bediening uit. Zie [Bediening toestaan](../changing-settings.md#bediening-toestaan).
 
 ## Verschillen tussen de modellen
 

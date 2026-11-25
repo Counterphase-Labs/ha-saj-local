@@ -28,14 +28,15 @@ SAJ Local déclenche un problème de réparation pour une situation sur laquelle
 | --- | --- | --- |
 | Le système est réglé sur un mauvais modèle | L'onduleur à l'adresse s'identifie comme un autre modèle que celui choisi. | Un correctif adopte le modèle que SAJ Local a trouvé. Voir [remplacer l'onduleur](replacing-the-inverter.md). |
 | Le système atteint maintenant un autre onduleur | L'onduleur à l'adresse a un autre numéro de série. | Un correctif adopte le nouvel onduleur. Voir [remplacer l'onduleur](replacing-the-inverter.md). |
-| Le système atteint un appareil non reconnu | Le type d'appareil n'est pas un modèle reconnu. | Choisissez le modèle dans Configurer. SAJ Local utilise alors le modèle sans vérification. |
+| Le système atteint un appareil non reconnu | Le type d'appareil n'est pas un modèle reconnu, donc l'onduleur n'est pas pris en charge. | Choisissez le modèle dans Configurer. SAJ Local lit alors l'onduleur sans vérification et n'écrit jamais dessus. Signalez le type d'appareil, voir le [dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé). |
+| Le système a des commandes verrouillées | Autoriser le contrôle est activé, mais le modèle est non vérifié, donc l'onduleur n'est pas pris en charge. | Signalez l'onduleur sur le suivi des problèmes, voir le [dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé). Le problème disparaît quand Autoriser le contrôle est désactivé ou que l'onduleur est pris en charge. Le problème n'a pas de correction. |
 | Le système a des mesures que l'onduleur refuse | L'onduleur a refusé les mesures trois fois de suite. | Un correctif désactive les entités listées, pour que SAJ Local ne lise plus les entités. Voir [protéger l'onduleur](protecting-the-inverter.md#quand-londuleur-refuse-une-lecture). |
 | Le système ne répond plus | L'onduleur n'a pas répondu depuis 15 minutes. | Vérifiez l'alimentation, le réseau et les autres clients Modbus. Le problème disparaît à la première bonne lecture. |
 | L'équipement n'est plus détecté | Un équipement que SAJ Local avait détecté n'est plus détecté. | Vérifiez l'équipement, ou réglez l'équipement sur Non installé dans Configurer. Voir l'[équipement optionnel](optional-equipment.md#quand-léquipement-mémorisé-nest-plus-détecté). |
 
 ![Un problème de réparation dans Home Assistant qui indique que SAJ HS3MOCK000000000003 a des mesures que l'onduleur refuse](../../images/fr/faults-and-repairs-repair-issue.png)
 
-Les trois premiers problèmes sont les problèmes de modèle. Un seul des problèmes de modèle est ouvert pour un système, et le problème indiquant que le système ne répond plus n'est pas déclenché tant qu'un problème de modèle est ouvert.
+Les trois premiers problèmes sont les problèmes de modèle. Le problème des commandes verrouillées n'est pas un problème de modèle, et un système peut l'avoir en même temps que d'autres problèmes. Un seul des problèmes de modèle est ouvert pour un système, et le problème indiquant que le système ne répond plus n'est pas déclenché tant qu'un problème de modèle est ouvert.
 
 Un problème de réparation disparaît quand la situation du problème prend fin, ou quand vous supprimez le système. Le problème sur les mesures refusées disparaît aussi quand vous désactivez une entité listée.
 

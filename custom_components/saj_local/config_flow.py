@@ -52,6 +52,7 @@ from .const import (
     EQUIPMENT_SELECTOR,
     FUNCTION_SELECTOR,
     KEY_PLACEHOLDER,
+    LINK_PLACEHOLDERS,
     MAX_PORT,
     MAX_UNIT_ID,
     MIN_UNIT_ID,
@@ -60,7 +61,9 @@ from .const import (
     SUBENTRY_POLLING_GROUP,
     SUBENTRY_POWER_SCHEDULE,
     VALIDATION_LABEL,
+    ControlReason,
     PowerSchedule,
+    control_reason,
     enabled_entity_keys,
     enabled_keys,
     endpoint_guard,
@@ -95,7 +98,7 @@ from .saj.equipment import Setting
 from .saj.load import installation_load, requests_per_read
 from .saj.models import Equipment, PowerFunction, ems_rows
 from .saj.power_control import power_functions
-from .saj.profiles import AUTOMATIC, PROFILES, resolve_profile
+from .saj.profiles import AUTOMATIC, PROFILES, Resolution, resolve_profile
 from .saj.schedule import MIN_INTERVAL, Cadence
 from .saj.telemetry import read_telemetry, setup_keys
 
@@ -111,10 +114,15 @@ STEP_SAVE_GROUP = "save_group"
 STEP_CHANGE_SELECTION = "change_selection"
 BLOCK_SELECTOR = "block"
 ERROR_CONTROL_NOT_ALLOWED = "control_not_allowed"
+ERROR_MODEL_UNVERIFIED = "model_unverified"
 ERROR_FUNCTION_SCHEDULED = "function_already_scheduled"
 ERROR_SCHEDULE_IN_USE = "schedule_in_use"
 ERROR_SCHEDULE_NOT_REGISTERED = "schedule_not_registered"
 BASE_ERROR = "base"
+SCHEDULE_REFUSALS = {
+    ControlReason.CONTROL_OFF: ERROR_CONTROL_NOT_ALLOWED,
+    ControlReason.MODEL_UNVERIFIED: ERROR_MODEL_UNVERIFIED,
+}
 ENTITY_STATE_SELECTOR = "entity_state"
 EQUIPMENT_SETTING_TRANSLATION_KEY = "equipment_setting"
 NO_EQUIPMENT = "none"
@@ -1031,7 +1039,10 @@ class SajPowerScheduleFlow(ConfigSubentryFlow):
             schedule, errors = validate_schedule(
                 user_input=user_input,
                 registry=er.async_get(self.hass),
-                allowed=entry.options.get(CONF_ALLOW_CONTROL, False),
+                reason=control_reason(
+                    allow_control=entry.options.get(CONF_ALLOW_CONTROL, False),
+                    verified=_stored_resolution(entry=entry).detected,
+                ),
                 others=power_schedules(
                     entry=entry,
                     excluding=None if subentry is None else subentry.subentry_id,
@@ -1050,6 +1061,7 @@ class SajPowerScheduleFlow(ConfigSubentryFlow):
                 ),
             ),
             errors=errors,
+            description_placeholders=LINK_PLACEHOLDERS,
         )
 
     async def _save(
@@ -1069,14 +1081,14 @@ def validate_schedule(
     *,
     user_input: Mapping[str, Any],
     registry: er.EntityRegistry,
-    allowed: bool,
+    reason: ControlReason,
     others: Collection[PowerSchedule],
 ) -> tuple[PowerSchedule | None, dict[str, str]]:
     function = PowerFunction(user_input[CONF_FUNCTION])
     registered = registry.async_get(user_input[CONF_SCHEDULE])
     errors: dict[str, str] = {}
-    if not allowed:
-        errors[BASE_ERROR] = ERROR_CONTROL_NOT_ALLOWED
+    if reason in SCHEDULE_REFUSALS:
+        errors[BASE_ERROR] = SCHEDULE_REFUSALS[reason]
     if any(other.function == function for other in others):
         errors[CONF_FUNCTION] = ERROR_FUNCTION_SCHEDULED
     if registered is None:
@@ -1739,13 +1751,18 @@ def _has_ems_rows(*, fit: Fit) -> bool:
     return not keys.isdisjoint(ems_rows(profile=fit.profile).functions)
 
 
+def _stored_resolution(*, entry: ConfigEntry) -> Resolution:
+    return resolve_profile(
+        device_type=entry.data[CONF_DEVICE_TYPE],
+        selection=entry.data[CONF_MODEL],
+        profiles=PROFILES,
+    )
+
+
 def _stored_fit(*, entry: ConfigEntry) -> Fit:
     device_type = entry.data[CONF_DEVICE_TYPE]
-    resolution = resolve_profile(
-        device_type=device_type, selection=entry.data[CONF_MODEL], profiles=PROFILES
-    )
     return Fit(
-        profile=resolution.profile,
+        profile=_stored_resolution(entry=entry).profile,
         device_type=device_type,
         equipment=stored_fitted_equipment(entry=entry),
         pack_limit=stored_pack_limit(entry=entry),

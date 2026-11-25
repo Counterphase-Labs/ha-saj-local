@@ -43,6 +43,70 @@ def test_models_default_to_their_own_rating_and_serial():
     assert h2.device.serial_number != hs3.device.serial_number
 
 
+def test_the_one_phase_hs3_defaults_to_its_type_rating_and_two_strings():
+    scenario = parse_scenario(data={"device": {"model": "hs3-one-phase"}})
+
+    assert scenario.device.device_type == 0x1410
+    assert scenario.device.rated_power_w == 5000
+    assert scenario.device.model.phases == 1
+    assert scenario.site.pv_strings == (2500, 2500)
+
+
+@pytest.mark.parametrize(
+    ("model", "stated", "expected"),
+    [
+        ("hs3", None, 0x1610),
+        ("h2", None, 0x005A),
+        ("hs3-one-phase", None, 0x1410),
+        ("hs3", 0x1999, 0x1999),
+        ("hs3-one-phase", 0, 0),
+        ("h2", 0xFFFF, 0xFFFF),
+    ],
+)
+def test_the_device_type_is_the_one_stated_or_else_the_models_own(
+    model, stated, expected
+):
+    device = {"model": model} | ({} if stated is None else {"device_type": stated})
+
+    assert parse_scenario(data={"device": device}).device.device_type == expected
+
+
+@pytest.mark.parametrize("stated", [-1, 0x10000, "0x1410", True])
+def test_a_device_type_outside_one_register_is_refused(stated):
+    with pytest.raises(ScenarioError) as caught:
+        parse_scenario(data={"device": {"model": "hs3", "device_type": stated}})
+
+    assert caught.value.key == "device.device_type"
+
+
+def test_the_one_phase_hs3_refuses_a_third_string_and_a_rating_it_does_not_come_in():
+    with pytest.raises(ScenarioError) as strings:
+        parse_scenario(
+            data={
+                "device": {"model": "hs3-one-phase"},
+                "site": {"pv_strings": [{"peak_power_w": 1}] * 3},
+            }
+        )
+    with pytest.raises(ScenarioError) as rating:
+        parse_scenario(
+            data={"device": {"model": "hs3-one-phase", "rated_power_w": 6000}}
+        )
+
+    assert strings.value.key == "site.pv_strings"
+    assert rating.value.key == "device.rated_power_w"
+
+
+def test_a_stated_device_type_survives_an_export_of_the_scenario():
+    scenario = parse_scenario(
+        data={"device": {"model": "hs3-one-phase", "device_type": 0x1999}}
+    )
+
+    restored = parse_scenario(data=yaml.safe_load(dump_scenario(scenario=scenario)))
+
+    assert restored.device.device_type == 0x1999
+    assert restored == scenario
+
+
 def test_every_section_can_be_stated():
     scenario = parse_scenario(
         data={

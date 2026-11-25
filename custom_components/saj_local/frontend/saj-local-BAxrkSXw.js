@@ -578,7 +578,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 	});
 })), it = t((() => {
 	rt();
-})), at, ot, st, ct, lt, ut = t((() => {
+})), at, ot, st, ct, lt, ut, dt = t((() => {
 	at = "hass-action", ot = "/config/integrations/integration/saj_local", st = (e) => `/config/devices/device/${e}`, ct = ({ host: e, entityId: t }) => {
 		e.dispatchEvent(new CustomEvent(at, {
 			bubbles: !0,
@@ -591,7 +591,19 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				}
 			}
 		}));
-	}, lt = ({ host: e, path: t }) => {
+	}, lt = ({ host: e, url: t }) => {
+		e.dispatchEvent(new CustomEvent(at, {
+			bubbles: !0,
+			composed: !0,
+			detail: {
+				action: "tap",
+				config: { tap_action: {
+					action: "url",
+					url_path: t
+				} }
+			}
+		}));
+	}, ut = ({ host: e, path: t }) => {
 		e.dispatchEvent(new CustomEvent(at, {
 			bubbles: !0,
 			composed: !0,
@@ -604,868 +616,904 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}
 		}));
 	};
-})), dt, ft, pt, mt, ht, gt, _t, vt, yt, bt, xt, St, Ct, wt, Tt, Et, Dt, Ot, kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, Zt, Qt, $t, en, tn, nn, rn, an, on, sn, cn, ln, un, dn, fn, pn, mn, hn, gn, _n, vn, yn, bn, xn, Sn, Cn, wn, Tn, En, Dn, On, kn, An, jn, Mn, Nn, Pn, Fn, In, Ln, Rn, zn, Bn, Vn, Hn, Un, Wn, Gn, Kn, qn = t((() => {
-	dt = "SAJ-Local-System auswählen", ft = "SAJ-Local-Status", pt = "Betriebszustand und Anzahl der aktiven Fehler eines SAJ-Local-Systems", mt = "Antwortet nicht", ht = "Nicht verfügbar", gt = "In Arbeit", _t = "Drücken", vt = "Wochenzeitleiste", yt = "Die Steuerung ist für dieses System ausgeschaltet", bt = "Einstellungen öffnen", xt = "Noch nichts anzuzeigen", St = "Aktiviere die Entitäten ({kind}) auf der Geräteseite des Systems, um sie hier anzuzeigen.", Ct = "Geräteseite öffnen", wt = "Messwerte", Tt = "Konfiguration", Et = "Zeitplan", Dt = "Solar", Ot = "Batterie", kt = "Netz", At = "Haus", jt = "Wechselrichter", Mt = "Wallbox", Nt = "Notstromlast", Pt = "Zähler B", Ft = "Laden", It = "Entladen", Lt = "Netzbezug", Rt = "Einspeisung", zt = "Inaktiv", Bt = "Keine Fehler", Vt = "Fehler", Ht = "Steuerung", Ut = "Pack {number}", Wt = "{count} Fehler", Gt = "{count} Fehler", Kt = "Keine aktiven Fehler", qt = "Fehler quittieren", Jt = "Register und Bit stehen im Diagnosedownload", Yt = "Steuerung zugelassen", Xt = "Steuerung aus", Zt = "Dieses System hat keine Batterie", Qt = "Modus", $t = "Läuft gerade", en = "Lade- und Entladezeitfenster laufen nur im Modus Zeitsteuerung", tn = "Zeitfenster {number}", nn = "{count} Zeitfenster hat deaktivierte Entitäten", rn = "{count} Zeitfenster haben deaktivierte Entitäten", an = "Wochentage", on = "Positiv entlädt, negativ lädt", sn = "Positiv speist ein, negativ bezieht", cn = "Positiv gibt ab, negativ nimmt auf", ln = "Modus", un = "Batterie", dn = "Netz", fn = "Leistungssteuerung", pn = "Wallbox", mn = "Gerät", hn = "System", gn = "Solar-Strings anzeigen", _n = "Optionale Ausstattung anzeigen", vn = "Umfang", yn = "Dieses System", bn = "Parallelsystem", xn = "Energie von heute anzeigen", Sn = "Gruppen ohne Fehler anzeigen", Cn = "Batteriepacks anzeigen", wn = "Abschnitte", Tn = "Laden", En = "Entladen", Dn = "Wallbox", On = "Wochenzeitleiste anzeigen", kn = "SAJ-Local-Energiefluss", An = "Live-Leistung zwischen Solar, Batterie, Netz, Haus und der optionalen Ausstattung", jn = "SAJ-Local-Status", Mn = "Betriebszustand, Modus, wichtige Messwerte, Energie von heute, Fehler und ob die Steuerung zugelassen ist", Nn = "SAJ-Local-Fehler", Pn = "Aktive Fehler je Ausstattungsteil, mit Fehler quittieren", Fn = "SAJ-Local-Batterie", In = "Ladezustand mit Reserve und Grenzwerten, Batteriewerte und eine Zeile pro Pack", Ln = "SAJ-Local-Steuerung", Rn = "Die gemeinsamen Bedienelemente des Systems", zn = "SAJ-Local-Ladezeitplan", Bn = "Ladezeitfenster mit einer Wochenzeitleiste", Vn = "SAJ-Local-Entladezeitplan", Hn = "Entladezeitfenster mit einer Wochenzeitleiste", Un = "SAJ-Local-Wallbox-Zeitplan", Wn = "Wallbox-Zeitfenster mit einer Wochenzeitleiste", Gn = "SAJ-Local-Wochentage", Kn = {
-		choose_system: dt,
-		badge_name: ft,
-		badge_description: pt,
-		not_answering: mt,
-		unavailable: ht,
-		busy: gt,
-		press: _t,
-		week_timeline: vt,
-		locked_message: yt,
-		open_settings: bt,
-		empty_title: xt,
-		empty_enable: St,
-		open_device_page: Ct,
-		entity_kind_reading: wt,
-		entity_kind_configuration: Tt,
-		entity_kind_schedule: Et,
-		solar: Dt,
-		battery: Ot,
-		grid: kt,
-		home: At,
-		inverter: jt,
-		ev_charger: Mt,
-		backup_load: Nt,
-		meter_b: Pt,
-		charging: Ft,
-		discharging: It,
-		importing: Lt,
-		exporting: Rt,
-		idle: zt,
-		no_faults: Bt,
-		faults: Vt,
-		changes: Ht,
-		battery_pack: Ut,
-		faults_count_one: Wt,
-		faults_count_other: Gt,
-		no_active_faults: Kt,
-		clear_fault: qt,
-		see_diagnostics: Jt,
-		changes_allowed: Yt,
-		changes_off: Xt,
-		no_battery: Zt,
-		mode: Qt,
-		mode_running_now: $t,
-		time_of_use_notice: en,
-		slot_number: tn,
-		slots_left_out_one: nn,
-		slots_left_out_other: rn,
-		weekdays: an,
-		sign_battery: on,
-		sign_grid: sn,
-		sign_inverter: cn,
-		section_mode: ln,
-		section_battery: un,
-		section_grid: dn,
-		section_power_control: fn,
-		section_ev_charger: pn,
-		section_device: mn,
-		option_device: hn,
-		option_show_strings: gn,
-		option_show_optional_equipment: _n,
-		option_scope: vn,
-		option_scope_system: yn,
-		option_scope_parallel: bn,
-		option_show_energy: xn,
-		option_show_groups_without_faults: Sn,
-		option_show_packs: Cn,
-		option_sections: wn,
-		option_kind_charge: Tn,
-		option_kind_discharge: En,
-		option_kind_ev_charger: Dn,
-		option_show_timeline: On,
-		power_flow_card_name: kn,
-		power_flow_card_description: An,
-		status_card_name: jn,
-		status_card_description: Mn,
-		faults_card_name: Nn,
-		faults_card_description: Pn,
-		battery_card_name: Fn,
-		battery_card_description: In,
-		controls_card_name: Ln,
-		controls_card_description: Rn,
-		charge_schedule_card_name: zn,
-		charge_schedule_card_description: Bn,
-		discharge_schedule_card_name: Vn,
-		discharge_schedule_card_description: Hn,
-		ev_charger_schedule_card_name: Un,
-		ev_charger_schedule_card_description: Wn,
-		weekdays_feature_name: Gn
+})), ft, pt, mt, ht, gt, _t, vt, yt, bt, xt, St, Ct, wt, Tt, Et, Dt, Ot, kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, Zt, Qt, $t, en, tn, nn, rn, an, on, sn, cn, ln, un, dn, fn, pn, mn, hn, gn, _n, vn, yn, bn, xn, Sn, Cn, wn, Tn, En, Dn, On, kn, An, jn, Mn, Nn, Pn, Fn, In, Ln, Rn, zn, Bn, Vn, Hn, Un, Wn, Gn, Kn, qn, Jn, Yn, Xn, Zn, Qn = t((() => {
+	ft = "SAJ-Local-System auswählen", pt = "SAJ-Local-Status", mt = "Betriebszustand und Anzahl der aktiven Fehler eines SAJ-Local-Systems", ht = "Antwortet nicht", gt = "Nicht verfügbar", _t = "In Arbeit", vt = "Drücken", yt = "Wochenzeitleiste", bt = "Die Steuerung ist für dieses System ausgeschaltet", xt = "Die Steuerung ist gesperrt, weil dieser Wechselrichter nicht unterstützt wird", St = "Fehlerbehebung öffnen", Ct = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/de/user/troubleshooting.md", wt = "Einstellungen öffnen", Tt = "Noch nichts anzuzeigen", Et = "Aktiviere die Entitäten ({kind}) auf der Geräteseite des Systems, um sie hier anzuzeigen.", Dt = "Geräteseite öffnen", Ot = "Messwerte", kt = "Konfiguration", At = "Zeitplan", jt = "Solar", Mt = "Batterie", Nt = "Netz", Pt = "Haus", Ft = "Wechselrichter", It = "Wallbox", Lt = "Notstromlast", Rt = "Zähler B", zt = "Laden", Bt = "Entladen", Vt = "Netzbezug", Ht = "Einspeisung", Ut = "Inaktiv", Wt = "Keine Fehler", Gt = "Fehler", Kt = "Steuerung", qt = "Pack {number}", Jt = "{count} Fehler", Yt = "{count} Fehler", Xt = "Keine aktiven Fehler", Zt = "Fehler quittieren", Qt = "Register und Bit stehen im Diagnosedownload", $t = "Steuerung zugelassen", en = "Steuerung aus", tn = "Wechselrichter nicht unterstützt", nn = "Dieses System hat keine Batterie", rn = "Modus", an = "Läuft gerade", on = "Lade- und Entladezeitfenster laufen nur im Modus Zeitsteuerung", sn = "Zeitfenster {number}", cn = "{count} Zeitfenster hat deaktivierte Entitäten", ln = "{count} Zeitfenster haben deaktivierte Entitäten", un = "Wochentage", dn = "Positiv entlädt, negativ lädt", fn = "Positiv speist ein, negativ bezieht", pn = "Positiv gibt ab, negativ nimmt auf", mn = "Modus", hn = "Batterie", gn = "Netz", _n = "Leistungssteuerung", vn = "Wallbox", yn = "Gerät", bn = "System", xn = "Solar-Strings anzeigen", Sn = "Optionale Ausstattung anzeigen", Cn = "Umfang", wn = "Dieses System", Tn = "Parallelsystem", En = "Energie von heute anzeigen", Dn = "Gruppen ohne Fehler anzeigen", On = "Batteriepacks anzeigen", kn = "Abschnitte", An = "Laden", jn = "Entladen", Mn = "Wallbox", Nn = "Wochenzeitleiste anzeigen", Pn = "SAJ-Local-Energiefluss", Fn = "Live-Leistung zwischen Solar, Batterie, Netz, Haus und der optionalen Ausstattung", In = "SAJ-Local-Status", Ln = "Betriebszustand, Modus, wichtige Messwerte, Energie von heute, Fehler und ob die Steuerung zugelassen ist", Rn = "SAJ-Local-Fehler", zn = "Aktive Fehler je Ausstattungsteil, mit Fehler quittieren", Bn = "SAJ-Local-Batterie", Vn = "Ladezustand mit Reserve und Grenzwerten, Batteriewerte und eine Zeile pro Pack", Hn = "SAJ-Local-Steuerung", Un = "Die gemeinsamen Bedienelemente des Systems", Wn = "SAJ-Local-Ladezeitplan", Gn = "Ladezeitfenster mit einer Wochenzeitleiste", Kn = "SAJ-Local-Entladezeitplan", qn = "Entladezeitfenster mit einer Wochenzeitleiste", Jn = "SAJ-Local-Wallbox-Zeitplan", Yn = "Wallbox-Zeitfenster mit einer Wochenzeitleiste", Xn = "SAJ-Local-Wochentage", Zn = {
+		choose_system: ft,
+		badge_name: pt,
+		badge_description: mt,
+		not_answering: ht,
+		unavailable: gt,
+		busy: _t,
+		press: vt,
+		week_timeline: yt,
+		locked_message: bt,
+		locked_model_unverified: xt,
+		open_troubleshooting: St,
+		troubleshooting_url: Ct,
+		open_settings: wt,
+		empty_title: Tt,
+		empty_enable: Et,
+		open_device_page: Dt,
+		entity_kind_reading: Ot,
+		entity_kind_configuration: kt,
+		entity_kind_schedule: At,
+		solar: jt,
+		battery: Mt,
+		grid: Nt,
+		home: Pt,
+		inverter: Ft,
+		ev_charger: It,
+		backup_load: Lt,
+		meter_b: Rt,
+		charging: zt,
+		discharging: Bt,
+		importing: Vt,
+		exporting: Ht,
+		idle: Ut,
+		no_faults: Wt,
+		faults: Gt,
+		changes: Kt,
+		battery_pack: qt,
+		faults_count_one: Jt,
+		faults_count_other: Yt,
+		no_active_faults: Xt,
+		clear_fault: Zt,
+		see_diagnostics: Qt,
+		changes_allowed: $t,
+		changes_off: en,
+		changes_model_unverified: tn,
+		no_battery: nn,
+		mode: rn,
+		mode_running_now: an,
+		time_of_use_notice: on,
+		slot_number: sn,
+		slots_left_out_one: cn,
+		slots_left_out_other: ln,
+		weekdays: un,
+		sign_battery: dn,
+		sign_grid: fn,
+		sign_inverter: pn,
+		section_mode: mn,
+		section_battery: hn,
+		section_grid: gn,
+		section_power_control: _n,
+		section_ev_charger: vn,
+		section_device: yn,
+		option_device: bn,
+		option_show_strings: xn,
+		option_show_optional_equipment: Sn,
+		option_scope: Cn,
+		option_scope_system: wn,
+		option_scope_parallel: Tn,
+		option_show_energy: En,
+		option_show_groups_without_faults: Dn,
+		option_show_packs: On,
+		option_sections: kn,
+		option_kind_charge: An,
+		option_kind_discharge: jn,
+		option_kind_ev_charger: Mn,
+		option_show_timeline: Nn,
+		power_flow_card_name: Pn,
+		power_flow_card_description: Fn,
+		status_card_name: In,
+		status_card_description: Ln,
+		faults_card_name: Rn,
+		faults_card_description: zn,
+		battery_card_name: Bn,
+		battery_card_description: Vn,
+		controls_card_name: Hn,
+		controls_card_description: Un,
+		charge_schedule_card_name: Wn,
+		charge_schedule_card_description: Gn,
+		discharge_schedule_card_name: Kn,
+		discharge_schedule_card_description: qn,
+		ev_charger_schedule_card_name: Jn,
+		ev_charger_schedule_card_description: Yn,
+		weekdays_feature_name: Xn
 	};
-})), Jn, Yn, Xn, Zn, Qn, $n, er, tr, nr, rr, ir, ar, or, sr, cr, lr, ur, dr, fr, pr, mr, hr, gr, _r, vr, yr, br, xr, Sr, Cr, wr, Tr, Er, Dr, Or, kr, Ar, jr, Mr, Nr, Pr, Fr, Ir, Lr, Rr, zr, Br, Vr, Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, ni, ri, ii, ai, oi, si, ci, li, ui, di, fi, pi, mi, hi, gi, _i, vi, yi, bi, xi, Si, Ci, wi, Ti, Ei, Di, Oi, ki = t((() => {
-	Jn = "Choose a SAJ Local system", Yn = "SAJ Local status", Xn = "Operating state and active fault count of a SAJ Local system", Zn = "Not answering", Qn = "Unavailable", $n = "Working", er = "Press", tr = "Week timeline", nr = "Control is off for this system", rr = "Open settings", ir = "Nothing to show yet", ar = "Enable {kind} entities on the system's device page to show them here.", or = "Open device page", sr = "reading", cr = "configuration", lr = "schedule", ur = "Solar", dr = "Battery", fr = "Grid", pr = "Home", mr = "Inverter", hr = "EV charger", gr = "Backup load", _r = "Meter B", vr = "Charging", yr = "Discharging", br = "Importing", xr = "Exporting", Sr = "Idle", Cr = "No faults", wr = "Faults", Tr = "Control", Er = "Pack {number}", Dr = "{count} fault", Or = "{count} faults", kr = "No active faults", Ar = "Clear fault", jr = "See the diagnostics download for the register and bit", Mr = "Control allowed", Nr = "Control off", Pr = "This system has no battery", Fr = "Mode", Ir = "Running now", Lr = "Charge and discharge slots only run in time-of-use mode", Rr = "Slot {number}", zr = "{count} slot has disabled entities", Br = "{count} slots have disabled entities", Vr = "Days of the week", Hr = "Positive discharges, negative charges", Ur = "Positive exports, negative imports", Wr = "Positive puts out, negative takes in", Gr = "Mode", Kr = "Battery", qr = "Grid", Jr = "Power control", Yr = "EV charger", Xr = "Device", Zr = "System", Qr = "Show solar strings", $r = "Show optional equipment", ei = "Scope", ti = "This system", ni = "Parallel system", ri = "Show today's energy", ii = "Show groups without faults", ai = "Show battery packs", oi = "Sections", si = "Charge", ci = "Discharge", li = "EV charger", ui = "Show week timeline", di = "SAJ Local power flow", fi = "Live power between solar, battery, grid, home and the optional equipment", pi = "SAJ Local status", mi = "Operating state, mode, key readings, today's energy, faults and whether control is allowed", hi = "SAJ Local faults", gi = "Active faults per piece of equipment, with clear fault", _i = "SAJ Local battery", vi = "State of charge with reserve and limits, battery readings and one row per pack", yi = "SAJ Local controls", bi = "The shared controls the system offers", xi = "SAJ Local charge schedule", Si = "Charge slots with a week timeline", Ci = "SAJ Local discharge schedule", wi = "Discharge slots with a week timeline", Ti = "SAJ Local EV charger schedule", Ei = "EV charger slots with a week timeline", Di = "SAJ Local weekdays", Oi = {
-		choose_system: Jn,
-		badge_name: Yn,
-		badge_description: Xn,
-		not_answering: Zn,
-		unavailable: Qn,
-		busy: $n,
-		press: er,
-		week_timeline: tr,
-		locked_message: nr,
-		open_settings: rr,
-		empty_title: ir,
-		empty_enable: ar,
-		open_device_page: or,
-		entity_kind_reading: sr,
-		entity_kind_configuration: cr,
-		entity_kind_schedule: lr,
-		solar: ur,
-		battery: dr,
-		grid: fr,
-		home: pr,
-		inverter: mr,
-		ev_charger: hr,
-		backup_load: gr,
-		meter_b: _r,
-		charging: vr,
-		discharging: yr,
-		importing: br,
-		exporting: xr,
-		idle: Sr,
-		no_faults: Cr,
-		faults: wr,
-		changes: Tr,
-		battery_pack: Er,
-		faults_count_one: Dr,
-		faults_count_other: Or,
-		no_active_faults: kr,
-		clear_fault: Ar,
-		see_diagnostics: jr,
-		changes_allowed: Mr,
-		changes_off: Nr,
-		no_battery: Pr,
-		mode: Fr,
-		mode_running_now: Ir,
-		time_of_use_notice: Lr,
-		slot_number: Rr,
-		slots_left_out_one: zr,
-		slots_left_out_other: Br,
-		weekdays: Vr,
-		sign_battery: Hr,
-		sign_grid: Ur,
-		sign_inverter: Wr,
-		section_mode: Gr,
-		section_battery: Kr,
-		section_grid: qr,
-		section_power_control: Jr,
-		section_ev_charger: Yr,
-		section_device: Xr,
-		option_device: Zr,
-		option_show_strings: Qr,
-		option_show_optional_equipment: $r,
-		option_scope: ei,
-		option_scope_system: ti,
-		option_scope_parallel: ni,
-		option_show_energy: ri,
-		option_show_groups_without_faults: ii,
-		option_show_packs: ai,
-		option_sections: oi,
-		option_kind_charge: si,
-		option_kind_discharge: ci,
-		option_kind_ev_charger: li,
-		option_show_timeline: ui,
-		power_flow_card_name: di,
-		power_flow_card_description: fi,
-		status_card_name: pi,
-		status_card_description: mi,
-		faults_card_name: hi,
-		faults_card_description: gi,
-		battery_card_name: _i,
-		battery_card_description: vi,
-		controls_card_name: yi,
-		controls_card_description: bi,
-		charge_schedule_card_name: xi,
-		charge_schedule_card_description: Si,
-		discharge_schedule_card_name: Ci,
-		discharge_schedule_card_description: wi,
-		ev_charger_schedule_card_name: Ti,
-		ev_charger_schedule_card_description: Ei,
-		weekdays_feature_name: Di
+})), $n, er, tr, nr, rr, ir, ar, or, sr, cr, lr, ur, dr, fr, pr, mr, hr, gr, _r, vr, yr, br, xr, Sr, Cr, wr, Tr, Er, Dr, Or, kr, Ar, jr, Mr, Nr, Pr, Fr, Ir, Lr, Rr, zr, Br, Vr, Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, ni, ri, ii, ai, oi, si, ci, li, ui, di, fi, pi, mi, hi, gi, _i, vi, yi, bi, xi, Si, Ci, wi, Ti, Ei, Di, Oi, ki, Ai, ji, Mi, Ni, Pi, Fi, Ii, Li, Ri = t((() => {
+	$n = "Choose a SAJ Local system", er = "SAJ Local status", tr = "Operating state and active fault count of a SAJ Local system", nr = "Not answering", rr = "Unavailable", ir = "Working", ar = "Press", or = "Week timeline", sr = "Control is off for this system", cr = "The controls are locked because this inverter is not supported", lr = "Open troubleshooting", ur = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/en-gb/user/troubleshooting.md", dr = "Open settings", fr = "Nothing to show yet", pr = "Enable {kind} entities on the system's device page to show them here.", mr = "Open device page", hr = "reading", gr = "configuration", _r = "schedule", vr = "Solar", yr = "Battery", br = "Grid", xr = "Home", Sr = "Inverter", Cr = "EV charger", wr = "Backup load", Tr = "Meter B", Er = "Charging", Dr = "Discharging", Or = "Importing", kr = "Exporting", Ar = "Idle", jr = "No faults", Mr = "Faults", Nr = "Control", Pr = "Pack {number}", Fr = "{count} fault", Ir = "{count} faults", Lr = "No active faults", Rr = "Clear fault", zr = "See the diagnostics download for the register and bit", Br = "Control allowed", Vr = "Control off", Hr = "Inverter not supported", Ur = "This system has no battery", Wr = "Mode", Gr = "Running now", Kr = "Charge and discharge slots only run in time-of-use mode", qr = "Slot {number}", Jr = "{count} slot has disabled entities", Yr = "{count} slots have disabled entities", Xr = "Days of the week", Zr = "Positive discharges, negative charges", Qr = "Positive exports, negative imports", $r = "Positive puts out, negative takes in", ei = "Mode", ti = "Battery", ni = "Grid", ri = "Power control", ii = "EV charger", ai = "Device", oi = "System", si = "Show solar strings", ci = "Show optional equipment", li = "Scope", ui = "This system", di = "Parallel system", fi = "Show today's energy", pi = "Show groups without faults", mi = "Show battery packs", hi = "Sections", gi = "Charge", _i = "Discharge", vi = "EV charger", yi = "Show week timeline", bi = "SAJ Local power flow", xi = "Live power between solar, battery, grid, home and the optional equipment", Si = "SAJ Local status", Ci = "Operating state, mode, key readings, today's energy, faults and whether control is allowed", wi = "SAJ Local faults", Ti = "Active faults per piece of equipment, with clear fault", Ei = "SAJ Local battery", Di = "State of charge with reserve and limits, battery readings and one row per pack", Oi = "SAJ Local controls", ki = "The shared controls the system offers", Ai = "SAJ Local charge schedule", ji = "Charge slots with a week timeline", Mi = "SAJ Local discharge schedule", Ni = "Discharge slots with a week timeline", Pi = "SAJ Local EV charger schedule", Fi = "EV charger slots with a week timeline", Ii = "SAJ Local weekdays", Li = {
+		choose_system: $n,
+		badge_name: er,
+		badge_description: tr,
+		not_answering: nr,
+		unavailable: rr,
+		busy: ir,
+		press: ar,
+		week_timeline: or,
+		locked_message: sr,
+		locked_model_unverified: cr,
+		open_troubleshooting: lr,
+		troubleshooting_url: ur,
+		open_settings: dr,
+		empty_title: fr,
+		empty_enable: pr,
+		open_device_page: mr,
+		entity_kind_reading: hr,
+		entity_kind_configuration: gr,
+		entity_kind_schedule: _r,
+		solar: vr,
+		battery: yr,
+		grid: br,
+		home: xr,
+		inverter: Sr,
+		ev_charger: Cr,
+		backup_load: wr,
+		meter_b: Tr,
+		charging: Er,
+		discharging: Dr,
+		importing: Or,
+		exporting: kr,
+		idle: Ar,
+		no_faults: jr,
+		faults: Mr,
+		changes: Nr,
+		battery_pack: Pr,
+		faults_count_one: Fr,
+		faults_count_other: Ir,
+		no_active_faults: Lr,
+		clear_fault: Rr,
+		see_diagnostics: zr,
+		changes_allowed: Br,
+		changes_off: Vr,
+		changes_model_unverified: Hr,
+		no_battery: Ur,
+		mode: Wr,
+		mode_running_now: Gr,
+		time_of_use_notice: Kr,
+		slot_number: qr,
+		slots_left_out_one: Jr,
+		slots_left_out_other: Yr,
+		weekdays: Xr,
+		sign_battery: Zr,
+		sign_grid: Qr,
+		sign_inverter: $r,
+		section_mode: ei,
+		section_battery: ti,
+		section_grid: ni,
+		section_power_control: ri,
+		section_ev_charger: ii,
+		section_device: ai,
+		option_device: oi,
+		option_show_strings: si,
+		option_show_optional_equipment: ci,
+		option_scope: li,
+		option_scope_system: ui,
+		option_scope_parallel: di,
+		option_show_energy: fi,
+		option_show_groups_without_faults: pi,
+		option_show_packs: mi,
+		option_sections: hi,
+		option_kind_charge: gi,
+		option_kind_discharge: _i,
+		option_kind_ev_charger: vi,
+		option_show_timeline: yi,
+		power_flow_card_name: bi,
+		power_flow_card_description: xi,
+		status_card_name: Si,
+		status_card_description: Ci,
+		faults_card_name: wi,
+		faults_card_description: Ti,
+		battery_card_name: Ei,
+		battery_card_description: Di,
+		controls_card_name: Oi,
+		controls_card_description: ki,
+		charge_schedule_card_name: Ai,
+		charge_schedule_card_description: ji,
+		discharge_schedule_card_name: Mi,
+		discharge_schedule_card_description: Ni,
+		ev_charger_schedule_card_name: Pi,
+		ev_charger_schedule_card_description: Fi,
+		weekdays_feature_name: Ii
 	};
-})), Ai, ji, Mi, Ni, Pi, Fi, Ii, Li, Ri, zi, Bi, Vi, Hi, Ui, Wi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca, wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao, oo, so, co, lo, uo, fo = t((() => {
-	Ai = "Elige un sistema SAJ Local", ji = "Estado de SAJ Local", Mi = "Estado de funcionamiento y número de fallos activos de un sistema SAJ Local", Ni = "Sin respuesta", Pi = "No disponible", Fi = "Procesando", Ii = "Pulsar", Li = "Línea de tiempo semanal", Ri = "El control está desactivado para este sistema", zi = "Abrir ajustes", Bi = "Nada que mostrar todavía", Vi = "Habilita las entidades de {kind} en la página del dispositivo del sistema para mostrarlas aquí.", Hi = "Abrir la página del dispositivo", Ui = "lectura", Wi = "configuración", Gi = "programación", Ki = "Solar", qi = "Batería", Ji = "Casa", Yi = "Inversor", Xi = "Cargador de VE", Zi = "Carga de respaldo", Qi = "Contador B", $i = "Cargando", ea = "Descargando", ta = "Importando", na = "Exportando", ra = "Inactivo", ia = "Sin fallos", aa = "Fallos", oa = "Control", sa = "Módulo {number}", ca = "{count} fallo", la = "{count} de fallos", ua = "{count} fallos", da = "Sin fallos activos", fa = "Borrar fallo", pa = "Consulta la descarga de diagnósticos para ver el registro Modbus y el bit", ma = "Control permitido", ha = "Control desactivado", ga = "Este sistema no tiene batería", _a = "Modo", va = "En marcha ahora", ya = "Las franjas de carga y descarga solo funcionan en el modo horario programado", ba = "Franja {number}", xa = "{count} franja tiene entidades deshabilitadas", Sa = "{count} de franjas tienen entidades deshabilitadas", Ca = "{count} franjas tienen entidades deshabilitadas", wa = "Días de la semana", Ta = "Positivo descarga, negativo carga", Ea = "Positivo exporta, negativo importa", Da = "Positivo entrega, negativo absorbe", Oa = "Modo", ka = "Batería", Aa = "Control de potencia", ja = "Cargador de VE", Ma = "Dispositivo", Na = "Sistema", Pa = "Mostrar strings solares", Fa = "Mostrar equipo opcional", Ia = "Ámbito", La = "Este sistema", Ra = "Sistema en paralelo", za = "Mostrar la energía de hoy", Ba = "Mostrar grupos sin fallos", Va = "Mostrar módulos de batería", Ha = "Secciones", Ua = "Carga", Wa = "Descarga", Ga = "Cargador de VE", Ka = "Mostrar línea de tiempo semanal", qa = "Flujo de potencia de SAJ Local", Ja = "Potencia en vivo entre solar, batería, red, casa y el equipo opcional", Ya = "Estado de SAJ Local", Xa = "Estado de funcionamiento, modo, lecturas clave, energía de hoy, fallos y si se permite el control", Za = "Fallos de SAJ Local", Qa = "Fallos activos por equipo, con borrar fallo", $a = "Batería de SAJ Local", eo = "Estado de carga con reserva y límites, lecturas de la batería y una fila por módulo", to = "Controles de SAJ Local", no = "Los controles compartidos que ofrece el sistema", ro = "Programación de carga de SAJ Local", io = "Franjas de carga con una línea de tiempo semanal", ao = "Programación de descarga de SAJ Local", oo = "Franjas de descarga con una línea de tiempo semanal", so = "Programación del cargador de VE de SAJ Local", co = "Franjas del cargador de VE con una línea de tiempo semanal", lo = "Días de la semana de SAJ Local", uo = {
-		choose_system: Ai,
-		badge_name: ji,
-		badge_description: Mi,
-		not_answering: Ni,
-		unavailable: Pi,
-		busy: Fi,
-		press: Ii,
-		week_timeline: Li,
-		locked_message: Ri,
-		open_settings: zi,
-		empty_title: Bi,
-		empty_enable: Vi,
-		open_device_page: Hi,
-		entity_kind_reading: Ui,
-		entity_kind_configuration: Wi,
-		entity_kind_schedule: Gi,
-		solar: Ki,
-		battery: qi,
+})), zi, Bi, Vi, Hi, Ui, Wi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca, wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao, oo, so, co, lo, uo, fo, po, mo, ho, go, _o, vo, yo, bo, xo, So, Co, wo, To = t((() => {
+	zi = "Elige un sistema SAJ Local", Bi = "Estado de SAJ Local", Vi = "Estado de funcionamiento y número de fallos activos de un sistema SAJ Local", Hi = "Sin respuesta", Ui = "No disponible", Wi = "Procesando", Gi = "Pulsar", Ki = "Línea de tiempo semanal", qi = "El control está desactivado para este sistema", Ji = "Los controles están bloqueados porque este inversor no es compatible", Yi = "Abrir la solución de problemas", Xi = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/es/user/troubleshooting.md", Zi = "Abrir ajustes", Qi = "Nada que mostrar todavía", $i = "Habilita las entidades de {kind} en la página del dispositivo del sistema para mostrarlas aquí.", ea = "Abrir la página del dispositivo", ta = "lectura", na = "configuración", ra = "programación", ia = "Solar", aa = "Batería", oa = "Casa", sa = "Inversor", ca = "Cargador de VE", la = "Carga de respaldo", ua = "Contador B", da = "Cargando", fa = "Descargando", pa = "Importando", ma = "Exportando", ha = "Inactivo", ga = "Sin fallos", _a = "Fallos", va = "Control", ya = "Módulo {number}", ba = "{count} fallo", xa = "{count} de fallos", Sa = "{count} fallos", Ca = "Sin fallos activos", wa = "Borrar fallo", Ta = "Consulta la descarga de diagnósticos para ver el registro Modbus y el bit", Ea = "Control permitido", Da = "Control desactivado", Oa = "Inversor no compatible", ka = "Este sistema no tiene batería", Aa = "Modo", ja = "En marcha ahora", Ma = "Las franjas de carga y descarga solo funcionan en el modo horario programado", Na = "Franja {number}", Pa = "{count} franja tiene entidades deshabilitadas", Fa = "{count} de franjas tienen entidades deshabilitadas", Ia = "{count} franjas tienen entidades deshabilitadas", La = "Días de la semana", Ra = "Positivo descarga, negativo carga", za = "Positivo exporta, negativo importa", Ba = "Positivo entrega, negativo absorbe", Va = "Modo", Ha = "Batería", Ua = "Control de potencia", Wa = "Cargador de VE", Ga = "Dispositivo", Ka = "Sistema", qa = "Mostrar strings solares", Ja = "Mostrar equipo opcional", Ya = "Ámbito", Xa = "Este sistema", Za = "Sistema en paralelo", Qa = "Mostrar la energía de hoy", $a = "Mostrar grupos sin fallos", eo = "Mostrar módulos de batería", to = "Secciones", no = "Carga", ro = "Descarga", io = "Cargador de VE", ao = "Mostrar línea de tiempo semanal", oo = "Flujo de potencia de SAJ Local", so = "Potencia en vivo entre solar, batería, red, casa y el equipo opcional", co = "Estado de SAJ Local", lo = "Estado de funcionamiento, modo, lecturas clave, energía de hoy, fallos y si se permite el control", uo = "Fallos de SAJ Local", fo = "Fallos activos por equipo, con borrar fallo", po = "Batería de SAJ Local", mo = "Estado de carga con reserva y límites, lecturas de la batería y una fila por módulo", ho = "Controles de SAJ Local", go = "Los controles compartidos que ofrece el sistema", _o = "Programación de carga de SAJ Local", vo = "Franjas de carga con una línea de tiempo semanal", yo = "Programación de descarga de SAJ Local", bo = "Franjas de descarga con una línea de tiempo semanal", xo = "Programación del cargador de VE de SAJ Local", So = "Franjas del cargador de VE con una línea de tiempo semanal", Co = "Días de la semana de SAJ Local", wo = {
+		choose_system: zi,
+		badge_name: Bi,
+		badge_description: Vi,
+		not_answering: Hi,
+		unavailable: Ui,
+		busy: Wi,
+		press: Gi,
+		week_timeline: Ki,
+		locked_message: qi,
+		locked_model_unverified: Ji,
+		open_troubleshooting: Yi,
+		troubleshooting_url: Xi,
+		open_settings: Zi,
+		empty_title: Qi,
+		empty_enable: $i,
+		open_device_page: ea,
+		entity_kind_reading: ta,
+		entity_kind_configuration: na,
+		entity_kind_schedule: ra,
+		solar: ia,
+		battery: aa,
 		grid: "Red",
-		home: Ji,
-		inverter: Yi,
-		ev_charger: Xi,
-		backup_load: Zi,
-		meter_b: Qi,
-		charging: $i,
-		discharging: ea,
-		importing: ta,
-		exporting: na,
-		idle: ra,
-		no_faults: ia,
-		faults: aa,
-		changes: oa,
-		battery_pack: sa,
-		faults_count_one: ca,
-		faults_count_many: la,
-		faults_count_other: ua,
-		no_active_faults: da,
-		clear_fault: fa,
-		see_diagnostics: pa,
-		changes_allowed: ma,
-		changes_off: ha,
-		no_battery: ga,
-		mode: _a,
-		mode_running_now: va,
-		time_of_use_notice: ya,
-		slot_number: ba,
-		slots_left_out_one: xa,
-		slots_left_out_many: Sa,
-		slots_left_out_other: Ca,
-		weekdays: wa,
-		sign_battery: Ta,
-		sign_grid: Ea,
-		sign_inverter: Da,
-		section_mode: Oa,
-		section_battery: ka,
+		home: oa,
+		inverter: sa,
+		ev_charger: ca,
+		backup_load: la,
+		meter_b: ua,
+		charging: da,
+		discharging: fa,
+		importing: pa,
+		exporting: ma,
+		idle: ha,
+		no_faults: ga,
+		faults: _a,
+		changes: va,
+		battery_pack: ya,
+		faults_count_one: ba,
+		faults_count_many: xa,
+		faults_count_other: Sa,
+		no_active_faults: Ca,
+		clear_fault: wa,
+		see_diagnostics: Ta,
+		changes_allowed: Ea,
+		changes_off: Da,
+		changes_model_unverified: Oa,
+		no_battery: ka,
+		mode: Aa,
+		mode_running_now: ja,
+		time_of_use_notice: Ma,
+		slot_number: Na,
+		slots_left_out_one: Pa,
+		slots_left_out_many: Fa,
+		slots_left_out_other: Ia,
+		weekdays: La,
+		sign_battery: Ra,
+		sign_grid: za,
+		sign_inverter: Ba,
+		section_mode: Va,
+		section_battery: Ha,
 		section_grid: "Red",
-		section_power_control: Aa,
-		section_ev_charger: ja,
-		section_device: Ma,
-		option_device: Na,
-		option_show_strings: Pa,
-		option_show_optional_equipment: Fa,
-		option_scope: Ia,
-		option_scope_system: La,
-		option_scope_parallel: Ra,
-		option_show_energy: za,
-		option_show_groups_without_faults: Ba,
-		option_show_packs: Va,
-		option_sections: Ha,
-		option_kind_charge: Ua,
-		option_kind_discharge: Wa,
-		option_kind_ev_charger: Ga,
-		option_show_timeline: Ka,
-		power_flow_card_name: qa,
-		power_flow_card_description: Ja,
-		status_card_name: Ya,
-		status_card_description: Xa,
-		faults_card_name: Za,
-		faults_card_description: Qa,
-		battery_card_name: $a,
-		battery_card_description: eo,
-		controls_card_name: to,
-		controls_card_description: no,
-		charge_schedule_card_name: ro,
-		charge_schedule_card_description: io,
-		discharge_schedule_card_name: ao,
-		discharge_schedule_card_description: oo,
-		ev_charger_schedule_card_name: so,
-		ev_charger_schedule_card_description: co,
-		weekdays_feature_name: lo
+		section_power_control: Ua,
+		section_ev_charger: Wa,
+		section_device: Ga,
+		option_device: Ka,
+		option_show_strings: qa,
+		option_show_optional_equipment: Ja,
+		option_scope: Ya,
+		option_scope_system: Xa,
+		option_scope_parallel: Za,
+		option_show_energy: Qa,
+		option_show_groups_without_faults: $a,
+		option_show_packs: eo,
+		option_sections: to,
+		option_kind_charge: no,
+		option_kind_discharge: ro,
+		option_kind_ev_charger: io,
+		option_show_timeline: ao,
+		power_flow_card_name: oo,
+		power_flow_card_description: so,
+		status_card_name: co,
+		status_card_description: lo,
+		faults_card_name: uo,
+		faults_card_description: fo,
+		battery_card_name: po,
+		battery_card_description: mo,
+		controls_card_name: ho,
+		controls_card_description: go,
+		charge_schedule_card_name: _o,
+		charge_schedule_card_description: vo,
+		discharge_schedule_card_name: yo,
+		discharge_schedule_card_description: bo,
+		ev_charger_schedule_card_name: xo,
+		ev_charger_schedule_card_description: So,
+		weekdays_feature_name: Co
 	};
-})), po, mo, ho, go, _o, vo, yo, bo, xo, So, Co, wo, To, Eo, Do, Oo, ko, Ao, jo, Mo, No, Po, Fo, Io, Lo, Ro, zo, Bo, Vo, Ho, Uo, Wo, Go, Ko, qo, Jo, Yo, Xo, Zo, Qo, $o, es, ts, ns, rs, is, as, os, ss, cs, ls, us, ds, fs, ps, ms, hs, gs, _s, vs, ys, bs, xs, Ss, Cs, ws, Ts, Es, Ds, Os, ks, As, js, Ms, Ns, Ps, Fs, Is, Ls, Rs, zs, Bs, Vs, Hs, Us, Ws, Gs, Ks, qs, Js, Ys, Xs = t((() => {
-	po = "Choisir un système SAJ Local", mo = "État de SAJ Local", ho = "État de fonctionnement et nombre de défauts actifs d'un système SAJ Local", go = "Ne répond pas", _o = "Indisponible", vo = "En cours", yo = "Appuyer", bo = "Chronologie de la semaine", xo = "Le contrôle est désactivé pour ce système", So = "Ouvrir les paramètres", Co = "Rien à afficher pour le moment", wo = "Activez les entités de {kind} sur la page de l'appareil du système pour les afficher ici.", To = "Ouvrir la page de l'appareil", Eo = "mesure", Do = "configuration", Oo = "programme", ko = "Solaire", Ao = "Batterie", jo = "Réseau", Mo = "Maison", No = "Onduleur", Po = "Chargeur de VE", Fo = "Circuit de secours", Io = "Compteur B", Lo = "Charge", Ro = "Décharge", zo = "Soutirage", Bo = "Injection", Vo = "Inactif", Ho = "Aucun défaut", Uo = "Défauts", Wo = "Contrôle", Go = "Module {number}", Ko = "{count} défaut", qo = "{count} de défauts", Jo = "{count} défauts", Yo = "Aucun défaut actif", Xo = "Effacer le défaut", Zo = "Consultez le téléchargement des diagnostics pour le registre et le bit", Qo = "Contrôle autorisé", $o = "Contrôle désactivé", es = "Ce système n'a pas de batterie", ts = "Mode", ns = "En cours", rs = "Les plages de charge et de décharge ne s'exécutent qu'en mode horaire", is = "Plage {number}", as = "{count} plage a des entités désactivées", os = "{count} de plages ont des entités désactivées", ss = "{count} plages ont des entités désactivées", cs = "Jours de la semaine", ls = "Positif : décharge, négatif : charge", us = "Positif : injection, négatif : soutirage", ds = "Positif : fournit, négatif : absorbe", fs = "Mode", ps = "Batterie", ms = "Réseau", hs = "Pilotage de puissance", gs = "Chargeur de VE", _s = "Appareil", vs = "Système", ys = "Afficher les chaînes solaires", bs = "Afficher l'équipement optionnel", xs = "Périmètre", Ss = "Ce système", Cs = "Système en parallèle", ws = "Afficher l'énergie du jour", Ts = "Afficher les groupes sans défaut", Es = "Afficher les modules de batterie", Ds = "Sections", Os = "Charge", ks = "Décharge", As = "Chargeur de VE", js = "Afficher la chronologie de la semaine", Ms = "Flux de puissance SAJ Local", Ns = "Puissance en direct entre le solaire, la batterie, le réseau, la maison et l'équipement optionnel", Ps = "État de SAJ Local", Fs = "État de fonctionnement, mode, mesures clés, énergie du jour, défauts et autorisation du contrôle", Is = "Défauts de SAJ Local", Ls = "Défauts actifs par équipement, avec effacement du défaut", Rs = "Batterie de SAJ Local", zs = "État de charge avec réserve et limites, mesures de la batterie et une ligne par module", Bs = "Contrôle de SAJ Local", Vs = "Les commandes communes que le système propose", Hs = "Programme de charge de SAJ Local", Us = "Plages de charge avec une chronologie de la semaine", Ws = "Programme de décharge de SAJ Local", Gs = "Plages de décharge avec une chronologie de la semaine", Ks = "Programme du chargeur de VE de SAJ Local", qs = "Plages du chargeur de VE avec une chronologie de la semaine", Js = "Jours de la semaine de SAJ Local", Ys = {
-		choose_system: po,
-		badge_name: mo,
-		badge_description: ho,
-		not_answering: go,
-		unavailable: _o,
-		busy: vo,
-		press: yo,
-		week_timeline: bo,
-		locked_message: xo,
-		open_settings: So,
-		empty_title: Co,
-		empty_enable: wo,
-		open_device_page: To,
-		entity_kind_reading: Eo,
-		entity_kind_configuration: Do,
-		entity_kind_schedule: Oo,
-		solar: ko,
-		battery: Ao,
-		grid: jo,
-		home: Mo,
-		inverter: No,
-		ev_charger: Po,
-		backup_load: Fo,
-		meter_b: Io,
-		charging: Lo,
-		discharging: Ro,
-		importing: zo,
-		exporting: Bo,
-		idle: Vo,
-		no_faults: Ho,
-		faults: Uo,
-		changes: Wo,
-		battery_pack: Go,
-		faults_count_one: Ko,
-		faults_count_many: qo,
-		faults_count_other: Jo,
-		no_active_faults: Yo,
-		clear_fault: Xo,
-		see_diagnostics: Zo,
-		changes_allowed: Qo,
-		changes_off: $o,
-		no_battery: es,
-		mode: ts,
-		mode_running_now: ns,
-		time_of_use_notice: rs,
-		slot_number: is,
-		slots_left_out_one: as,
-		slots_left_out_many: os,
-		slots_left_out_other: ss,
-		weekdays: cs,
-		sign_battery: ls,
-		sign_grid: us,
-		sign_inverter: ds,
-		section_mode: fs,
-		section_battery: ps,
-		section_grid: ms,
-		section_power_control: hs,
-		section_ev_charger: gs,
-		section_device: _s,
-		option_device: vs,
-		option_show_strings: ys,
-		option_show_optional_equipment: bs,
-		option_scope: xs,
-		option_scope_system: Ss,
-		option_scope_parallel: Cs,
-		option_show_energy: ws,
-		option_show_groups_without_faults: Ts,
-		option_show_packs: Es,
-		option_sections: Ds,
-		option_kind_charge: Os,
-		option_kind_discharge: ks,
-		option_kind_ev_charger: As,
-		option_show_timeline: js,
-		power_flow_card_name: Ms,
-		power_flow_card_description: Ns,
-		status_card_name: Ps,
-		status_card_description: Fs,
-		faults_card_name: Is,
-		faults_card_description: Ls,
-		battery_card_name: Rs,
-		battery_card_description: zs,
-		controls_card_name: Bs,
-		controls_card_description: Vs,
-		charge_schedule_card_name: Hs,
-		charge_schedule_card_description: Us,
-		discharge_schedule_card_name: Ws,
-		discharge_schedule_card_description: Gs,
-		ev_charger_schedule_card_name: Ks,
-		ev_charger_schedule_card_description: qs,
-		weekdays_feature_name: Js
+})), Eo, Do, Oo, ko, Ao, jo, Mo, No, Po, Fo, Io, Lo, Ro, zo, Bo, Vo, Ho, Uo, Wo, Go, Ko, qo, Jo, Yo, Xo, Zo, Qo, $o, es, ts, ns, rs, is, as, os, ss, cs, ls, us, ds, fs, ps, ms, hs, gs, _s, vs, ys, bs, xs, Ss, Cs, ws, Ts, Es, Ds, Os, ks, As, js, Ms, Ns, Ps, Fs, Is, Ls, Rs, zs, Bs, Vs, Hs, Us, Ws, Gs, Ks, qs, Js, Ys, Xs, Zs, Qs, $s, ec, tc, nc, rc, ic, ac, oc, sc, cc, lc, uc, dc, fc, pc = t((() => {
+	Eo = "Choisir un système SAJ Local", Do = "État de SAJ Local", Oo = "État de fonctionnement et nombre de défauts actifs d'un système SAJ Local", ko = "Ne répond pas", Ao = "Indisponible", jo = "En cours", Mo = "Appuyer", No = "Chronologie de la semaine", Po = "Le contrôle est désactivé pour ce système", Fo = "Les commandes sont verrouillées car cet onduleur n'est pas pris en charge", Io = "Ouvrir le dépannage", Lo = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/fr/user/troubleshooting.md", Ro = "Ouvrir les paramètres", zo = "Rien à afficher pour le moment", Bo = "Activez les entités de {kind} sur la page de l'appareil du système pour les afficher ici.", Vo = "Ouvrir la page de l'appareil", Ho = "mesure", Uo = "configuration", Wo = "programme", Go = "Solaire", Ko = "Batterie", qo = "Réseau", Jo = "Maison", Yo = "Onduleur", Xo = "Chargeur de VE", Zo = "Circuit de secours", Qo = "Compteur B", $o = "Charge", es = "Décharge", ts = "Soutirage", ns = "Injection", rs = "Inactif", is = "Aucun défaut", as = "Défauts", os = "Contrôle", ss = "Module {number}", cs = "{count} défaut", ls = "{count} de défauts", us = "{count} défauts", ds = "Aucun défaut actif", fs = "Effacer le défaut", ps = "Consultez le téléchargement des diagnostics pour le registre et le bit", ms = "Contrôle autorisé", hs = "Contrôle désactivé", gs = "Onduleur non pris en charge", _s = "Ce système n'a pas de batterie", vs = "Mode", ys = "En cours", bs = "Les plages de charge et de décharge ne s'exécutent qu'en mode horaire", xs = "Plage {number}", Ss = "{count} plage a des entités désactivées", Cs = "{count} de plages ont des entités désactivées", ws = "{count} plages ont des entités désactivées", Ts = "Jours de la semaine", Es = "Positif : décharge, négatif : charge", Ds = "Positif : injection, négatif : soutirage", Os = "Positif : fournit, négatif : absorbe", ks = "Mode", As = "Batterie", js = "Réseau", Ms = "Pilotage de puissance", Ns = "Chargeur de VE", Ps = "Appareil", Fs = "Système", Is = "Afficher les chaînes solaires", Ls = "Afficher l'équipement optionnel", Rs = "Périmètre", zs = "Ce système", Bs = "Système en parallèle", Vs = "Afficher l'énergie du jour", Hs = "Afficher les groupes sans défaut", Us = "Afficher les modules de batterie", Ws = "Sections", Gs = "Charge", Ks = "Décharge", qs = "Chargeur de VE", Js = "Afficher la chronologie de la semaine", Ys = "Flux de puissance SAJ Local", Xs = "Puissance en direct entre le solaire, la batterie, le réseau, la maison et l'équipement optionnel", Zs = "État de SAJ Local", Qs = "État de fonctionnement, mode, mesures clés, énergie du jour, défauts et autorisation du contrôle", $s = "Défauts de SAJ Local", ec = "Défauts actifs par équipement, avec effacement du défaut", tc = "Batterie de SAJ Local", nc = "État de charge avec réserve et limites, mesures de la batterie et une ligne par module", rc = "Contrôle de SAJ Local", ic = "Les commandes communes que le système propose", ac = "Programme de charge de SAJ Local", oc = "Plages de charge avec une chronologie de la semaine", sc = "Programme de décharge de SAJ Local", cc = "Plages de décharge avec une chronologie de la semaine", lc = "Programme du chargeur de VE de SAJ Local", uc = "Plages du chargeur de VE avec une chronologie de la semaine", dc = "Jours de la semaine de SAJ Local", fc = {
+		choose_system: Eo,
+		badge_name: Do,
+		badge_description: Oo,
+		not_answering: ko,
+		unavailable: Ao,
+		busy: jo,
+		press: Mo,
+		week_timeline: No,
+		locked_message: Po,
+		locked_model_unverified: Fo,
+		open_troubleshooting: Io,
+		troubleshooting_url: Lo,
+		open_settings: Ro,
+		empty_title: zo,
+		empty_enable: Bo,
+		open_device_page: Vo,
+		entity_kind_reading: Ho,
+		entity_kind_configuration: Uo,
+		entity_kind_schedule: Wo,
+		solar: Go,
+		battery: Ko,
+		grid: qo,
+		home: Jo,
+		inverter: Yo,
+		ev_charger: Xo,
+		backup_load: Zo,
+		meter_b: Qo,
+		charging: $o,
+		discharging: es,
+		importing: ts,
+		exporting: ns,
+		idle: rs,
+		no_faults: is,
+		faults: as,
+		changes: os,
+		battery_pack: ss,
+		faults_count_one: cs,
+		faults_count_many: ls,
+		faults_count_other: us,
+		no_active_faults: ds,
+		clear_fault: fs,
+		see_diagnostics: ps,
+		changes_allowed: ms,
+		changes_off: hs,
+		changes_model_unverified: gs,
+		no_battery: _s,
+		mode: vs,
+		mode_running_now: ys,
+		time_of_use_notice: bs,
+		slot_number: xs,
+		slots_left_out_one: Ss,
+		slots_left_out_many: Cs,
+		slots_left_out_other: ws,
+		weekdays: Ts,
+		sign_battery: Es,
+		sign_grid: Ds,
+		sign_inverter: Os,
+		section_mode: ks,
+		section_battery: As,
+		section_grid: js,
+		section_power_control: Ms,
+		section_ev_charger: Ns,
+		section_device: Ps,
+		option_device: Fs,
+		option_show_strings: Is,
+		option_show_optional_equipment: Ls,
+		option_scope: Rs,
+		option_scope_system: zs,
+		option_scope_parallel: Bs,
+		option_show_energy: Vs,
+		option_show_groups_without_faults: Hs,
+		option_show_packs: Us,
+		option_sections: Ws,
+		option_kind_charge: Gs,
+		option_kind_discharge: Ks,
+		option_kind_ev_charger: qs,
+		option_show_timeline: Js,
+		power_flow_card_name: Ys,
+		power_flow_card_description: Xs,
+		status_card_name: Zs,
+		status_card_description: Qs,
+		faults_card_name: $s,
+		faults_card_description: ec,
+		battery_card_name: tc,
+		battery_card_description: nc,
+		controls_card_name: rc,
+		controls_card_description: ic,
+		charge_schedule_card_name: ac,
+		charge_schedule_card_description: oc,
+		discharge_schedule_card_name: sc,
+		discharge_schedule_card_description: cc,
+		ev_charger_schedule_card_name: lc,
+		ev_charger_schedule_card_description: uc,
+		weekdays_feature_name: dc
 	};
-})), Zs, Qs, $s, ec, tc, nc, rc, ic, ac, oc, sc, cc, lc, uc, dc, fc, pc, mc, hc, gc, _c, vc, yc, bc, xc, Sc, Cc, wc, Tc, Ec, Dc, Oc, kc, Ac, jc, Mc, Nc, Pc, Fc, Ic, Lc, Rc, zc, Bc, Vc, Hc, Uc, Wc, Gc, Kc, qc, Jc, Yc, Xc, Zc, Qc, $c, el, tl, nl, rl, il, al, ol, sl, cl, ll, ul, dl, fl, pl, ml, hl, gl, _l, vl, yl, bl, xl, Sl, Cl, wl, Tl, El, Dl, Ol, kl, Al, jl, Ml, Nl, Pl = t((() => {
-	Zs = "Scegli un sistema SAJ Local", Qs = "Stato di SAJ Local", $s = "Stato di funzionamento e numero di guasti attivi di un sistema SAJ Local", ec = "Non risponde", tc = "Non disponibile", nc = "In corso", rc = "Premi", ic = "Linea temporale settimanale", ac = "Il controllo è disattivato per questo sistema", oc = "Apri le impostazioni", sc = "Ancora nulla da mostrare", cc = "Abilita le entità di {kind} nella pagina del dispositivo del sistema per mostrarle qui.", lc = "Apri la pagina del dispositivo", uc = "lettura", dc = "configurazione", fc = "pianificazione", pc = "Solare", mc = "Batteria", hc = "Rete", gc = "Casa", _c = "Inverter", vc = "Caricatore EV", yc = "Carichi di backup", bc = "Contatore B", xc = "In carica", Sc = "In scarica", Cc = "Prelievo", wc = "Immissione", Tc = "Inattivo", Ec = "Nessun guasto", Dc = "Guasti", Oc = "Controllo", kc = "Modulo {number}", Ac = "{count} guasto", jc = "{count} guasti", Mc = "{count} guasti", Nc = "Nessun guasto attivo", Pc = "Cancella guasto", Fc = "Vedi il download diagnostica per il registro e il bit", Ic = "Controllo consentito", Lc = "Controllo disattivato", Rc = "Questo sistema non ha una batteria", zc = "Modalità", Bc = "In esecuzione ora", Vc = "Le fasce di carica e scarica funzionano solo nella modalità a fasce orarie", Hc = "Fascia {number}", Uc = "{count} fascia ha entità disabilitate", Wc = "{count} fasce hanno entità disabilitate", Gc = "{count} fasce hanno entità disabilitate", Kc = "Giorni della settimana", qc = "Positivo scarica, negativo carica", Jc = "Positivo immette, negativo preleva", Yc = "Positivo eroga, negativo assorbe", Xc = "Modalità", Zc = "Batteria", Qc = "Rete", $c = "Controllo della potenza", el = "Caricatore EV", tl = "Dispositivo", nl = "Sistema", rl = "Mostra le stringhe solari", il = "Mostra le apparecchiature opzionali", al = "Ambito", ol = "Questo sistema", sl = "Sistema in parallelo", cl = "Mostra l'energia di oggi", ll = "Mostra i gruppi senza guasti", ul = "Mostra i moduli batteria", dl = "Sezioni", fl = "Carica", pl = "Scarica", ml = "Caricatore EV", hl = "Mostra la linea temporale settimanale", gl = "Flusso di potenza SAJ Local", _l = "Potenza in tempo reale tra solare, batteria, rete, casa e apparecchiature opzionali", vl = "Stato SAJ Local", yl = "Stato di funzionamento, modalità, letture principali, energia di oggi, guasti e se il controllo è consentito", bl = "Guasti SAJ Local", xl = "Guasti attivi per ogni apparecchiatura, con cancellazione del guasto", Sl = "Batteria SAJ Local", Cl = "Stato di carica con riserva e limiti, letture della batteria e una riga per ogni modulo", wl = "Controlli SAJ Local", Tl = "I controlli condivisi offerti dal sistema", El = "Pianificazione di carica SAJ Local", Dl = "Fasce di carica con una linea temporale settimanale", Ol = "Pianificazione di scarica SAJ Local", kl = "Fasce di scarica con una linea temporale settimanale", Al = "Pianificazione del caricatore EV SAJ Local", jl = "Fasce del caricatore EV con una linea temporale settimanale", Ml = "Giorni della settimana SAJ Local", Nl = {
-		choose_system: Zs,
-		badge_name: Qs,
-		badge_description: $s,
-		not_answering: ec,
-		unavailable: tc,
-		busy: nc,
-		press: rc,
-		week_timeline: ic,
-		locked_message: ac,
-		open_settings: oc,
-		empty_title: sc,
-		empty_enable: cc,
-		open_device_page: lc,
-		entity_kind_reading: uc,
-		entity_kind_configuration: dc,
-		entity_kind_schedule: fc,
-		solar: pc,
-		battery: mc,
-		grid: hc,
-		home: gc,
-		inverter: _c,
-		ev_charger: vc,
-		backup_load: yc,
-		meter_b: bc,
-		charging: xc,
-		discharging: Sc,
-		importing: Cc,
-		exporting: wc,
-		idle: Tc,
-		no_faults: Ec,
-		faults: Dc,
-		changes: Oc,
-		battery_pack: kc,
-		faults_count_one: Ac,
-		faults_count_many: jc,
-		faults_count_other: Mc,
-		no_active_faults: Nc,
-		clear_fault: Pc,
-		see_diagnostics: Fc,
-		changes_allowed: Ic,
-		changes_off: Lc,
-		no_battery: Rc,
-		mode: zc,
-		mode_running_now: Bc,
-		time_of_use_notice: Vc,
-		slot_number: Hc,
-		slots_left_out_one: Uc,
-		slots_left_out_many: Wc,
-		slots_left_out_other: Gc,
-		weekdays: Kc,
-		sign_battery: qc,
-		sign_grid: Jc,
-		sign_inverter: Yc,
-		section_mode: Xc,
-		section_battery: Zc,
-		section_grid: Qc,
-		section_power_control: $c,
-		section_ev_charger: el,
-		section_device: tl,
-		option_device: nl,
-		option_show_strings: rl,
-		option_show_optional_equipment: il,
-		option_scope: al,
-		option_scope_system: ol,
-		option_scope_parallel: sl,
-		option_show_energy: cl,
-		option_show_groups_without_faults: ll,
-		option_show_packs: ul,
-		option_sections: dl,
-		option_kind_charge: fl,
-		option_kind_discharge: pl,
-		option_kind_ev_charger: ml,
-		option_show_timeline: hl,
-		power_flow_card_name: gl,
-		power_flow_card_description: _l,
-		status_card_name: vl,
-		status_card_description: yl,
-		faults_card_name: bl,
-		faults_card_description: xl,
-		battery_card_name: Sl,
-		battery_card_description: Cl,
-		controls_card_name: wl,
-		controls_card_description: Tl,
-		charge_schedule_card_name: El,
-		charge_schedule_card_description: Dl,
-		discharge_schedule_card_name: Ol,
-		discharge_schedule_card_description: kl,
-		ev_charger_schedule_card_name: Al,
-		ev_charger_schedule_card_description: jl,
-		weekdays_feature_name: Ml
+})), mc, hc, gc, _c, vc, yc, bc, xc, Sc, Cc, wc, Tc, Ec, Dc, Oc, kc, Ac, jc, Mc, Nc, Pc, Fc, Ic, Lc, Rc, zc, Bc, Vc, Hc, Uc, Wc, Gc, Kc, qc, Jc, Yc, Xc, Zc, Qc, $c, el, tl, nl, rl, il, al, ol, sl, cl, ll, ul, dl, fl, pl, ml, hl, gl, _l, vl, yl, bl, xl, Sl, Cl, wl, Tl, El, Dl, Ol, kl, Al, jl, Ml, Nl, Pl, Fl, Il, Ll, Rl, zl, Bl, Vl, Hl, Ul, Wl, Gl, Kl, ql, Jl, Yl, Xl, Zl, Ql, $l, eu, tu = t((() => {
+	mc = "Scegli un sistema SAJ Local", hc = "Stato di SAJ Local", gc = "Stato di funzionamento e numero di guasti attivi di un sistema SAJ Local", _c = "Non risponde", vc = "Non disponibile", yc = "In corso", bc = "Premi", xc = "Linea temporale settimanale", Sc = "Il controllo è disattivato per questo sistema", Cc = "I controlli sono bloccati perché questo inverter non è supportato", wc = "Apri la risoluzione dei problemi", Tc = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/it/user/troubleshooting.md", Ec = "Apri le impostazioni", Dc = "Ancora nulla da mostrare", Oc = "Abilita le entità di {kind} nella pagina del dispositivo del sistema per mostrarle qui.", kc = "Apri la pagina del dispositivo", Ac = "lettura", jc = "configurazione", Mc = "pianificazione", Nc = "Solare", Pc = "Batteria", Fc = "Rete", Ic = "Casa", Lc = "Inverter", Rc = "Caricatore EV", zc = "Carichi di backup", Bc = "Contatore B", Vc = "In carica", Hc = "In scarica", Uc = "Prelievo", Wc = "Immissione", Gc = "Inattivo", Kc = "Nessun guasto", qc = "Guasti", Jc = "Controllo", Yc = "Modulo {number}", Xc = "{count} guasto", Zc = "{count} guasti", Qc = "{count} guasti", $c = "Nessun guasto attivo", el = "Cancella guasto", tl = "Vedi il download diagnostica per il registro e il bit", nl = "Controllo consentito", rl = "Controllo disattivato", il = "Inverter non supportato", al = "Questo sistema non ha una batteria", ol = "Modalità", sl = "In esecuzione ora", cl = "Le fasce di carica e scarica funzionano solo nella modalità a fasce orarie", ll = "Fascia {number}", ul = "{count} fascia ha entità disabilitate", dl = "{count} fasce hanno entità disabilitate", fl = "{count} fasce hanno entità disabilitate", pl = "Giorni della settimana", ml = "Positivo scarica, negativo carica", hl = "Positivo immette, negativo preleva", gl = "Positivo eroga, negativo assorbe", _l = "Modalità", vl = "Batteria", yl = "Rete", bl = "Controllo della potenza", xl = "Caricatore EV", Sl = "Dispositivo", Cl = "Sistema", wl = "Mostra le stringhe solari", Tl = "Mostra le apparecchiature opzionali", El = "Ambito", Dl = "Questo sistema", Ol = "Sistema in parallelo", kl = "Mostra l'energia di oggi", Al = "Mostra i gruppi senza guasti", jl = "Mostra i moduli batteria", Ml = "Sezioni", Nl = "Carica", Pl = "Scarica", Fl = "Caricatore EV", Il = "Mostra la linea temporale settimanale", Ll = "Flusso di potenza SAJ Local", Rl = "Potenza in tempo reale tra solare, batteria, rete, casa e apparecchiature opzionali", zl = "Stato SAJ Local", Bl = "Stato di funzionamento, modalità, letture principali, energia di oggi, guasti e se il controllo è consentito", Vl = "Guasti SAJ Local", Hl = "Guasti attivi per ogni apparecchiatura, con cancellazione del guasto", Ul = "Batteria SAJ Local", Wl = "Stato di carica con riserva e limiti, letture della batteria e una riga per ogni modulo", Gl = "Controlli SAJ Local", Kl = "I controlli condivisi offerti dal sistema", ql = "Pianificazione di carica SAJ Local", Jl = "Fasce di carica con una linea temporale settimanale", Yl = "Pianificazione di scarica SAJ Local", Xl = "Fasce di scarica con una linea temporale settimanale", Zl = "Pianificazione del caricatore EV SAJ Local", Ql = "Fasce del caricatore EV con una linea temporale settimanale", $l = "Giorni della settimana SAJ Local", eu = {
+		choose_system: mc,
+		badge_name: hc,
+		badge_description: gc,
+		not_answering: _c,
+		unavailable: vc,
+		busy: yc,
+		press: bc,
+		week_timeline: xc,
+		locked_message: Sc,
+		locked_model_unverified: Cc,
+		open_troubleshooting: wc,
+		troubleshooting_url: Tc,
+		open_settings: Ec,
+		empty_title: Dc,
+		empty_enable: Oc,
+		open_device_page: kc,
+		entity_kind_reading: Ac,
+		entity_kind_configuration: jc,
+		entity_kind_schedule: Mc,
+		solar: Nc,
+		battery: Pc,
+		grid: Fc,
+		home: Ic,
+		inverter: Lc,
+		ev_charger: Rc,
+		backup_load: zc,
+		meter_b: Bc,
+		charging: Vc,
+		discharging: Hc,
+		importing: Uc,
+		exporting: Wc,
+		idle: Gc,
+		no_faults: Kc,
+		faults: qc,
+		changes: Jc,
+		battery_pack: Yc,
+		faults_count_one: Xc,
+		faults_count_many: Zc,
+		faults_count_other: Qc,
+		no_active_faults: $c,
+		clear_fault: el,
+		see_diagnostics: tl,
+		changes_allowed: nl,
+		changes_off: rl,
+		changes_model_unverified: il,
+		no_battery: al,
+		mode: ol,
+		mode_running_now: sl,
+		time_of_use_notice: cl,
+		slot_number: ll,
+		slots_left_out_one: ul,
+		slots_left_out_many: dl,
+		slots_left_out_other: fl,
+		weekdays: pl,
+		sign_battery: ml,
+		sign_grid: hl,
+		sign_inverter: gl,
+		section_mode: _l,
+		section_battery: vl,
+		section_grid: yl,
+		section_power_control: bl,
+		section_ev_charger: xl,
+		section_device: Sl,
+		option_device: Cl,
+		option_show_strings: wl,
+		option_show_optional_equipment: Tl,
+		option_scope: El,
+		option_scope_system: Dl,
+		option_scope_parallel: Ol,
+		option_show_energy: kl,
+		option_show_groups_without_faults: Al,
+		option_show_packs: jl,
+		option_sections: Ml,
+		option_kind_charge: Nl,
+		option_kind_discharge: Pl,
+		option_kind_ev_charger: Fl,
+		option_show_timeline: Il,
+		power_flow_card_name: Ll,
+		power_flow_card_description: Rl,
+		status_card_name: zl,
+		status_card_description: Bl,
+		faults_card_name: Vl,
+		faults_card_description: Hl,
+		battery_card_name: Ul,
+		battery_card_description: Wl,
+		controls_card_name: Gl,
+		controls_card_description: Kl,
+		charge_schedule_card_name: ql,
+		charge_schedule_card_description: Jl,
+		discharge_schedule_card_name: Yl,
+		discharge_schedule_card_description: Xl,
+		ev_charger_schedule_card_name: Zl,
+		ev_charger_schedule_card_description: Ql,
+		weekdays_feature_name: $l
 	};
-})), Fl, Il, Ll, Rl, zl, Bl, Vl, Hl, Ul, Wl, Gl, Kl, ql, Jl, Yl, Xl, Zl, Ql, $l, eu, tu, nu, ru, iu, au, ou, su, cu, lu, uu, du, fu, pu, mu, hu, gu, _u, vu, yu, bu, xu, Su, Cu, wu, Tu, Eu, Du, Ou, ku, Au, ju, Mu, Nu, Pu, Fu, Iu, Lu, Ru, zu, Bu, Vu, Hu, Uu, Wu, Gu, Ku, qu, Ju, Yu, Xu, Zu, Qu, $u, ed, td, nd, rd, id, ad, od, sd, cd, ld, ud, dd, fd, pd = t((() => {
-	Fl = "Kies een SAJ Local-systeem", Il = "SAJ Local-status", Ll = "Bedrijfstoestand en aantal actieve storingen van een SAJ Local-systeem", Rl = "Antwoordt niet", zl = "Niet beschikbaar", Bl = "Bezig", Vl = "Indrukken", Hl = "Weektijdlijn", Ul = "Bediening is uitgeschakeld voor dit systeem", Wl = "Instellingen openen", Gl = "Nog niets om te tonen", Kl = "Schakel {kind}-entiteiten in op de apparaatpagina van het systeem om ze hier te tonen.", ql = "Apparaatpagina openen", Jl = "meting", Yl = "configuratie", Xl = "schema", Zl = "Batterij", Ql = "Huis", $l = "Omvormer", eu = "EV-lader", tu = "Back-upbelasting", nu = "Meter B", ru = "Opladen", iu = "Ontladen", au = "Afname", ou = "Teruglevering", su = "Inactief", cu = "Geen storingen", lu = "Storingen", uu = "Bediening", du = "Pack {number}", fu = "{count} storing", pu = "{count} storingen", mu = "Geen actieve storingen", hu = "Storing wissen", gu = "Zie de diagnosedownload voor het register en de bit", _u = "Bediening toegestaan", vu = "Bediening uit", yu = "Dit systeem heeft geen batterij", bu = "Modus", xu = "Nu actief", Su = "Oplaad- en ontlaadtijdvakken worden alleen uitgevoerd in de tijdgestuurde modus", Cu = "Tijdvak {number}", wu = "{count} tijdvak heeft uitgeschakelde entiteiten", Tu = "{count} tijdvakken hebben uitgeschakelde entiteiten", Eu = "Dagen van de week", Du = "Positief ontlaadt, negatief laadt op", Ou = "Positief levert terug, negatief neemt af", ku = "Positief levert af, negatief neemt op", Au = "Modus", ju = "Batterij", Mu = "Vermogensregeling", Nu = "EV-lader", Pu = "Apparaat", Fu = "Systeem", Iu = "Zonnestrings tonen", Lu = "Optionele apparatuur tonen", Ru = "Bereik", zu = "Dit systeem", Bu = "Parallel systeem", Vu = "Energie van vandaag tonen", Hu = "Groepen zonder storingen tonen", Uu = "Batterijpacks tonen", Wu = "Secties", Gu = "Opladen", Ku = "Ontladen", qu = "EV-lader", Ju = "Weektijdlijn tonen", Yu = "SAJ Local-vermogensstroom", Xu = "Live vermogen tussen zon, batterij, net, huis en de optionele apparatuur", Zu = "SAJ Local-status", Qu = "Bedrijfstoestand, modus, belangrijke metingen, energie van vandaag, storingen en of bediening is toegestaan", $u = "SAJ Local-storingen", ed = "Actieve storingen per onderdeel van de apparatuur, met storing wissen", td = "SAJ Local-batterij", nd = "Laadniveau met reserve en limieten, batterijmetingen en één rij per pack", rd = "SAJ Local-bediening", id = "De gedeelde bediening die het systeem biedt", ad = "SAJ Local-oplaadschema", od = "Oplaadtijdvakken met een weektijdlijn", sd = "SAJ Local-ontlaadschema", cd = "Ontlaadtijdvakken met een weektijdlijn", ld = "SAJ Local-EV-laderschema", ud = "EV-ladertijdvakken met een weektijdlijn", dd = "SAJ Local-weekdagen", fd = {
-		choose_system: Fl,
-		badge_name: Il,
-		badge_description: Ll,
-		not_answering: Rl,
-		unavailable: zl,
-		busy: Bl,
-		press: Vl,
-		week_timeline: Hl,
-		locked_message: Ul,
-		open_settings: Wl,
-		empty_title: Gl,
-		empty_enable: Kl,
-		open_device_page: ql,
-		entity_kind_reading: Jl,
-		entity_kind_configuration: Yl,
-		entity_kind_schedule: Xl,
+})), nu, ru, iu, au, ou, su, cu, lu, uu, du, fu, pu, mu, hu, gu, _u, vu, yu, bu, xu, Su, Cu, wu, Tu, Eu, Du, Ou, ku, Au, ju, Mu, Nu, Pu, Fu, Iu, Lu, Ru, zu, Bu, Vu, Hu, Uu, Wu, Gu, Ku, qu, Ju, Yu, Xu, Zu, Qu, $u, ed, td, nd, rd, id, ad, od, sd, cd, ld, ud, dd, fd, pd, md, hd, gd, _d, vd, yd, bd, xd, Sd, Cd, wd, Td, Ed, Dd, Od, kd, Ad, jd, Md, Nd, Pd, Fd, Id, Ld, Rd = t((() => {
+	nu = "Kies een SAJ Local-systeem", ru = "SAJ Local-status", iu = "Bedrijfstoestand en aantal actieve storingen van een SAJ Local-systeem", au = "Antwoordt niet", ou = "Niet beschikbaar", su = "Bezig", cu = "Indrukken", lu = "Weektijdlijn", uu = "Bediening is uitgeschakeld voor dit systeem", du = "De bediening is vergrendeld omdat deze omvormer niet wordt ondersteund", fu = "Probleemoplossing openen", pu = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/nl/user/troubleshooting.md", mu = "Instellingen openen", hu = "Nog niets om te tonen", gu = "Schakel {kind}-entiteiten in op de apparaatpagina van het systeem om ze hier te tonen.", _u = "Apparaatpagina openen", vu = "meting", yu = "configuratie", bu = "schema", xu = "Batterij", Su = "Huis", Cu = "Omvormer", wu = "EV-lader", Tu = "Back-upbelasting", Eu = "Meter B", Du = "Opladen", Ou = "Ontladen", ku = "Afname", Au = "Teruglevering", ju = "Inactief", Mu = "Geen storingen", Nu = "Storingen", Pu = "Bediening", Fu = "Pack {number}", Iu = "{count} storing", Lu = "{count} storingen", Ru = "Geen actieve storingen", zu = "Storing wissen", Bu = "Zie de diagnosedownload voor het register en de bit", Vu = "Bediening toegestaan", Hu = "Bediening uit", Uu = "Omvormer niet ondersteund", Wu = "Dit systeem heeft geen batterij", Gu = "Modus", Ku = "Nu actief", qu = "Oplaad- en ontlaadtijdvakken worden alleen uitgevoerd in de tijdgestuurde modus", Ju = "Tijdvak {number}", Yu = "{count} tijdvak heeft uitgeschakelde entiteiten", Xu = "{count} tijdvakken hebben uitgeschakelde entiteiten", Zu = "Dagen van de week", Qu = "Positief ontlaadt, negatief laadt op", $u = "Positief levert terug, negatief neemt af", ed = "Positief levert af, negatief neemt op", td = "Modus", nd = "Batterij", rd = "Vermogensregeling", id = "EV-lader", ad = "Apparaat", od = "Systeem", sd = "Zonnestrings tonen", cd = "Optionele apparatuur tonen", ld = "Bereik", ud = "Dit systeem", dd = "Parallel systeem", fd = "Energie van vandaag tonen", pd = "Groepen zonder storingen tonen", md = "Batterijpacks tonen", hd = "Secties", gd = "Opladen", _d = "Ontladen", vd = "EV-lader", yd = "Weektijdlijn tonen", bd = "SAJ Local-vermogensstroom", xd = "Live vermogen tussen zon, batterij, net, huis en de optionele apparatuur", Sd = "SAJ Local-status", Cd = "Bedrijfstoestand, modus, belangrijke metingen, energie van vandaag, storingen en of bediening is toegestaan", wd = "SAJ Local-storingen", Td = "Actieve storingen per onderdeel van de apparatuur, met storing wissen", Ed = "SAJ Local-batterij", Dd = "Laadniveau met reserve en limieten, batterijmetingen en één rij per pack", Od = "SAJ Local-bediening", kd = "De gedeelde bediening die het systeem biedt", Ad = "SAJ Local-oplaadschema", jd = "Oplaadtijdvakken met een weektijdlijn", Md = "SAJ Local-ontlaadschema", Nd = "Ontlaadtijdvakken met een weektijdlijn", Pd = "SAJ Local-EV-laderschema", Fd = "EV-ladertijdvakken met een weektijdlijn", Id = "SAJ Local-weekdagen", Ld = {
+		choose_system: nu,
+		badge_name: ru,
+		badge_description: iu,
+		not_answering: au,
+		unavailable: ou,
+		busy: su,
+		press: cu,
+		week_timeline: lu,
+		locked_message: uu,
+		locked_model_unverified: du,
+		open_troubleshooting: fu,
+		troubleshooting_url: pu,
+		open_settings: mu,
+		empty_title: hu,
+		empty_enable: gu,
+		open_device_page: _u,
+		entity_kind_reading: vu,
+		entity_kind_configuration: yu,
+		entity_kind_schedule: bu,
 		solar: "Zon",
-		battery: Zl,
+		battery: xu,
 		grid: "Net",
-		home: Ql,
-		inverter: $l,
-		ev_charger: eu,
-		backup_load: tu,
-		meter_b: nu,
-		charging: ru,
-		discharging: iu,
-		importing: au,
-		exporting: ou,
-		idle: su,
-		no_faults: cu,
-		faults: lu,
-		changes: uu,
-		battery_pack: du,
-		faults_count_one: fu,
-		faults_count_other: pu,
-		no_active_faults: mu,
-		clear_fault: hu,
-		see_diagnostics: gu,
-		changes_allowed: _u,
-		changes_off: vu,
-		no_battery: yu,
-		mode: bu,
-		mode_running_now: xu,
-		time_of_use_notice: Su,
-		slot_number: Cu,
-		slots_left_out_one: wu,
-		slots_left_out_other: Tu,
-		weekdays: Eu,
-		sign_battery: Du,
-		sign_grid: Ou,
-		sign_inverter: ku,
-		section_mode: Au,
-		section_battery: ju,
+		home: Su,
+		inverter: Cu,
+		ev_charger: wu,
+		backup_load: Tu,
+		meter_b: Eu,
+		charging: Du,
+		discharging: Ou,
+		importing: ku,
+		exporting: Au,
+		idle: ju,
+		no_faults: Mu,
+		faults: Nu,
+		changes: Pu,
+		battery_pack: Fu,
+		faults_count_one: Iu,
+		faults_count_other: Lu,
+		no_active_faults: Ru,
+		clear_fault: zu,
+		see_diagnostics: Bu,
+		changes_allowed: Vu,
+		changes_off: Hu,
+		changes_model_unverified: Uu,
+		no_battery: Wu,
+		mode: Gu,
+		mode_running_now: Ku,
+		time_of_use_notice: qu,
+		slot_number: Ju,
+		slots_left_out_one: Yu,
+		slots_left_out_other: Xu,
+		weekdays: Zu,
+		sign_battery: Qu,
+		sign_grid: $u,
+		sign_inverter: ed,
+		section_mode: td,
+		section_battery: nd,
 		section_grid: "Net",
-		section_power_control: Mu,
-		section_ev_charger: Nu,
-		section_device: Pu,
-		option_device: Fu,
-		option_show_strings: Iu,
-		option_show_optional_equipment: Lu,
-		option_scope: Ru,
-		option_scope_system: zu,
-		option_scope_parallel: Bu,
-		option_show_energy: Vu,
-		option_show_groups_without_faults: Hu,
-		option_show_packs: Uu,
-		option_sections: Wu,
-		option_kind_charge: Gu,
-		option_kind_discharge: Ku,
-		option_kind_ev_charger: qu,
-		option_show_timeline: Ju,
-		power_flow_card_name: Yu,
-		power_flow_card_description: Xu,
-		status_card_name: Zu,
-		status_card_description: Qu,
-		faults_card_name: $u,
-		faults_card_description: ed,
-		battery_card_name: td,
-		battery_card_description: nd,
-		controls_card_name: rd,
-		controls_card_description: id,
-		charge_schedule_card_name: ad,
-		charge_schedule_card_description: od,
-		discharge_schedule_card_name: sd,
-		discharge_schedule_card_description: cd,
-		ev_charger_schedule_card_name: ld,
-		ev_charger_schedule_card_description: ud,
-		weekdays_feature_name: dd
+		section_power_control: rd,
+		section_ev_charger: id,
+		section_device: ad,
+		option_device: od,
+		option_show_strings: sd,
+		option_show_optional_equipment: cd,
+		option_scope: ld,
+		option_scope_system: ud,
+		option_scope_parallel: dd,
+		option_show_energy: fd,
+		option_show_groups_without_faults: pd,
+		option_show_packs: md,
+		option_sections: hd,
+		option_kind_charge: gd,
+		option_kind_discharge: _d,
+		option_kind_ev_charger: vd,
+		option_show_timeline: yd,
+		power_flow_card_name: bd,
+		power_flow_card_description: xd,
+		status_card_name: Sd,
+		status_card_description: Cd,
+		faults_card_name: wd,
+		faults_card_description: Td,
+		battery_card_name: Ed,
+		battery_card_description: Dd,
+		controls_card_name: Od,
+		controls_card_description: kd,
+		charge_schedule_card_name: Ad,
+		charge_schedule_card_description: jd,
+		discharge_schedule_card_name: Md,
+		discharge_schedule_card_description: Nd,
+		ev_charger_schedule_card_name: Pd,
+		ev_charger_schedule_card_description: Fd,
+		weekdays_feature_name: Id
 	};
-})), md, hd, gd, _d, vd, yd, bd, xd, Sd, Cd, wd, Td, Ed, Dd, Od, kd, Ad, jd, Md, Nd, Pd, Fd, Id, Ld, Rd, zd, Bd, Vd, Hd, Ud, Wd, Gd, Kd, qd, Jd, Yd, Xd, Zd, Qd, $d, ef, tf, nf, rf, af, of, sf, cf, lf, uf, df, ff, pf, mf, hf, gf, _f, vf, yf, bf, xf, Sf, Cf, wf, Tf, Ef, Df, Of, kf, Af, jf, Mf, Nf, Pf, Ff, If, Lf, Rf, zf, Bf, Vf, Hf, Uf, Wf, Gf, Kf, qf, Jf, Yf, Xf, Zf, Qf, $f = t((() => {
-	md = "Wybierz system SAJ Local", hd = "Stan SAJ Local", gd = "Stan pracy i liczba aktywnych usterek systemu SAJ Local", _d = "Nie odpowiada", vd = "Niedostępny", yd = "Pracuje", bd = "Naciśnij", xd = "Oś czasu tygodnia", Sd = "Sterowanie jest wyłączone dla tego systemu", Cd = "Otwórz ustawienia", wd = "Nie ma jeszcze nic do pokazania", Td = "Włącz encje typu {kind} na stronie urządzenia systemu, aby pokazać je tutaj.", Ed = "Otwórz stronę urządzenia", Dd = "odczyt", Od = "konfiguracja", kd = "harmonogram", Ad = "Słońce", jd = "Bateria", Md = "Sieć", Nd = "Falownik", Pd = "Ładowarka EV", Fd = "Odbiory awaryjne", Id = "Licznik B", Ld = "Ładowanie", Rd = "Rozładowanie", zd = "Pobór", Bd = "Oddawanie", Vd = "Bezczynny", Hd = "Brak usterek", Ud = "Usterki", Wd = "Sterowanie", Gd = "Moduł {number}", Kd = "{count} usterka", qd = "{count} usterki", Jd = "{count} usterek", Yd = "{count} usterki", Xd = "Brak aktywnych usterek", Zd = "Wyczyść usterkę", Qd = "Rejestr i bit znajdziesz w pobranej diagnostyce", $d = "Sterowanie dozwolone", ef = "Sterowanie wyłączone", tf = "Ten system nie ma baterii", nf = "Tryb", rf = "Działa teraz", af = "Przedziały ładowania i rozładowania działają tylko w trybie taryfy czasowej", of = "Przedział {number}", sf = "{count} przedział ma wyłączone encje", cf = "{count} przedziały mają wyłączone encje", lf = "{count} przedziałów ma wyłączone encje", uf = "{count} przedziału ma wyłączone encje", df = "Dni tygodnia", ff = "Wartość dodatnia rozładowuje, ujemna ładuje", pf = "Wartość dodatnia oddaje, ujemna pobiera", mf = "Wartość dodatnia oddaje moc, ujemna ją pobiera", hf = "Tryb", gf = "Bateria", _f = "Sieć", vf = "Sterowanie mocą", yf = "Ładowarka EV", bf = "Urządzenie", xf = "System", Sf = "Pokaż ciągi paneli", Cf = "Pokaż wyposażenie opcjonalne", wf = "Zakres", Tf = "Ten system", Ef = "System równoległy", Df = "Pokaż dzisiejszą energię", Of = "Pokaż grupy bez usterek", kf = "Pokaż moduły baterii", Af = "Sekcje", jf = "Ładowanie", Mf = "Rozładowanie", Nf = "Ładowarka EV", Pf = "Pokaż oś czasu tygodnia", Ff = "Przepływ mocy SAJ Local", If = "Bieżący przepływ mocy między słońcem, baterią, siecią, domem i wyposażeniem opcjonalnym", Lf = "Stan SAJ Local", Rf = "Stan pracy, tryb, kluczowe odczyty, dzisiejsza energia, usterki i informacja, czy sterowanie jest dozwolone", zf = "Usterki SAJ Local", Bf = "Aktywne usterki według elementu wyposażenia, z przyciskiem Wyczyść usterkę", Vf = "Bateria SAJ Local", Hf = "Stan naładowania z rezerwą i limitami, odczyty baterii i jeden wiersz dla każdego modułu", Uf = "Sterowanie SAJ Local", Wf = "Wspólne elementy sterowania, które oferuje system", Gf = "Harmonogram ładowania SAJ Local", Kf = "Przedziały ładowania z osią czasu tygodnia", qf = "Harmonogram rozładowania SAJ Local", Jf = "Przedziały rozładowania z osią czasu tygodnia", Yf = "Harmonogram ładowarki EV SAJ Local", Xf = "Przedziały ładowarki EV z osią czasu tygodnia", Zf = "Dni tygodnia SAJ Local", Qf = {
-		choose_system: md,
-		badge_name: hd,
-		badge_description: gd,
-		not_answering: _d,
-		unavailable: vd,
-		busy: yd,
-		press: bd,
-		week_timeline: xd,
-		locked_message: Sd,
-		open_settings: Cd,
-		empty_title: wd,
-		empty_enable: Td,
-		open_device_page: Ed,
-		entity_kind_reading: Dd,
-		entity_kind_configuration: Od,
-		entity_kind_schedule: kd,
-		solar: Ad,
-		battery: jd,
-		grid: Md,
+})), zd, Bd, Vd, Hd, Ud, Wd, Gd, Kd, qd, Jd, Yd, Xd, Zd, Qd, $d, ef, tf, nf, rf, af, of, sf, cf, lf, uf, df, ff, pf, mf, hf, gf, _f, vf, yf, bf, xf, Sf, Cf, wf, Tf, Ef, Df, Of, kf, Af, jf, Mf, Nf, Pf, Ff, If, Lf, Rf, zf, Bf, Vf, Hf, Uf, Wf, Gf, Kf, qf, Jf, Yf, Xf, Zf, Qf, $f, ep, tp, np, rp, ip, ap, op, sp, cp, lp, up, dp, fp, pp, mp, hp, gp, _p, vp, yp, bp, xp, Sp, Cp, wp, Tp, Ep, Dp, Op = t((() => {
+	zd = "Wybierz system SAJ Local", Bd = "Stan SAJ Local", Vd = "Stan pracy i liczba aktywnych usterek systemu SAJ Local", Hd = "Nie odpowiada", Ud = "Niedostępny", Wd = "Pracuje", Gd = "Naciśnij", Kd = "Oś czasu tygodnia", qd = "Sterowanie jest wyłączone dla tego systemu", Jd = "Sterowanie jest zablokowane, ponieważ ten falownik nie jest obsługiwany", Yd = "Otwórz rozwiązywanie problemów", Xd = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/pl/user/troubleshooting.md", Zd = "Otwórz ustawienia", Qd = "Nie ma jeszcze nic do pokazania", $d = "Włącz encje typu {kind} na stronie urządzenia systemu, aby pokazać je tutaj.", ef = "Otwórz stronę urządzenia", tf = "odczyt", nf = "konfiguracja", rf = "harmonogram", af = "Słońce", of = "Bateria", sf = "Sieć", cf = "Falownik", lf = "Ładowarka EV", uf = "Odbiory awaryjne", df = "Licznik B", ff = "Ładowanie", pf = "Rozładowanie", mf = "Pobór", hf = "Oddawanie", gf = "Bezczynny", _f = "Brak usterek", vf = "Usterki", yf = "Sterowanie", bf = "Moduł {number}", xf = "{count} usterka", Sf = "{count} usterki", Cf = "{count} usterek", wf = "{count} usterki", Tf = "Brak aktywnych usterek", Ef = "Wyczyść usterkę", Df = "Rejestr i bit znajdziesz w pobranej diagnostyce", Of = "Sterowanie dozwolone", kf = "Sterowanie wyłączone", Af = "Falownik nieobsługiwany", jf = "Ten system nie ma baterii", Mf = "Tryb", Nf = "Działa teraz", Pf = "Przedziały ładowania i rozładowania działają tylko w trybie taryfy czasowej", Ff = "Przedział {number}", If = "{count} przedział ma wyłączone encje", Lf = "{count} przedziały mają wyłączone encje", Rf = "{count} przedziałów ma wyłączone encje", zf = "{count} przedziału ma wyłączone encje", Bf = "Dni tygodnia", Vf = "Wartość dodatnia rozładowuje, ujemna ładuje", Hf = "Wartość dodatnia oddaje, ujemna pobiera", Uf = "Wartość dodatnia oddaje moc, ujemna ją pobiera", Wf = "Tryb", Gf = "Bateria", Kf = "Sieć", qf = "Sterowanie mocą", Jf = "Ładowarka EV", Yf = "Urządzenie", Xf = "System", Zf = "Pokaż ciągi paneli", Qf = "Pokaż wyposażenie opcjonalne", $f = "Zakres", ep = "Ten system", tp = "System równoległy", np = "Pokaż dzisiejszą energię", rp = "Pokaż grupy bez usterek", ip = "Pokaż moduły baterii", ap = "Sekcje", op = "Ładowanie", sp = "Rozładowanie", cp = "Ładowarka EV", lp = "Pokaż oś czasu tygodnia", up = "Przepływ mocy SAJ Local", dp = "Bieżący przepływ mocy między słońcem, baterią, siecią, domem i wyposażeniem opcjonalnym", fp = "Stan SAJ Local", pp = "Stan pracy, tryb, kluczowe odczyty, dzisiejsza energia, usterki i informacja, czy sterowanie jest dozwolone", mp = "Usterki SAJ Local", hp = "Aktywne usterki według elementu wyposażenia, z przyciskiem Wyczyść usterkę", gp = "Bateria SAJ Local", _p = "Stan naładowania z rezerwą i limitami, odczyty baterii i jeden wiersz dla każdego modułu", vp = "Sterowanie SAJ Local", yp = "Wspólne elementy sterowania, które oferuje system", bp = "Harmonogram ładowania SAJ Local", xp = "Przedziały ładowania z osią czasu tygodnia", Sp = "Harmonogram rozładowania SAJ Local", Cp = "Przedziały rozładowania z osią czasu tygodnia", wp = "Harmonogram ładowarki EV SAJ Local", Tp = "Przedziały ładowarki EV z osią czasu tygodnia", Ep = "Dni tygodnia SAJ Local", Dp = {
+		choose_system: zd,
+		badge_name: Bd,
+		badge_description: Vd,
+		not_answering: Hd,
+		unavailable: Ud,
+		busy: Wd,
+		press: Gd,
+		week_timeline: Kd,
+		locked_message: qd,
+		locked_model_unverified: Jd,
+		open_troubleshooting: Yd,
+		troubleshooting_url: Xd,
+		open_settings: Zd,
+		empty_title: Qd,
+		empty_enable: $d,
+		open_device_page: ef,
+		entity_kind_reading: tf,
+		entity_kind_configuration: nf,
+		entity_kind_schedule: rf,
+		solar: af,
+		battery: of,
+		grid: sf,
 		home: "Dom",
-		inverter: Nd,
-		ev_charger: Pd,
-		backup_load: Fd,
-		meter_b: Id,
-		charging: Ld,
-		discharging: Rd,
-		importing: zd,
-		exporting: Bd,
-		idle: Vd,
-		no_faults: Hd,
-		faults: Ud,
-		changes: Wd,
-		battery_pack: Gd,
-		faults_count_one: Kd,
-		faults_count_few: qd,
-		faults_count_many: Jd,
-		faults_count_other: Yd,
-		no_active_faults: Xd,
-		clear_fault: Zd,
-		see_diagnostics: Qd,
-		changes_allowed: $d,
-		changes_off: ef,
-		no_battery: tf,
-		mode: nf,
-		mode_running_now: rf,
-		time_of_use_notice: af,
-		slot_number: of,
-		slots_left_out_one: sf,
-		slots_left_out_few: cf,
-		slots_left_out_many: lf,
-		slots_left_out_other: uf,
-		weekdays: df,
-		sign_battery: ff,
-		sign_grid: pf,
-		sign_inverter: mf,
-		section_mode: hf,
-		section_battery: gf,
-		section_grid: _f,
-		section_power_control: vf,
-		section_ev_charger: yf,
-		section_device: bf,
-		option_device: xf,
-		option_show_strings: Sf,
-		option_show_optional_equipment: Cf,
-		option_scope: wf,
-		option_scope_system: Tf,
-		option_scope_parallel: Ef,
-		option_show_energy: Df,
-		option_show_groups_without_faults: Of,
-		option_show_packs: kf,
-		option_sections: Af,
-		option_kind_charge: jf,
-		option_kind_discharge: Mf,
-		option_kind_ev_charger: Nf,
-		option_show_timeline: Pf,
-		power_flow_card_name: Ff,
-		power_flow_card_description: If,
-		status_card_name: Lf,
-		status_card_description: Rf,
-		faults_card_name: zf,
-		faults_card_description: Bf,
-		battery_card_name: Vf,
-		battery_card_description: Hf,
-		controls_card_name: Uf,
-		controls_card_description: Wf,
-		charge_schedule_card_name: Gf,
-		charge_schedule_card_description: Kf,
-		discharge_schedule_card_name: qf,
-		discharge_schedule_card_description: Jf,
-		ev_charger_schedule_card_name: Yf,
-		ev_charger_schedule_card_description: Xf,
-		weekdays_feature_name: Zf
+		inverter: cf,
+		ev_charger: lf,
+		backup_load: uf,
+		meter_b: df,
+		charging: ff,
+		discharging: pf,
+		importing: mf,
+		exporting: hf,
+		idle: gf,
+		no_faults: _f,
+		faults: vf,
+		changes: yf,
+		battery_pack: bf,
+		faults_count_one: xf,
+		faults_count_few: Sf,
+		faults_count_many: Cf,
+		faults_count_other: wf,
+		no_active_faults: Tf,
+		clear_fault: Ef,
+		see_diagnostics: Df,
+		changes_allowed: Of,
+		changes_off: kf,
+		changes_model_unverified: Af,
+		no_battery: jf,
+		mode: Mf,
+		mode_running_now: Nf,
+		time_of_use_notice: Pf,
+		slot_number: Ff,
+		slots_left_out_one: If,
+		slots_left_out_few: Lf,
+		slots_left_out_many: Rf,
+		slots_left_out_other: zf,
+		weekdays: Bf,
+		sign_battery: Vf,
+		sign_grid: Hf,
+		sign_inverter: Uf,
+		section_mode: Wf,
+		section_battery: Gf,
+		section_grid: Kf,
+		section_power_control: qf,
+		section_ev_charger: Jf,
+		section_device: Yf,
+		option_device: Xf,
+		option_show_strings: Zf,
+		option_show_optional_equipment: Qf,
+		option_scope: $f,
+		option_scope_system: ep,
+		option_scope_parallel: tp,
+		option_show_energy: np,
+		option_show_groups_without_faults: rp,
+		option_show_packs: ip,
+		option_sections: ap,
+		option_kind_charge: op,
+		option_kind_discharge: sp,
+		option_kind_ev_charger: cp,
+		option_show_timeline: lp,
+		power_flow_card_name: up,
+		power_flow_card_description: dp,
+		status_card_name: fp,
+		status_card_description: pp,
+		faults_card_name: mp,
+		faults_card_description: hp,
+		battery_card_name: gp,
+		battery_card_description: _p,
+		controls_card_name: vp,
+		controls_card_description: yp,
+		charge_schedule_card_name: bp,
+		charge_schedule_card_description: xp,
+		discharge_schedule_card_name: Sp,
+		discharge_schedule_card_description: Cp,
+		ev_charger_schedule_card_name: wp,
+		ev_charger_schedule_card_description: Tp,
+		weekdays_feature_name: Ep
 	};
-})), ep, tp, np, rp, ip, ap, op, sp, cp, lp, up, dp, fp, pp, mp, hp, gp, _p, vp, yp, bp, xp, Sp, Cp, wp, Tp, Ep, Dp, Op, kp, Ap, jp, Mp, Np, Pp, Fp, Ip, Lp, Rp, zp, Bp, Vp, Hp, Up, Wp, Gp, Kp, qp, Jp, Yp, Xp, Zp, Qp, $p, em, tm, nm, rm, im, am, om, sm, cm, lm, um, dm, fm, pm, mm, hm, gm, _m, vm, ym, bm, xm, Sm, Cm, wm, Tm, Em, Dm, Om, km, Am, jm, Mm = t((() => {
-	ep = "Välj ett SAJ Local-system", tp = "SAJ Local-status", np = "Driftläge och antal aktiva fel för ett SAJ Local-system", rp = "Svarar inte", ip = "Otillgänglig", ap = "Arbetar", op = "Tryck", sp = "Veckotidslinje", cp = "Styrning är av för det här systemet", lp = "Öppna inställningar", up = "Inget att visa ännu", dp = "Aktivera entiteterna för {kind} på systemets enhetssida för att visa dem här.", fp = "Öppna enhetssidan", pp = "avläsning", mp = "konfiguration", hp = "schema", gp = "Batteri", _p = "Nät", vp = "Växelriktare", yp = "Elbilsladdare", bp = "Reservlast", xp = "Mätare B", Sp = "Laddar", Cp = "Laddar ur", wp = "Import", Tp = "Export", Ep = "Overksam", Dp = "Inga fel", Op = "Styrning", kp = "Pack {number}", Ap = "{count} fel", jp = "{count} fel", Mp = "Inga aktiva fel", Np = "Rensa fel", Pp = "Se diagnostiknedladdningen för register och bit", Fp = "Styrning tillåten", Ip = "Styrning av", Lp = "Det här systemet har inget batteri", Rp = "Läge", zp = "Körs nu", Bp = "Tidsluckor för laddning och urladdning körs bara i läget tidsstyrning", Vp = "Tidslucka {number}", Hp = "{count} tidslucka har inaktiverade entiteter", Up = "{count} tidsluckor har inaktiverade entiteter", Wp = "Veckodagar", Gp = "Positivt laddar ur, negativt laddar", Kp = "Positivt exporterar, negativt importerar", qp = "Positivt avger, negativt tar in", Jp = "Läge", Yp = "Batteri", Xp = "Nät", Zp = "Effektstyrning", Qp = "Elbilsladdare", $p = "Enhet", em = "System", tm = "Visa solcellssträngar", nm = "Visa valfri utrustning", rm = "Omfång", im = "Det här systemet", am = "Parallellsystem", om = "Visa dagens energi", sm = "Visa grupper utan fel", cm = "Visa batteripack", lm = "Sektioner", um = "Laddning", dm = "Urladdning", fm = "Elbilsladdare", pm = "Visa veckotidslinje", mm = "SAJ Local effektflöde", hm = "Live-effekt mellan sol, batteri, nät, hem och den valfria utrustningen", gm = "SAJ Local-status", _m = "Driftläge, läge, viktiga avläsningar, dagens energi, fel och om styrning är tillåten", vm = "SAJ Local-fel", ym = "Aktiva fel per utrustning, med rensa fel", bm = "SAJ Local-batteri", xm = "Laddningsnivå med reserv och gränser, batteriavläsningar och en rad per pack", Sm = "SAJ Local-styrning", Cm = "De gemensamma styrningarna som systemet erbjuder", wm = "SAJ Local-laddningsschema", Tm = "Tidsluckor för laddning med en veckotidslinje", Em = "SAJ Local-urladdningsschema", Dm = "Tidsluckor för urladdning med en veckotidslinje", Om = "SAJ Local-elbilsladdarschema", km = "Tidsluckor för elbilsladdare med en veckotidslinje", Am = "SAJ Local-veckodagar", jm = {
-		choose_system: ep,
-		badge_name: tp,
-		badge_description: np,
-		not_answering: rp,
-		unavailable: ip,
-		busy: ap,
-		press: op,
-		week_timeline: sp,
-		locked_message: cp,
-		open_settings: lp,
-		empty_title: up,
-		empty_enable: dp,
-		open_device_page: fp,
-		entity_kind_reading: pp,
-		entity_kind_configuration: mp,
-		entity_kind_schedule: hp,
+})), kp, Ap, jp, Mp, Np, Pp, Fp, Ip, Lp, Rp, zp, Bp, Vp, Hp, Up, Wp, Gp, Kp, qp, Jp, Yp, Xp, Zp, Qp, $p, em, tm, nm, rm, im, am, om, sm, cm, lm, um, dm, fm, pm, mm, hm, gm, _m, vm, ym, bm, xm, Sm, Cm, wm, Tm, Em, Dm, Om, km, Am, jm, Mm, Nm, Pm, Fm, Im, Lm, Rm, zm, Bm, Vm, Hm, Um, Wm, Gm, Km, qm, Jm, Ym, Xm, Zm, Qm, $m, eh, th, nh, rh, ih, ah, oh, sh, ch, lh, uh, dh = t((() => {
+	kp = "Välj ett SAJ Local-system", Ap = "SAJ Local-status", jp = "Driftläge och antal aktiva fel för ett SAJ Local-system", Mp = "Svarar inte", Np = "Otillgänglig", Pp = "Arbetar", Fp = "Tryck", Ip = "Veckotidslinje", Lp = "Styrning är av för det här systemet", Rp = "Styrningen är låst eftersom den här växelriktaren inte stöds", zp = "Öppna felsökning", Bp = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/sv/user/troubleshooting.md", Vp = "Öppna inställningar", Hp = "Inget att visa ännu", Up = "Aktivera entiteterna för {kind} på systemets enhetssida för att visa dem här.", Wp = "Öppna enhetssidan", Gp = "avläsning", Kp = "konfiguration", qp = "schema", Jp = "Batteri", Yp = "Nät", Xp = "Växelriktare", Zp = "Elbilsladdare", Qp = "Reservlast", $p = "Mätare B", em = "Laddar", tm = "Laddar ur", nm = "Import", rm = "Export", im = "Overksam", am = "Inga fel", om = "Styrning", sm = "Pack {number}", cm = "{count} fel", lm = "{count} fel", um = "Inga aktiva fel", dm = "Rensa fel", fm = "Se diagnostiknedladdningen för register och bit", pm = "Styrning tillåten", mm = "Styrning av", hm = "Växelriktaren stöds inte", gm = "Det här systemet har inget batteri", _m = "Läge", vm = "Körs nu", ym = "Tidsluckor för laddning och urladdning körs bara i läget tidsstyrning", bm = "Tidslucka {number}", xm = "{count} tidslucka har inaktiverade entiteter", Sm = "{count} tidsluckor har inaktiverade entiteter", Cm = "Veckodagar", wm = "Positivt laddar ur, negativt laddar", Tm = "Positivt exporterar, negativt importerar", Em = "Positivt avger, negativt tar in", Dm = "Läge", Om = "Batteri", km = "Nät", Am = "Effektstyrning", jm = "Elbilsladdare", Mm = "Enhet", Nm = "System", Pm = "Visa solcellssträngar", Fm = "Visa valfri utrustning", Im = "Omfång", Lm = "Det här systemet", Rm = "Parallellsystem", zm = "Visa dagens energi", Bm = "Visa grupper utan fel", Vm = "Visa batteripack", Hm = "Sektioner", Um = "Laddning", Wm = "Urladdning", Gm = "Elbilsladdare", Km = "Visa veckotidslinje", qm = "SAJ Local effektflöde", Jm = "Live-effekt mellan sol, batteri, nät, hem och den valfria utrustningen", Ym = "SAJ Local-status", Xm = "Driftläge, läge, viktiga avläsningar, dagens energi, fel och om styrning är tillåten", Zm = "SAJ Local-fel", Qm = "Aktiva fel per utrustning, med rensa fel", $m = "SAJ Local-batteri", eh = "Laddningsnivå med reserv och gränser, batteriavläsningar och en rad per pack", th = "SAJ Local-styrning", nh = "De gemensamma styrningarna som systemet erbjuder", rh = "SAJ Local-laddningsschema", ih = "Tidsluckor för laddning med en veckotidslinje", ah = "SAJ Local-urladdningsschema", oh = "Tidsluckor för urladdning med en veckotidslinje", sh = "SAJ Local-elbilsladdarschema", ch = "Tidsluckor för elbilsladdare med en veckotidslinje", lh = "SAJ Local-veckodagar", uh = {
+		choose_system: kp,
+		badge_name: Ap,
+		badge_description: jp,
+		not_answering: Mp,
+		unavailable: Np,
+		busy: Pp,
+		press: Fp,
+		week_timeline: Ip,
+		locked_message: Lp,
+		locked_model_unverified: Rp,
+		open_troubleshooting: zp,
+		troubleshooting_url: Bp,
+		open_settings: Vp,
+		empty_title: Hp,
+		empty_enable: Up,
+		open_device_page: Wp,
+		entity_kind_reading: Gp,
+		entity_kind_configuration: Kp,
+		entity_kind_schedule: qp,
 		solar: "Sol",
-		battery: gp,
-		grid: _p,
+		battery: Jp,
+		grid: Yp,
 		home: "Hem",
-		inverter: vp,
-		ev_charger: yp,
-		backup_load: bp,
-		meter_b: xp,
-		charging: Sp,
-		discharging: Cp,
-		importing: wp,
-		exporting: Tp,
-		idle: Ep,
-		no_faults: Dp,
+		inverter: Xp,
+		ev_charger: Zp,
+		backup_load: Qp,
+		meter_b: $p,
+		charging: em,
+		discharging: tm,
+		importing: nm,
+		exporting: rm,
+		idle: im,
+		no_faults: am,
 		faults: "Fel",
-		changes: Op,
-		battery_pack: kp,
-		faults_count_one: Ap,
-		faults_count_other: jp,
-		no_active_faults: Mp,
-		clear_fault: Np,
-		see_diagnostics: Pp,
-		changes_allowed: Fp,
-		changes_off: Ip,
-		no_battery: Lp,
-		mode: Rp,
-		mode_running_now: zp,
-		time_of_use_notice: Bp,
-		slot_number: Vp,
-		slots_left_out_one: Hp,
-		slots_left_out_other: Up,
-		weekdays: Wp,
-		sign_battery: Gp,
-		sign_grid: Kp,
-		sign_inverter: qp,
-		section_mode: Jp,
-		section_battery: Yp,
-		section_grid: Xp,
-		section_power_control: Zp,
-		section_ev_charger: Qp,
-		section_device: $p,
-		option_device: em,
-		option_show_strings: tm,
-		option_show_optional_equipment: nm,
-		option_scope: rm,
-		option_scope_system: im,
-		option_scope_parallel: am,
-		option_show_energy: om,
-		option_show_groups_without_faults: sm,
-		option_show_packs: cm,
-		option_sections: lm,
-		option_kind_charge: um,
-		option_kind_discharge: dm,
-		option_kind_ev_charger: fm,
-		option_show_timeline: pm,
-		power_flow_card_name: mm,
-		power_flow_card_description: hm,
-		status_card_name: gm,
-		status_card_description: _m,
-		faults_card_name: vm,
-		faults_card_description: ym,
-		battery_card_name: bm,
-		battery_card_description: xm,
-		controls_card_name: Sm,
-		controls_card_description: Cm,
-		charge_schedule_card_name: wm,
-		charge_schedule_card_description: Tm,
-		discharge_schedule_card_name: Em,
-		discharge_schedule_card_description: Dm,
-		ev_charger_schedule_card_name: Om,
-		ev_charger_schedule_card_description: km,
-		weekdays_feature_name: Am
+		changes: om,
+		battery_pack: sm,
+		faults_count_one: cm,
+		faults_count_other: lm,
+		no_active_faults: um,
+		clear_fault: dm,
+		see_diagnostics: fm,
+		changes_allowed: pm,
+		changes_off: mm,
+		changes_model_unverified: hm,
+		no_battery: gm,
+		mode: _m,
+		mode_running_now: vm,
+		time_of_use_notice: ym,
+		slot_number: bm,
+		slots_left_out_one: xm,
+		slots_left_out_other: Sm,
+		weekdays: Cm,
+		sign_battery: wm,
+		sign_grid: Tm,
+		sign_inverter: Em,
+		section_mode: Dm,
+		section_battery: Om,
+		section_grid: km,
+		section_power_control: Am,
+		section_ev_charger: jm,
+		section_device: Mm,
+		option_device: Nm,
+		option_show_strings: Pm,
+		option_show_optional_equipment: Fm,
+		option_scope: Im,
+		option_scope_system: Lm,
+		option_scope_parallel: Rm,
+		option_show_energy: zm,
+		option_show_groups_without_faults: Bm,
+		option_show_packs: Vm,
+		option_sections: Hm,
+		option_kind_charge: Um,
+		option_kind_discharge: Wm,
+		option_kind_ev_charger: Gm,
+		option_show_timeline: Km,
+		power_flow_card_name: qm,
+		power_flow_card_description: Jm,
+		status_card_name: Ym,
+		status_card_description: Xm,
+		faults_card_name: Zm,
+		faults_card_description: Qm,
+		battery_card_name: $m,
+		battery_card_description: eh,
+		controls_card_name: th,
+		controls_card_description: nh,
+		charge_schedule_card_name: rh,
+		charge_schedule_card_description: ih,
+		discharge_schedule_card_name: ah,
+		discharge_schedule_card_description: oh,
+		ev_charger_schedule_card_name: sh,
+		ev_charger_schedule_card_description: ch,
+		weekdays_feature_name: lh
 	};
-})), Nm, Pm, Fm, Im, Lm, Rm, zm, Bm, Vm, Hm, Um, Wm, Gm, Km, qm, Jm, Ym, Xm, Zm, Qm, $m, eh, th, nh, rh, ih, ah, oh, sh, ch, lh, uh, dh, fh, ph, mh, hh, gh, _h, vh, yh, bh, xh, Sh, Ch, wh, Th, Eh, Dh, Oh, kh, Ah, jh, Mh, Nh, Ph, Fh, Ih, Lh, Rh, zh, Bh, Vh, Hh, Uh, Wh, Gh, Kh, qh, Jh, Yh, Xh, Zh, Qh, $h, eg, tg, ng, rg, ig, ag, og, sg, cg, lg, ug, dg, fg = t((() => {
-	Nm = "选择一个 SAJ Local 系统", Pm = "SAJ Local 状态", Fm = "SAJ Local 系统的运行状态和当前故障数量", Im = "无响应", Lm = "不可用", Rm = "处理中", zm = "按下", Bm = "一周时间线", Vm = "此系统的控制已关闭", Hm = "打开设置", Um = "暂无内容可显示", Wm = "在系统的设备页面启用{kind}实体，即可在此显示。", Gm = "打开设备页面", Km = "读数", qm = "配置", Jm = "计划", Ym = "光伏", Xm = "电池", Zm = "电网", Qm = "家庭", $m = "逆变器", eh = "充电桩", th = "备用负载", nh = "电表 B", rh = "充电", ih = "放电", ah = "购电", oh = "馈电", sh = "空闲", ch = "无故障", lh = "故障", uh = "控制", dh = "电池包 {number}", fh = "{count} 个故障", ph = "无当前故障", mh = "清除故障", hh = "寄存器和位请查看诊断下载", gh = "允许控制", _h = "控制已关闭", vh = "此系统没有电池", yh = "模式", bh = "当前运行", xh = "充电和放电时段只在分时模式下运行", Sh = "时段 {number}", Ch = "{count} 个时段有已禁用的实体", wh = "星期", Th = "正值为放电，负值为充电", Eh = "正值为馈电，负值为购电", Dh = "正值为输出，负值为输入", Oh = "模式", kh = "电池", Ah = "电网", jh = "功率控制", Mh = "充电桩", Nh = "设备", Ph = "系统", Fh = "显示光伏组串", Ih = "显示可选设备", Lh = "范围", Rh = "此系统", zh = "并机系统", Bh = "显示今日电量", Vh = "显示无故障的分组", Hh = "显示电池包", Uh = "分区", Wh = "充电", Gh = "放电", Kh = "充电桩", qh = "显示一周时间线", Jh = "SAJ Local 功率流", Yh = "光伏、电池、电网、家庭和可选设备之间的实时功率", Xh = "SAJ Local 状态", Zh = "运行状态、模式、关键读数、今日电量、故障，以及是否允许控制", Qh = "SAJ Local 故障", $h = "按设备列出当前故障，并可清除故障", eg = "SAJ Local 电池", tg = "荷电状态、备用电量和限制、电池读数，以及每个电池包一行", ng = "SAJ Local 控制", rg = "系统提供的共用控制项", ig = "SAJ Local 充电计划", ag = "充电时段，附一周时间线", og = "SAJ Local 放电计划", sg = "放电时段，附一周时间线", cg = "SAJ Local 充电桩计划", lg = "充电桩时段，附一周时间线", ug = "SAJ Local 星期", dg = {
-		choose_system: Nm,
-		badge_name: Pm,
-		badge_description: Fm,
-		not_answering: Im,
-		unavailable: Lm,
-		busy: Rm,
-		press: zm,
-		week_timeline: Bm,
-		locked_message: Vm,
-		open_settings: Hm,
-		empty_title: Um,
-		empty_enable: Wm,
-		open_device_page: Gm,
-		entity_kind_reading: Km,
-		entity_kind_configuration: qm,
-		entity_kind_schedule: Jm,
-		solar: Ym,
-		battery: Xm,
-		grid: Zm,
-		home: Qm,
-		inverter: $m,
-		ev_charger: eh,
-		backup_load: th,
-		meter_b: nh,
-		charging: rh,
-		discharging: ih,
-		importing: ah,
-		exporting: oh,
-		idle: sh,
-		no_faults: ch,
-		faults: lh,
-		changes: uh,
-		battery_pack: dh,
-		faults_count_other: fh,
-		no_active_faults: ph,
-		clear_fault: mh,
-		see_diagnostics: hh,
-		changes_allowed: gh,
-		changes_off: _h,
-		no_battery: vh,
-		mode: yh,
-		mode_running_now: bh,
-		time_of_use_notice: xh,
-		slot_number: Sh,
-		slots_left_out_other: Ch,
-		weekdays: wh,
-		sign_battery: Th,
-		sign_grid: Eh,
-		sign_inverter: Dh,
-		section_mode: Oh,
-		section_battery: kh,
-		section_grid: Ah,
-		section_power_control: jh,
-		section_ev_charger: Mh,
-		section_device: Nh,
-		option_device: Ph,
-		option_show_strings: Fh,
-		option_show_optional_equipment: Ih,
-		option_scope: Lh,
-		option_scope_system: Rh,
-		option_scope_parallel: zh,
-		option_show_energy: Bh,
-		option_show_groups_without_faults: Vh,
-		option_show_packs: Hh,
-		option_sections: Uh,
-		option_kind_charge: Wh,
-		option_kind_discharge: Gh,
-		option_kind_ev_charger: Kh,
-		option_show_timeline: qh,
-		power_flow_card_name: Jh,
-		power_flow_card_description: Yh,
-		status_card_name: Xh,
-		status_card_description: Zh,
-		faults_card_name: Qh,
-		faults_card_description: $h,
-		battery_card_name: eg,
-		battery_card_description: tg,
-		controls_card_name: ng,
-		controls_card_description: rg,
-		charge_schedule_card_name: ig,
-		charge_schedule_card_description: ag,
-		discharge_schedule_card_name: og,
-		discharge_schedule_card_description: sg,
-		ev_charger_schedule_card_name: cg,
-		ev_charger_schedule_card_description: lg,
-		weekdays_feature_name: ug
+})), fh, ph, mh, hh, gh, _h, vh, yh, bh, xh, Sh, Ch, wh, Th, Eh, Dh, Oh, kh, Ah, jh, Mh, Nh, Ph, Fh, Ih, Lh, Rh, zh, Bh, Vh, Hh, Uh, Wh, Gh, Kh, qh, Jh, Yh, Xh, Zh, Qh, $h, eg, tg, ng, rg, ig, ag, og, sg, cg, lg, ug, dg, fg, pg, mg, hg, gg, _g, vg, yg, bg, xg, Sg, Cg, wg, Tg, Eg, Dg, Og, kg, Ag, jg, Mg, Ng, Pg, Fg, Ig, Lg, Rg, zg, Bg, Vg, Hg, Ug, Wg, Gg, Kg, qg, Jg, Yg = t((() => {
+	fh = "选择一个 SAJ Local 系统", ph = "SAJ Local 状态", mh = "SAJ Local 系统的运行状态和当前故障数量", hh = "无响应", gh = "不可用", _h = "处理中", vh = "按下", yh = "一周时间线", bh = "此系统的控制已关闭", xh = "控制已锁定，因为不支持此逆变器", Sh = "打开故障排除", Ch = "https://github.com/Counterphase-Labs/ha-saj-local/blob/main/docs/zh-hans/user/troubleshooting.md", wh = "打开设置", Th = "暂无内容可显示", Eh = "在系统的设备页面启用{kind}实体，即可在此显示。", Dh = "打开设备页面", Oh = "读数", kh = "配置", Ah = "计划", jh = "光伏", Mh = "电池", Nh = "电网", Ph = "家庭", Fh = "逆变器", Ih = "充电桩", Lh = "备用负载", Rh = "电表 B", zh = "充电", Bh = "放电", Vh = "购电", Hh = "馈电", Uh = "空闲", Wh = "无故障", Gh = "故障", Kh = "控制", qh = "电池包 {number}", Jh = "{count} 个故障", Yh = "无当前故障", Xh = "清除故障", Zh = "寄存器和位请查看诊断下载", Qh = "允许控制", $h = "控制已关闭", eg = "不支持此逆变器", tg = "此系统没有电池", ng = "模式", rg = "当前运行", ig = "充电和放电时段只在分时模式下运行", ag = "时段 {number}", og = "{count} 个时段有已禁用的实体", sg = "星期", cg = "正值为放电，负值为充电", lg = "正值为馈电，负值为购电", ug = "正值为输出，负值为输入", dg = "模式", fg = "电池", pg = "电网", mg = "功率控制", hg = "充电桩", gg = "设备", _g = "系统", vg = "显示光伏组串", yg = "显示可选设备", bg = "范围", xg = "此系统", Sg = "并机系统", Cg = "显示今日电量", wg = "显示无故障的分组", Tg = "显示电池包", Eg = "分区", Dg = "充电", Og = "放电", kg = "充电桩", Ag = "显示一周时间线", jg = "SAJ Local 功率流", Mg = "光伏、电池、电网、家庭和可选设备之间的实时功率", Ng = "SAJ Local 状态", Pg = "运行状态、模式、关键读数、今日电量、故障，以及是否允许控制", Fg = "SAJ Local 故障", Ig = "按设备列出当前故障，并可清除故障", Lg = "SAJ Local 电池", Rg = "荷电状态、备用电量和限制、电池读数，以及每个电池包一行", zg = "SAJ Local 控制", Bg = "系统提供的共用控制项", Vg = "SAJ Local 充电计划", Hg = "充电时段，附一周时间线", Ug = "SAJ Local 放电计划", Wg = "放电时段，附一周时间线", Gg = "SAJ Local 充电桩计划", Kg = "充电桩时段，附一周时间线", qg = "SAJ Local 星期", Jg = {
+		choose_system: fh,
+		badge_name: ph,
+		badge_description: mh,
+		not_answering: hh,
+		unavailable: gh,
+		busy: _h,
+		press: vh,
+		week_timeline: yh,
+		locked_message: bh,
+		locked_model_unverified: xh,
+		open_troubleshooting: Sh,
+		troubleshooting_url: Ch,
+		open_settings: wh,
+		empty_title: Th,
+		empty_enable: Eh,
+		open_device_page: Dh,
+		entity_kind_reading: Oh,
+		entity_kind_configuration: kh,
+		entity_kind_schedule: Ah,
+		solar: jh,
+		battery: Mh,
+		grid: Nh,
+		home: Ph,
+		inverter: Fh,
+		ev_charger: Ih,
+		backup_load: Lh,
+		meter_b: Rh,
+		charging: zh,
+		discharging: Bh,
+		importing: Vh,
+		exporting: Hh,
+		idle: Uh,
+		no_faults: Wh,
+		faults: Gh,
+		changes: Kh,
+		battery_pack: qh,
+		faults_count_other: Jh,
+		no_active_faults: Yh,
+		clear_fault: Xh,
+		see_diagnostics: Zh,
+		changes_allowed: Qh,
+		changes_off: $h,
+		changes_model_unverified: eg,
+		no_battery: tg,
+		mode: ng,
+		mode_running_now: rg,
+		time_of_use_notice: ig,
+		slot_number: ag,
+		slots_left_out_other: og,
+		weekdays: sg,
+		sign_battery: cg,
+		sign_grid: lg,
+		sign_inverter: ug,
+		section_mode: dg,
+		section_battery: fg,
+		section_grid: pg,
+		section_power_control: mg,
+		section_ev_charger: hg,
+		section_device: gg,
+		option_device: _g,
+		option_show_strings: vg,
+		option_show_optional_equipment: yg,
+		option_scope: bg,
+		option_scope_system: xg,
+		option_scope_parallel: Sg,
+		option_show_energy: Cg,
+		option_show_groups_without_faults: wg,
+		option_show_packs: Tg,
+		option_sections: Eg,
+		option_kind_charge: Dg,
+		option_kind_discharge: Og,
+		option_kind_ev_charger: kg,
+		option_show_timeline: Ag,
+		power_flow_card_name: jg,
+		power_flow_card_description: Mg,
+		status_card_name: Ng,
+		status_card_description: Pg,
+		faults_card_name: Fg,
+		faults_card_description: Ig,
+		battery_card_name: Lg,
+		battery_card_description: Rg,
+		controls_card_name: zg,
+		controls_card_description: Bg,
+		charge_schedule_card_name: Vg,
+		charge_schedule_card_description: Hg,
+		discharge_schedule_card_name: Ug,
+		discharge_schedule_card_description: Wg,
+		ev_charger_schedule_card_name: Gg,
+		ev_charger_schedule_card_description: Kg,
+		weekdays_feature_name: qg
 	};
-})), pg, mg, hg, gg, _g, vg, yg, bg, k, xg, Sg, Cg = t((() => {
-	qn(), ki(), fo(), Xs(), Pl(), pd(), $f(), Mm(), fg(), pg = /* #__PURE__ */ Object.assign({
-		"./de.json": Kn,
-		"./en.json": Oi,
-		"./es.json": uo,
-		"./fr.json": Ys,
-		"./it.json": Nl,
-		"./nl.json": fd,
-		"./pl.json": Qf,
-		"./sv.json": jm,
-		"./zh-Hans.json": dg
-	}), mg = /^\.\/|\.json$/g, hg = () => new Map(Object.entries(pg).map(([e, t]) => [e.replace(mg, "").toLowerCase(), t])), gg = ({ language: e, available: t }) => {
+})), Xg, Zg, Qg, $g, e_, t_, n_, r_, k, i_, a_, o_ = t((() => {
+	Qn(), Ri(), To(), pc(), tu(), Rd(), Op(), dh(), Yg(), Xg = /* #__PURE__ */ Object.assign({
+		"./de.json": Zn,
+		"./en.json": Li,
+		"./es.json": wo,
+		"./fr.json": fc,
+		"./it.json": eu,
+		"./nl.json": Ld,
+		"./pl.json": Dp,
+		"./sv.json": uh,
+		"./zh-Hans.json": Jg
+	}), Zg = /^\.\/|\.json$/g, Qg = () => new Map(Object.entries(Xg).map(([e, t]) => [e.replace(Zg, "").toLowerCase(), t])), $g = ({ language: e, available: t }) => {
 		let n = e.toLowerCase().replaceAll("_", "-");
 		return [n, n.replace(/-.*$/, "")].find((e) => t.has(e)) ?? "en";
-	}, _g = ({ template: e, values: t }) => e.replace(/\{(\w+)\}/g, (e, n) => n in t ? String(t[n]) : e), vg = ({ language: e, available: t }) => {
-		let n = t.get(gg({
+	}, e_ = ({ template: e, values: t }) => e.replace(/\{(\w+)\}/g, (e, n) => n in t ? String(t[n]) : e), t_ = ({ language: e, available: t }) => {
+		let n = t.get($g({
 			language: e,
 			available: t
 		})), r = t.get("en"), i = new Intl.PluralRules(e), a = (e) => n?.[e] ?? r?.[e];
 		return (e, t = {}) => {
 			let n = t.count, r = typeof n == "number" ? `${e}_${i.select(n)}` : void 0, o = (r === void 0 ? void 0 : a(r)) ?? a(e) ?? e;
-			return _g({
+			return e_({
 				template: o,
 				values: t
 			});
 		};
-	}, yg = /* @__PURE__ */ new Map(), bg = (e) => {
-		let t = yg.get(e);
+	}, n_ = /* @__PURE__ */ new Map(), r_ = (e) => {
+		let t = n_.get(e);
 		if (t !== void 0) return t;
-		let n = vg({
+		let n = t_({
 			language: e,
-			available: hg()
+			available: Qg()
 		});
-		return yg.set(e, n), n;
-	}, k = () => bg(document.documentElement.lang || "en"), xg = [
+		return n_.set(e, n), n;
+	}, k = () => r_(document.documentElement.lang || "en"), i_ = [
 		{
 			name: "day",
 			seconds: 86400
@@ -1478,19 +1526,19 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			name: "minute",
 			seconds: 60
 		}
-	], Sg = ({ from: e, now: t, language: n }) => {
-		let r = Math.round((e.getTime() - t.getTime()) / 1e3), i = new Intl.RelativeTimeFormat(n, { numeric: "auto" }), a = xg.find((e) => Math.abs(r) >= e.seconds);
+	], a_ = ({ from: e, now: t, language: n }) => {
+		let r = Math.round((e.getTime() - t.getTime()) / 1e3), i = new Intl.RelativeTimeFormat(n, { numeric: "auto" }), a = i_.find((e) => Math.abs(r) >= e.seconds);
 		return a === void 0 ? i.format(r, "second") : i.format(Math.round(r / a.seconds), a.name);
 	};
-})), wg, Tg, Eg, Dg, Og, kg, A, Ag, j, jg, M, N, P = t((() => {
-	wg = "saj_local", Tg = "unavailable", Eg = "unknown", Dg = (e) => e.platform === "saj_local" && e.device_id !== null && typeof e.translation_key == "string" && e.translation_key !== "", Og = (e) => {
-		let t = new Set(Object.values(e.entities).filter(Dg).map((e) => e.device_id));
+})), s_, c_, l_, u_, d_, f_, A, p_, j, m_, M, N, P = t((() => {
+	s_ = "saj_local", c_ = "unavailable", l_ = "unknown", u_ = (e) => e.platform === "saj_local" && e.device_id !== null && typeof e.translation_key == "string" && e.translation_key !== "", d_ = (e) => {
+		let t = new Set(Object.values(e.entities).filter(u_).map((e) => e.device_id));
 		return Object.values(e.devices).filter((e) => t.has(e.id));
-	}, kg = ({ hass: e, deviceId: t }) => Object.values(e.entities).filter((e) => Dg(e) && e.device_id === t).map((e) => e.entity_id), A = ({ hass: e, deviceId: t }) => {
+	}, f_ = ({ hass: e, deviceId: t }) => Object.values(e.entities).filter((e) => u_(e) && e.device_id === t).map((e) => e.entity_id), A = ({ hass: e, deviceId: t }) => {
 		let n = /* @__PURE__ */ new Map();
 		for (let r of Object.values(e.entities)) {
 			let i = e.states[r.entity_id];
-			Dg(r) && r.device_id === t && i !== void 0 && n.set(r.translation_key, {
+			u_(r) && r.device_id === t && i !== void 0 && n.set(r.translation_key, {
 				key: r.translation_key,
 				entityId: r.entity_id,
 				domain: r.entity_id.replace(/\..*$/, ""),
@@ -1498,46 +1546,46 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			});
 		}
 		return n;
-	}, Ag = ({ hass: e, entityId: t }) => {
+	}, p_ = ({ hass: e, entityId: t }) => {
 		let n = e.entities[t];
-		return n === void 0 || !Dg(n) ? null : {
+		return n === void 0 || !u_(n) ? null : {
 			deviceId: n.device_id,
 			key: n.translation_key
 		};
-	}, j = (e) => e.state.state === Tg, jg = (e) => e.length > 0 && e.every(j), M = (e) => {
+	}, j = (e) => e.state.state === c_, m_ = (e) => e.length > 0 && e.every(j), M = (e) => {
 		let { state: t } = e.state;
-		if (t === Tg || t === Eg || t === "") return null;
+		if (t === c_ || t === l_ || t === "") return null;
 		let n = Number(t);
 		return Number.isFinite(n) ? n : null;
 	}, N = (e) => e?.state.state === "on";
-})), F, Mg, Ng, I, L, R = t((() => {
-	Cg(), P(), F = ({ name: e, fallback: t }) => ({
+})), F, h_, g_, I, L, R = t((() => {
+	o_(), P(), F = ({ name: e, fallback: t }) => ({
 		name: e,
 		default: t,
 		selector: { boolean: {} }
-	}), Mg = ({ name: e, options: t, fallback: n }) => ({
+	}), h_ = ({ name: e, options: t, fallback: n }) => ({
 		name: e,
 		default: n,
 		selector: { select: {
 			options: t,
 			mode: "dropdown"
 		} }
-	}), Ng = {
+	}), g_ = {
 		name: "device",
 		required: !0,
-		selector: { device: { filter: { integration: wg } } }
+		selector: { device: { filter: { integration: s_ } } }
 	}, I = (e) => {
 		let t = k();
 		return {
-			schema: [Ng, ...e(t)],
+			schema: [g_, ...e(t)],
 			computeLabel: (e) => t(`option_${e.name}`)
 		};
 	}, L = (e) => {
-		let [t] = Og(e);
+		let [t] = d_(e);
 		return t === void 0 ? {} : { device: t.id };
 	};
-})), z, Pg, Fg, B = t((() => {
-	Cg(), z = ({ type: e, nameKey: t, descriptionKey: n, preview: r }) => {
+})), z, __, v_, B = t((() => {
+	o_(), z = ({ type: e, nameKey: t, descriptionKey: n, preview: r }) => {
 		window.customCards ??= [], window.customCards.push({
 			type: e,
 			preview: r,
@@ -1548,7 +1596,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				return k()(n);
 			}
 		});
-	}, Pg = ({ type: e, nameKey: t, isSupported: n, configurable: r }) => {
+	}, __ = ({ type: e, nameKey: t, isSupported: n, configurable: r }) => {
 		window.customCardFeatures ??= [], window.customCardFeatures.push({
 			type: e,
 			isSupported: n,
@@ -1557,7 +1605,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				return k()(t);
 			}
 		});
-	}, Fg = ({ type: e, nameKey: t, descriptionKey: n }) => {
+	}, v_ = ({ type: e, nameKey: t, descriptionKey: n }) => {
 		window.customBadges ??= [], window.customBadges.push({
 			type: e,
 			get name() {
@@ -1568,7 +1616,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}
 		});
 	};
-})), V, Ig, Lg, Rg, zg, Bg, Vg = t((() => {
+})), V, y_, b_, x_, S_, C_, w_ = t((() => {
 	P(), V = [
 		{
 			id: "inverter",
@@ -1585,16 +1633,16 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			summaryKey: "ev_fault",
 			prefix: "ev"
 		}
-	], Ig = /^battery_pack\d+_(fault|warning)$/, Lg = "_fault_unrecognised", Rg = ({ definition: e, key: t }) => t.startsWith(`${e.prefix}_fault_`) || e.id === "battery" && Ig.test(t), zg = (e) => V.flatMap((t) => {
+	], y_ = /^battery_pack\d+_(fault|warning)$/, b_ = "_fault_unrecognised", x_ = ({ definition: e, key: t }) => t.startsWith(`${e.prefix}_fault_`) || e.id === "battery" && y_.test(t), S_ = (e) => V.flatMap((t) => {
 		let n = e.get(t.summaryKey);
 		if (n === void 0) return [];
-		let r = [...e.values()].filter((e) => e.domain === "binary_sensor" && N(e) && Rg({
+		let r = [...e.values()].filter((e) => e.domain === "binary_sensor" && N(e) && x_({
 			definition: t,
 			key: e.key
 		})).sort((e, t) => e.key.localeCompare(t.key)).map((e) => ({
 			entity: e,
 			since: new Date(e.state.last_changed),
-			unrecognised: e.key.endsWith(Lg)
+			unrecognised: e.key.endsWith(b_)
 		}));
 		return [{
 			id: t.id,
@@ -1602,12 +1650,12 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			active: N(n),
 			rows: r
 		}];
-	}), Bg = (e) => V.flatMap((t) => {
+	}), C_ = (e) => V.flatMap((t) => {
 		let n = e.get(t.summaryKey);
 		return n !== void 0 && N(n) ? [n] : [];
 	});
-})), Hg, Ug, Wg = t((() => {
-	Hg = new Map(Object.entries({
+})), T_, E_, D_ = t((() => {
+	T_ = new Map(Object.entries({
 		operating: "primary",
 		off_grid: "warning",
 		grid_connected_load_bypass: "warning",
@@ -1618,32 +1666,32 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		debugging: "secondary",
 		self_check: "secondary",
 		reset: "secondary"
-	})), Ug = (e) => Hg.get(e ?? "") ?? "disabled";
-})), Gg, Kg, qg, Jg, Yg, Xg, Zg, Qg, $g, e_, t_, n_, r_, i_, a_, o_, s_, c_, l_ = t((() => {
-	Gg = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", Kg = "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z", qg = "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z", Jg = "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z", Yg = "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z", Xg = "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z", Zg = "M12.43 11C12.28 10.84 10 7 7 7S2.32 10.18 2 11V13H11.57C11.72 13.16 14 17 17 17S21.68 13.82 22 13V11H12.43M7 9C8.17 9 9.18 9.85 10 11H4.31C4.78 10.17 5.54 9 7 9M17 15C15.83 15 14.82 14.15 14 13H19.69C19.22 13.83 18.46 15 17 15Z", Qg = "M19.77,7.23L19.78,7.22L16.06,3.5L15,4.56L17.11,6.67C16.17,7.03 15.5,7.93 15.5,9A2.5,2.5 0 0,0 18,11.5C18.36,11.5 18.69,11.42 19,11.29V18.5A1,1 0 0,1 18,19.5A1,1 0 0,1 17,18.5V14A2,2 0 0,0 15,12H14V5A2,2 0 0,0 12,3H6A2,2 0 0,0 4,5V21H14V13.5H15.5V18.5A2.5,2.5 0 0,0 18,21A2.5,2.5 0 0,0 20.5,18.5V9C20.5,8.31 20.22,7.68 19.77,7.23M18,10A1,1 0 0,1 17,9A1,1 0 0,1 18,8A1,1 0 0,1 19,9A1,1 0 0,1 18,10M8,18V13.5H6L10,6V11H12L8,18Z", $g = "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z", e_ = "M12 20L5 20V12H2L12 3L14.78 5.5H14V7.17C12.84 7.58 12 8.7 12 10V20M15 9H16V7.5H20V9H21C21.55 9 22 9.45 22 10V21C22 21.55 21.55 22 21 22H15C14.45 22 14 21.55 14 21V10C14 9.45 14.45 9 15 9M16 11V14H20V11H16Z", t_ = "M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", n_ = "M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z", r_ = "M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z", i_ = "M12 2C7.04 2 3 6.04 3 11C3 14.91 5.5 18.24 9 19.47V22H11V19.94C11.33 20 11.66 20 12 20S12.67 20 13 19.94V22H15V19.47C18.5 18.23 21 14.9 21 11C21 6.04 16.96 2 12 2M14.25 14L11.25 17L9.75 15.5L11 14.25L9.75 13L12.75 10L14.25 11.5L13 12.75L14.25 14M16 9H8V7H16V9Z", a_ = "M16.56,5.44L15.11,6.89C16.84,7.94 18,9.83 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12C6,9.83 7.16,7.94 8.88,6.88L7.44,5.44C5.36,6.88 4,9.28 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,9.28 18.64,6.88 16.56,5.44M13,3H11V13H13", o_ = "M11.45,2V5.55L15,3.77L11.45,2M10.45,8L8,10.46L11.75,11.71L10.45,8M2,11.45L3.77,15L5.55,11.45H2M10,2H2V10C2.57,10.17 3.17,10.25 3.77,10.25C7.35,10.26 10.26,7.35 10.27,3.75C10.26,3.16 10.17,2.57 10,2M17,22V16H14L19,7V13H22L17,22Z", s_ = "M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 4A1 1 0 0 1 13 5V8H11V5A1 1 0 0 1 12 4Z", c_ = "M8.28,5.45L6.5,4.55L7.76,2H16.23L17.5,4.55L15.72,5.44L15,4H9L8.28,5.45M18.62,8H14.09L13.3,5H10.7L9.91,8H5.38L4.1,10.55L5.89,11.44L6.62,10H17.38L18.1,11.45L19.89,10.56L18.62,8M17.77,22H15.7L15.46,21.1L12,15.9L8.53,21.1L8.3,22H6.23L9.12,11H11.19L10.83,12.35L12,14.1L13.16,12.35L12.81,11H14.88L17.77,22M11.4,15L10.5,13.65L9.32,18.13L11.4,15M14.68,18.12L13.5,13.64L12.6,15L14.68,18.12Z";
-})), u_, d_ = t((() => {
-	l_(), u_ = {
-		solar: o_,
-		battery: Kg,
-		grid: c_,
-		home: $g,
-		inverter: Zg,
-		ev: Qg,
-		backup: e_,
-		meter: i_,
-		fault: Gg,
-		ok: qg,
-		lock: r_,
-		settings: Xg,
-		temperature: s_,
-		clock: Yg,
-		power: a_,
-		info: t_,
-		busy: n_,
-		expand: Jg
+	})), E_ = (e) => T_.get(e ?? "") ?? "disabled";
+})), O_, k_, A_, j_, M_, N_, P_, F_, I_, L_, R_, z_, B_, V_, H_, U_, W_, G_, K_ = t((() => {
+	O_ = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", k_ = "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z", A_ = "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z", j_ = "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z", M_ = "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z", N_ = "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z", P_ = "M12.43 11C12.28 10.84 10 7 7 7S2.32 10.18 2 11V13H11.57C11.72 13.16 14 17 17 17S21.68 13.82 22 13V11H12.43M7 9C8.17 9 9.18 9.85 10 11H4.31C4.78 10.17 5.54 9 7 9M17 15C15.83 15 14.82 14.15 14 13H19.69C19.22 13.83 18.46 15 17 15Z", F_ = "M19.77,7.23L19.78,7.22L16.06,3.5L15,4.56L17.11,6.67C16.17,7.03 15.5,7.93 15.5,9A2.5,2.5 0 0,0 18,11.5C18.36,11.5 18.69,11.42 19,11.29V18.5A1,1 0 0,1 18,19.5A1,1 0 0,1 17,18.5V14A2,2 0 0,0 15,12H14V5A2,2 0 0,0 12,3H6A2,2 0 0,0 4,5V21H14V13.5H15.5V18.5A2.5,2.5 0 0,0 18,21A2.5,2.5 0 0,0 20.5,18.5V9C20.5,8.31 20.22,7.68 19.77,7.23M18,10A1,1 0 0,1 17,9A1,1 0 0,1 18,8A1,1 0 0,1 19,9A1,1 0 0,1 18,10M8,18V13.5H6L10,6V11H12L8,18Z", I_ = "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z", L_ = "M12 20L5 20V12H2L12 3L14.78 5.5H14V7.17C12.84 7.58 12 8.7 12 10V20M15 9H16V7.5H20V9H21C21.55 9 22 9.45 22 10V21C22 21.55 21.55 22 21 22H15C14.45 22 14 21.55 14 21V10C14 9.45 14.45 9 15 9M16 11V14H20V11H16Z", R_ = "M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", z_ = "M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z", B_ = "M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z", V_ = "M12 2C7.04 2 3 6.04 3 11C3 14.91 5.5 18.24 9 19.47V22H11V19.94C11.33 20 11.66 20 12 20S12.67 20 13 19.94V22H15V19.47C18.5 18.23 21 14.9 21 11C21 6.04 16.96 2 12 2M14.25 14L11.25 17L9.75 15.5L11 14.25L9.75 13L12.75 10L14.25 11.5L13 12.75L14.25 14M16 9H8V7H16V9Z", H_ = "M16.56,5.44L15.11,6.89C16.84,7.94 18,9.83 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12C6,9.83 7.16,7.94 8.88,6.88L7.44,5.44C5.36,6.88 4,9.28 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,9.28 18.64,6.88 16.56,5.44M13,3H11V13H13", U_ = "M11.45,2V5.55L15,3.77L11.45,2M10.45,8L8,10.46L11.75,11.71L10.45,8M2,11.45L3.77,15L5.55,11.45H2M10,2H2V10C2.57,10.17 3.17,10.25 3.77,10.25C7.35,10.26 10.26,7.35 10.27,3.75C10.26,3.16 10.17,2.57 10,2M17,22V16H14L19,7V13H22L17,22Z", W_ = "M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 4A1 1 0 0 1 13 5V8H11V5A1 1 0 0 1 12 4Z", G_ = "M8.28,5.45L6.5,4.55L7.76,2H16.23L17.5,4.55L15.72,5.44L15,4H9L8.28,5.45M18.62,8H14.09L13.3,5H10.7L9.91,8H5.38L4.1,10.55L5.89,11.44L6.62,10H17.38L18.1,11.45L19.89,10.56L18.62,8M17.77,22H15.7L15.46,21.1L12,15.9L8.53,21.1L8.3,22H6.23L9.12,11H11.19L10.83,12.35L12,14.1L13.16,12.35L12.81,11H14.88L17.77,22M11.4,15L10.5,13.65L9.32,18.13L11.4,15M14.68,18.12L13.5,13.64L12.6,15L14.68,18.12Z";
+})), q_, J_ = t((() => {
+	K_(), q_ = {
+		solar: U_,
+		battery: k_,
+		grid: G_,
+		home: I_,
+		inverter: P_,
+		ev: F_,
+		backup: L_,
+		meter: V_,
+		fault: O_,
+		ok: A_,
+		lock: B_,
+		settings: N_,
+		temperature: W_,
+		clock: M_,
+		power: H_,
+		info: R_,
+		busy: z_,
+		expand: j_
 	};
-})), f_, H = t((() => {
-	D(), d_(), f_ = class extends E {
+})), Y_, H = t((() => {
+	D(), J_(), Y_ = class extends E {
 		static {
 			this.properties = { name: { type: String } };
 		}
@@ -1665,11 +1713,11 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			super(), this.name = "info";
 		}
 		render() {
-			return S`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${u_[this.name]}></path></svg>`;
+			return S`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${q_[this.name]}></path></svg>`;
 		}
-	}, customElements.define("saj-icon", f_);
-})), p_, m_ = t((() => {
-	P(), p_ = class {
+	}, customElements.define("saj-icon", Y_);
+})), X_, Z_ = t((() => {
+	P(), X_ = class {
 		constructor() {
 			this.entityIds = [];
 		}
@@ -1680,25 +1728,25 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}).some((n) => e.states[n] !== t.states[n]);
 		}
 		idsOf({ hass: e, deviceId: t }) {
-			return (this.registry !== e.entities || this.cachedDeviceId !== t) && (this.registry = e.entities, this.cachedDeviceId = t, this.entityIds = t === void 0 ? [] : kg({
+			return (this.registry !== e.entities || this.cachedDeviceId !== t) && (this.registry = e.entities, this.cachedDeviceId = t, this.entityIds = t === void 0 ? [] : f_({
 				hass: e,
 				deviceId: t
 			})), this.entityIds;
 		}
 	};
-})), U, h_ = t((() => {
-	D(), Cg(), U = class extends E {
+})), U, Q_ = t((() => {
+	D(), o_(), U = class extends E {
 		static {
 			this.properties = { hass: { attribute: !1 } };
 		}
 		get text() {
-			return bg(this.hass?.language ?? "en");
+			return r_(this.hass?.language ?? "en");
 		}
 	};
-})), W, g_ = t((() => {
-	m_(), h_(), W = class extends U {
+})), W, $_ = t((() => {
+	Z_(), Q_(), W = class extends U {
 		constructor(...e) {
-			super(...e), this.redraw = new p_();
+			super(...e), this.redraw = new X_();
 		}
 		shouldUpdate(e) {
 			let t = e.get("hass"), { hass: n } = this;
@@ -1709,15 +1757,15 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			});
 		}
 	};
-})), __, G, K, q = t((() => {
-	D(), __ = {
+})), ev, G, K, q = t((() => {
+	D(), ev = {
 		primary: "var(--primary-color, #03a9f4)",
 		secondary: "var(--secondary-text-color, #727272)",
 		disabled: "var(--disabled-text-color, #bdbdbd)",
 		warning: "var(--warning-color, #ff9800)",
 		error: "var(--error-color, #db4437)",
 		success: "var(--success-color, #43a047)"
-	}, G = (e) => e === void 0 ? "inherit" : __[e], K = d`
+	}, G = (e) => e === void 0 ? "inherit" : ev[e], K = d`
     :host {
         display: block;
         color: var(--primary-text-color, #212121);
@@ -1740,8 +1788,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         }
     }
 `;
-})), v_ = /* @__PURE__ */ n({ SajStatusBadge: () => S_ }), y_, b_, x_, S_, C_ = t((() => {
-	D(), it(), ut(), R(), B(), P(), Vg(), Wg(), H(), g_(), q(), y_ = "saj-local-status-badge", b_ = `custom:${y_}`, x_ = "operating_mode", S_ = class extends W {
+})), tv = /* @__PURE__ */ n({ SajStatusBadge: () => av }), nv, rv, iv, av, ov = t((() => {
+	D(), it(), dt(), R(), B(), P(), w_(), D_(), H(), $_(), q(), nv = "saj-local-status-badge", rv = `custom:${nv}`, iv = "operating_mode", av = class extends W {
 		static {
 			this.properties = {
 				...W.properties,
@@ -1787,8 +1835,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		}
 		static getStubConfig(e) {
 			return {
-				type: b_,
-				device: Og(e)[0]?.id
+				type: rv,
+				device: d_(e)[0]?.id
 			};
 		}
 		setConfig(e) {
@@ -1805,10 +1853,10 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			if (e === void 0 || r === void 0 || r.size === 0) return x`<div class="badge dimmed">
                 ${n("choose_system")}
             </div>`;
-			let i = r.get(x_), a = [i, ...V.map((e) => r.get(e.summaryKey))].filter((e) => e !== void 0), o = !jg(a), s = Bg(r).length, c = o ? i === void 0 ? "" : e.formatEntityState(i.state) : n("not_answering"), l = x`<saj-icon name="inverter"></saj-icon>
+			let i = r.get(iv), a = [i, ...V.map((e) => r.get(e.summaryKey))].filter((e) => e !== void 0), o = !m_(a), s = C_(r).length, c = o ? i === void 0 ? "" : e.formatEntityState(i.state) : n("not_answering"), l = x`<saj-icon name="inverter"></saj-icon>
             <span
                 class="state"
-                style=${O({ color: G(Ug(i?.state.state)) })}
+                style=${O({ color: G(E_(i?.state.state)) })}
                 >${c}</span
             >
             ${o && s > 0 ? x`<span
@@ -1829,16 +1877,16 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                   ${l}
               </button>`;
 		}
-	}, customElements.define(y_, S_), Fg({
-		type: y_,
+	}, customElements.define(nv, av), v_({
+		type: nv,
 		nameKey: "badge_name",
 		descriptionKey: "badge_description"
 	});
-})), w_, T_, E_, D_, O_, k_, A_, j_, M_, N_ = t((() => {
-	P(), w_ = .8, T_ = 1e4, E_ = {
+})), sv, cv, lv, uv, dv, fv, pv, mv, hv, gv = t((() => {
+	P(), sv = .8, cv = 1e4, lv = {
 		state: "idle",
 		line: "none"
-	}, D_ = {
+	}, uv = {
 		solar: {
 			positive: {
 				state: "producing",
@@ -1879,32 +1927,32 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				line: "from_inverter"
 			}
 		}
-	}, O_ = ({ kind: e, watts: t }) => {
-		if (Math.abs(t) <= 10) return E_;
-		let n = D_[e];
+	}, dv = ({ kind: e, watts: t }) => {
+		if (Math.abs(t) <= 10) return lv;
+		let n = uv[e];
 		return t > 0 ? n.positive : n.negative;
-	}, k_ = (e) => {
-		let t = Math.log10(10), n = Math.log10(T_), r = (Math.log10(Math.max(Math.abs(e), 10)) - t) / (n - t);
-		return Math.max(w_, 6 - 5.2 * Math.min(r, 1));
-	}, A_ = /* @__PURE__ */ new Map([
+	}, fv = (e) => {
+		let t = Math.log10(10), n = Math.log10(cv), r = (Math.log10(Math.max(Math.abs(e), 10)) - t) / (n - t);
+		return Math.max(sv, 6 - 5.2 * Math.min(r, 1));
+	}, pv = /* @__PURE__ */ new Map([
 		["W", 1],
 		["kW", 1e3],
 		["MW", 1e6]
-	]), j_ = (e) => {
+	]), mv = (e) => {
 		let t = M(e);
 		if (t === null) return null;
 		let n = e.state.attributes.unit_of_measurement;
-		return t * ((typeof n == "string" ? A_.get(n) : 1) ?? 1);
-	}, M_ = {
+		return t * ((typeof n == "string" ? pv.get(n) : 1) ?? 1);
+	}, hv = {
 		charging: "charging",
 		discharging: "discharging",
 		importing: "importing",
 		exporting: "exporting",
 		idle: "idle"
 	};
-})), P_, F_, I_, L_, R_, z_, B_, V_ = t((() => {
-	D(), q(), P_ = 360, F_ = -90, I_ = 100, L_ = (e) => Math.min(Math.max(e, 0), I_), R_ = (e) => {
-		let t = (F_ + L_(e) / I_ * P_) * Math.PI / (P_ / 2), n = (e) => ({
+})), _v, vv, yv, bv, xv, Sv, Cv, wv = t((() => {
+	D(), q(), _v = 360, vv = -90, yv = 100, bv = (e) => Math.min(Math.max(e, 0), yv), xv = (e) => {
+		let t = (vv + bv(e) / yv * _v) * Math.PI / (_v / 2), n = (e) => ({
 			x: 50 + e * Math.cos(t),
 			y: 50 + e * Math.sin(t)
 		}), r = n(35), i = n(49);
@@ -1914,7 +1962,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			x2: i.x,
 			y2: i.y
 		};
-	}, z_ = (e) => 2 * Math.PI * 42 * L_(e) / I_, B_ = class extends E {
+	}, Sv = (e) => 2 * Math.PI * 42 * bv(e) / yv, Cv = class extends E {
 		static {
 			this.properties = {
 				percent: { type: Number },
@@ -1969,20 +2017,20 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 stroke-width=${8}
                 stroke-linecap="round"
                 stroke=${G(this.tone)}
-                stroke-dasharray="${z_(this.percent)} ${e}"
+                stroke-dasharray="${Sv(this.percent)} ${e}"
                 transform="rotate(-90 ${50} ${50})"
             ></circle>
             ${this.markers.map((e) => {
-				let t = R_(e.percent);
+				let t = xv(e.percent);
 				return S`<line class="marker" x1=${t.x1} y1=${t.y1} x2=${t.x2} y2=${t.y2}><title>${e.label}</title></line>`;
 			})}
             <text class="centre-value" x=${50} y=${52} text-anchor="middle">${this.displayValue}</text>
             <text class="centre-caption" x=${50} y=${64} text-anchor="middle">${this.caption}</text>`}
         </svg>`;
 		}
-	}, customElements.define("saj-ring-gauge", B_);
-})), H_, U_ = t((() => {
-	D(), q(), H_ = class extends E {
+	}, customElements.define("saj-ring-gauge", Cv);
+})), Tv, Ev = t((() => {
+	D(), q(), Tv = class extends E {
 		static {
 			this.properties = { heading: { type: String } };
 		}
@@ -2021,13 +2069,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             <slot></slot>
         </div>`;
 		}
-	}, customElements.define("saj-card", H_);
-})), W_, G_ = t((() => {
-	D(), ut(), H(), h_(), q(), W_ = class extends U {
+	}, customElements.define("saj-card", Tv);
+})), Dv, Ov = t((() => {
+	D(), dt(), H(), Q_(), q(), Dv = class extends U {
 		static {
 			this.properties = {
 				...U.properties,
 				locked: { type: Boolean },
+				modelUnverified: { type: Boolean },
 				kind: { type: String },
 				deviceId: { type: String },
 				message: { type: String }
@@ -2061,15 +2110,23 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         `];
 		}
 		constructor() {
-			super(), this.locked = !1, this.kind = "", this.message = "";
+			super(), this.locked = !1, this.modelUnverified = !1, this.kind = "", this.message = "";
 		}
 		render() {
 			let { text: e } = this;
 			return this.locked ? x`<div class="empty">
                   <span class="title"
-                      ><saj-icon name="lock"></saj-icon>${e("locked_message")}</span
+                      ><saj-icon name="lock"></saj-icon>${e(this.modelUnverified ? "locked_model_unverified" : "locked_message")}</span
                   >
-                  ${this.renderLink({
+                  ${this.modelUnverified ? this.renderButton({
+				label: e("open_troubleshooting"),
+				onClick: () => {
+					lt({
+						host: this,
+						url: e("troubleshooting_url")
+					});
+				}
+			}) : this.renderLink({
 				label: e("open_settings"),
 				path: ot
 			})}
@@ -2085,25 +2142,26 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
               </div>`;
 		}
 		renderLink({ label: e, path: t }) {
-			return x`<button
-            type="button"
-            @click=${() => {
-				lt({
-					host: this,
-					path: t
-				});
-			}}
-        >
-            ${e}
-        </button>`;
+			return this.renderButton({
+				label: e,
+				onClick: () => {
+					ut({
+						host: this,
+						path: t
+					});
+				}
+			});
 		}
-	}, customElements.define("saj-empty-state", W_);
-})), K_, q_, J_ = t((() => {
-	D(), H(), q(), K_ = {
+		renderButton({ label: e, onClick: t }) {
+			return x`<button type="button" @click=${t}>${e}</button>`;
+		}
+	}, customElements.define("saj-empty-state", Dv);
+})), kv, Av, jv = t((() => {
+	D(), H(), q(), kv = {
 		primary: "info",
 		warning: "info",
 		error: "fault"
-	}, q_ = class extends E {
+	}, Av = class extends E {
 		static {
 			this.properties = {
 				message: { type: String },
@@ -2132,16 +2190,16 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             role=${this.tone === "error" ? "alert" : "status"}
         >
             <saj-icon
-                .name=${K_[this.tone]}
+                .name=${kv[this.tone]}
                 style="color: ${G(this.tone)}"
             ></saj-icon>
             <span class="message">${this.message}</span>
             <slot></slot>
         </div>`;
 		}
-	}, customElements.define("saj-notice", q_);
-})), Y_, X_ = t((() => {
-	D(), it(), ut(), H(), q(), Y_ = class extends E {
+	}, customElements.define("saj-notice", Av);
+})), Mv, Nv = t((() => {
+	D(), it(), dt(), H(), q(), Mv = class extends E {
 		static {
 			this.properties = {
 				label: { type: String },
@@ -2200,38 +2258,39 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                   ${e}
               </button>`;
 		}
-	}, customElements.define("saj-value-row", Y_);
-})), Z_, Q_, $_, ev, tv, nv, rv, iv, av, ov, sv, J = t((() => {
-	P(), Z_ = 1500, Q_ = (e) => {
-		let t = e.get("control_allowed") ?? null;
+	}, customElements.define("saj-value-row", Mv);
+})), Pv, Fv, Iv, Lv, Rv, zv, Bv, Vv, Hv, Uv, Wv, J = t((() => {
+	P(), Pv = 1500, Fv = (e) => {
+		let t = e.get("control_allowed") ?? null, n = t?.state.state === "off", r = t?.state.attributes.reason;
 		return {
-			locked: t?.state.state === "off",
+			locked: n,
+			modelUnverified: n && r === "model_unverified",
 			entity: t
 		};
-	}, $_ = (e) => ({
+	}, Iv = (e) => ({
 		domain: "number",
 		service: "set_value",
 		data: { value: e }
-	}), ev = (e) => ({
+	}), Lv = (e) => ({
 		domain: "select",
 		service: "select_option",
 		data: { option: e }
-	}), tv = (e) => ({
+	}), Rv = (e) => ({
 		domain: "time",
 		service: "set_value",
 		data: { time: e }
-	}), nv = (e) => ({
+	}), zv = (e) => ({
 		domain: "switch",
 		service: e ? "turn_on" : "turn_off"
-	}), rv = () => ({
+	}), Bv = () => ({
 		domain: "button",
 		service: "press"
-	}), iv = (e) => `component.${wg}.exceptions.${e}.message`, av = async ({ hass: e, error: t }) => {
+	}), Vv = (e) => `component.${s_}.exceptions.${e}.message`, Hv = async ({ hass: e, error: t }) => {
 		let n = t ?? {}, r = n.message ?? String(t);
 		if (n.translation_domain !== "saj_local" || n.translation_key === void 0) return r;
-		let i = (await e.loadBackendTranslation("exceptions", wg))(iv(n.translation_key), n.translation_placeholders);
+		let i = (await e.loadBackendTranslation("exceptions", s_))(Vv(n.translation_key), n.translation_placeholders);
 		return i === "" ? r : i;
-	}, ov = class {
+	}, Uv = class {
 		constructor(e, t) {
 			this.host = e, this.hassProvider = t, this.busyEntities = /* @__PURE__ */ new Set(), this.errors = /* @__PURE__ */ new Map();
 		}
@@ -2248,7 +2307,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				try {
 					await n.callService(t.domain, t.service, t.data, { entity_id: e });
 				} catch (t) {
-					this.errors.set(e, await av({
+					this.errors.set(e, await Hv({
 						hass: n,
 						error: t
 					}));
@@ -2257,7 +2316,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				}
 			}
 		}
-	}, sv = class {
+	}, Wv = class {
 		constructor(e) {
 			this.options = e, this.pending = null, this.timer = null;
 		}
@@ -2278,22 +2337,22 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			this.timer !== null && (clearTimeout(this.timer), this.timer = null);
 		}
 	};
-})), cv, lv, uv, dv, fv, pv = t((() => {
-	P(), cv = " ", lv = " - ", uv = (e) => [e.name_by_user ?? e.name ?? "", e.model ?? ""].filter((e) => e !== "").join(cv), dv = (e) => {
-		let t = Og(e).map((e) => ({
+})), Gv, Kv, qv, Jv, Yv, Xv = t((() => {
+	P(), Gv = " ", Kv = " - ", qv = (e) => [e.name_by_user ?? e.name ?? "", e.model ?? ""].filter((e) => e !== "").join(Gv), Jv = (e) => {
+		let t = d_(e).map((e) => ({
 			device: e,
-			base: uv(e)
+			base: qv(e)
 		}));
 		return new Map(t.map(({ device: e, base: n }) => {
 			let r = t.filter((e) => e.base === n).length > 1, i = e.serial_number ?? "";
-			return [e.id, r && i !== "" ? `${n}${lv}${i}` : n];
+			return [e.id, r && i !== "" ? `${n}${Kv}${i}` : n];
 		}));
-	}, fv = ({ hass: e, deviceId: t }) => dv(e).get(t) ?? "";
-})), mv, hv, Y, gv, X, Z = t((() => {
-	D(), U_(), G_(), J_(), X_(), g_(), P(), J(), pv(), mv = "opacity: 0.5", hv = [{ type: "entity" }], Y = ({ entities: e, keys: t }) => t.flatMap((t) => {
+	}, Yv = ({ hass: e, deviceId: t }) => Jv(e).get(t) ?? "";
+})), Zv, Qv, Y, $v, X, Z = t((() => {
+	D(), Ev(), Ov(), jv(), Nv(), $_(), P(), J(), Xv(), Zv = "opacity: 0.5", Qv = [{ type: "entity" }], Y = ({ entities: e, keys: t }) => t.flatMap((t) => {
 		let n = e.get(t);
 		return n === void 0 ? [] : [n];
-	}), gv = ({ name: e, options: t }) => ({
+	}), $v = ({ name: e, options: t }) => ({
 		name: e,
 		default: t.map((e) => e.value),
 		selector: { select: {
@@ -2303,7 +2362,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		} }
 	}), X = class extends W {
 		constructor(...e) {
-			super(...e), this.hasControls = !1, this.entityKindKey = "entity_kind_reading", this.tracker = new ov(this, () => this.hass);
+			super(...e), this.hasControls = !1, this.entityKindKey = "entity_kind_reading", this.tracker = new Uv(this, () => this.hass);
 		}
 		static {
 			this.properties = {
@@ -2330,7 +2389,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			};
 		}
 		nameOf({ context: e, entity: t }) {
-			return e.hass.formatEntityName(t.state, hv);
+			return e.hass.formatEntityName(t.state, Qv);
 		}
 		valueText({ context: e, entity: t, absolute: n = !1 }) {
 			if (j(t)) return this.text("unavailable");
@@ -2358,6 +2417,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			return x`<saj-empty-state
             .hass=${this.hass}
             .locked=${this.hasControls && e.lock.locked}
+            .modelUnverified=${e.lock.modelUnverified}
             .kind=${this.text(this.entityKindKey)}
             .message=${this.emptyMessage?.(e) ?? ""}
             .deviceId=${e.deviceId}
@@ -2367,10 +2427,11 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			return e.lock.locked ? x`<saj-empty-state
                   .hass=${this.hass}
                   .locked=${!0}
+                  .modelUnverified=${e.lock.modelUnverified}
               ></saj-empty-state>` : w;
 		}
 		dimmedBody({ context: e, content: t }) {
-			return x`<div style=${e.dimmed ? mv : ""}>
+			return x`<div style=${e.dimmed ? Zv : ""}>
             ${t}
         </div>`;
 		}
@@ -2380,7 +2441,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			let { device: n } = t, r = n === void 0 ? /* @__PURE__ */ new Map() : A({
 				hass: e,
 				deviceId: n
-			}), i = n === void 0 ? "" : fv({
+			}), i = n === void 0 ? "" : Yv({
 				hass: e,
 				deviceId: n
 			});
@@ -2399,9 +2460,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				hass: e,
 				deviceId: t,
 				entities: n,
-				lock: Q_(n),
+				lock: Fv(n),
 				tracker: this.tracker,
-				dimmed: jg(r)
+				dimmed: m_(r)
 			};
 			return r.length === 0 ? this.renderEmpty(i) : x`${i.dimmed ? x`<saj-notice
                       tone="warning"
@@ -2409,18 +2470,18 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                   ></saj-notice>` : w}${this.renderBody(i)}`;
 		}
 	};
-})), _v = /* @__PURE__ */ n({
-	BATTERY_CARD_TYPE: () => vv,
-	SajLocalBatteryCard: () => Nv
-}), vv, yv, bv, xv, Sv, Cv, wv, Tv, Ev, Dv, Ov, kv, Av, jv, Mv, Nv, Pv = t((() => {
-	D(), ut(), B(), P(), N_(), V_(), q(), R(), Z(), vv = "saj-local-battery-card", yv = 5, bv = !0, xv = "battery_soc", Sv = "battery_power", Cv = " · ", wv = ["battery_time_to_full", "battery_time_to_empty"], Tv = {
+})), ey = /* @__PURE__ */ n({
+	BATTERY_CARD_TYPE: () => ty,
+	SajLocalBatteryCard: () => gy
+}), ty, ny, ry, iy, ay, oy, sy, cy, ly, uy, dy, fy, py, my, hy, gy, _y = t((() => {
+	D(), dt(), B(), P(), gv(), wv(), q(), R(), Z(), ty = "saj-local-battery-card", ny = 5, ry = !0, iy = "battery_soc", ay = "battery_power", oy = " · ", sy = ["battery_time_to_full", "battery_time_to_empty"], cy = {
 		charging: "battery_time_to_full",
 		discharging: "battery_time_to_empty"
-	}, Ev = [
+	}, ly = [
 		"backup_reserve_soc",
 		"battery_charge_soc_limit",
 		"battery_discharge_soc_limit_on_grid"
-	], Dv = [
+	], uy = [
 		{
 			key: "battery_voltage",
 			icon: "battery"
@@ -2437,7 +2498,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			key: "battery_usable_capacity",
 			icon: "battery"
 		}
-	], Ov = [
+	], dy = [
 		{
 			key: "soc",
 			icon: "battery"
@@ -2462,15 +2523,15 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			key: "cycles",
 			icon: "info"
 		}
-	], kv = [{
+	], fy = [{
 		key: "fault",
 		tone: "error"
 	}, {
 		key: "warning",
 		tone: "warning"
-	}], Av = /^battery_pack(\d+)_/, jv = 10, Mv = ({ number: e, field: t }) => `battery_pack${String(e)}_${t}`, Nv = class extends X {
+	}], py = /^battery_pack(\d+)_/, my = 10, hy = ({ number: e, field: t }) => `battery_pack${String(e)}_${t}`, gy = class extends X {
 		constructor(...e) {
-			super(...e), this.cardRows = yv;
+			super(...e), this.cardRows = ny;
 		}
 		static {
 			this.styles = [K, d`
@@ -2496,40 +2557,40 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		static getConfigForm() {
 			return I(() => [F({
 				name: "show_packs",
-				fallback: bv
+				fallback: ry
 			})]);
 		}
 		static getStubConfig(e) {
 			return L(e);
 		}
 		get showPacks() {
-			return this.config?.show_packs ?? bv;
+			return this.config?.show_packs ?? ry;
 		}
 		packNumbers(e) {
 			let t = /* @__PURE__ */ new Set();
 			for (let n of e.keys()) {
-				let e = Av.exec(n);
-				e?.[1] !== void 0 && t.add(Number.parseInt(e[1], jv));
+				let e = py.exec(n);
+				e?.[1] !== void 0 && t.add(Number.parseInt(e[1], my));
 			}
 			return [...t].sort((e, t) => e - t);
 		}
 		packEntities({ entities: e, number: t }) {
 			return Y({
 				entities: e,
-				keys: [...Ov, ...kv].map(({ key: e }) => Mv({
+				keys: [...dy, ...fy].map(({ key: e }) => hy({
 					number: t,
 					field: e
 				}))
 			});
 		}
 		shownEntities(e) {
-			if (!e.has(xv)) return [];
+			if (!e.has(iy)) return [];
 			let t = [
-				xv,
-				...Ev,
-				Sv,
-				...wv,
-				...Dv.map(({ key: e }) => e)
+				iy,
+				...ly,
+				ay,
+				...sy,
+				...uy.map(({ key: e }) => e)
 			], n = Y({
 				entities: e,
 				keys: t
@@ -2548,20 +2609,20 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			let { entities: t } = e;
 			return x`${Y({
 				entities: t,
-				keys: [xv]
+				keys: [iy]
 			}).map((t) => this.renderGauge({
 				context: e,
 				soc: t
 			}))}
         ${Y({
 				entities: t,
-				keys: [Sv]
+				keys: [ay]
 			}).map((t) => this.renderPower({
 				context: e,
 				power: t
 			}))}
         ${this.renderEstimate(e)}
-        ${Dv.map(({ key: n, icon: r }) => Y({
+        ${uy.map(({ key: n, icon: r }) => Y({
 				entities: t,
 				keys: [n]
 			}).map((t) => this.valueRow({
@@ -2575,7 +2636,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			})) : w}`;
 		}
 		renderGauge({ context: e, soc: t }) {
-			let n = Ev.flatMap((t) => {
+			let n = ly.flatMap((t) => {
 				let n = e.entities.get(t), r = n === void 0 ? null : M(n);
 				return n === void 0 || r === null ? [] : [{
 					percent: r,
@@ -2616,14 +2677,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         </button>`;
 		}
 		renderPower({ context: e, power: t }) {
-			let n = j_(t), r = n === null ? void 0 : M_[O_({
+			let n = mv(t), r = n === null ? void 0 : hv[dv({
 				kind: "battery",
 				watts: n
 			}).state], i = [this.valueText({
 				context: e,
 				entity: t,
 				absolute: !0
-			}), ...r === void 0 ? [] : [this.text(r)]].join(Cv);
+			}), ...r === void 0 ? [] : [this.text(r)]].join(oy);
 			return this.valueRow({
 				context: e,
 				entity: t,
@@ -2632,7 +2693,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			});
 		}
 		renderEstimate(e) {
-			let t = e.entities.get(Sv), n = t === void 0 ? null : j_(t), r = n === null ? void 0 : Tv[O_({
+			let t = e.entities.get(ay), n = t === void 0 ? null : mv(t), r = n === null ? void 0 : cy[dv({
 				kind: "battery",
 				watts: n
 			}).state], i = r === void 0 ? void 0 : e.entities.get(r);
@@ -2645,8 +2706,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		renderPack({ context: e, number: t }) {
 			let { entities: n } = e;
 			return x`<h3>
-                ${this.text("battery_pack", { number: t })}${kv.map(({ key: r, tone: i }) => {
-				let a = n.get(Mv({
+                ${this.text("battery_pack", { number: t })}${fy.map(({ key: r, tone: i }) => {
+				let a = n.get(hy({
 					number: t,
 					field: r
 				}));
@@ -2661,8 +2722,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                               ></saj-icon>` : w;
 			})}
             </h3>
-            ${Ov.map(({ key: r, icon: i }) => {
-				let a = n.get(Mv({
+            ${dy.map(({ key: r, icon: i }) => {
+				let a = n.get(hy({
 					number: t,
 					field: r
 				}));
@@ -2673,14 +2734,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				});
 			})}`;
 		}
-	}, customElements.define(vv, Nv), z({
-		type: vv,
+	}, customElements.define(ty, gy), z({
+		type: ty,
 		nameKey: "battery_card_name",
 		descriptionKey: "battery_card_description",
 		preview: !0
 	});
-})), Fv, Iv, Q, $ = t((() => {
-	D(), H(), h_(), q(), Fv = "saj-commit", Iv = [K, d`
+})), vy, yy, Q, $ = t((() => {
+	D(), H(), Q_(), q(), vy = "saj-commit", yy = [K, d`
         .control {
             display: flex;
             align-items: center;
@@ -2700,6 +2761,10 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             --saj-icon-size: 18px;
             animation: spin 1s linear infinite;
         }
+        .lock-reason {
+            color: var(--secondary-text-color, #727272);
+            font-size: 0.85rem;
+        }
         .error {
             color: var(--error-color, #db4437);
             font-size: 0.85rem;
@@ -2717,20 +2782,21 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				labelHidden: { type: Boolean },
 				disabled: { type: Boolean },
 				busy: { type: Boolean },
-				error: { type: String }
+				error: { type: String },
+				lockReason: { type: String }
 			};
 		}
 		static {
-			this.styles = Iv;
+			this.styles = yy;
 		}
 		constructor() {
-			super(), this.label = "", this.labelHidden = !1, this.disabled = !1, this.busy = !1, this.error = "";
+			super(), this.label = "", this.labelHidden = !1, this.disabled = !1, this.busy = !1, this.error = "", this.lockReason = "";
 		}
 		get inactive() {
 			return this.disabled || this.busy;
 		}
 		commit(e) {
-			this.dispatchEvent(new CustomEvent(Fv, {
+			this.dispatchEvent(new CustomEvent(vy, {
 				detail: e,
 				bubbles: !0,
 				composed: !0
@@ -2748,23 +2814,24 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                               ></saj-icon>` : w}</span
                 >
             </div>
+            ${this.lockReason === "" ? w : x`<div class="lock-reason">${this.lockReason}</div>`}
             ${this.error === "" ? w : x`<div class="error" role="alert">${this.error}</div>`}`;
 		}
 	};
-})), Lv = /* @__PURE__ */ n({
-	FAULTS_CARD_TYPE: () => Rv,
-	SajLocalFaultsCard: () => Uv
-}), Rv, zv, Bv, Vv, Hv, Uv, Wv = t((() => {
-	D(), Cg(), B(), J(), Vg(), $(), R(), Z(), Rv = "saj-local-faults-card", zv = 4, Bv = !0, Vv = "clear_current_fault", Hv = {
+})), by = /* @__PURE__ */ n({
+	FAULTS_CARD_TYPE: () => xy,
+	SajLocalFaultsCard: () => Ey
+}), xy, Sy, Cy, wy, Ty, Ey, Dy = t((() => {
+	D(), o_(), B(), J(), w_(), $(), R(), Z(), xy = "saj-local-faults-card", Sy = 4, Cy = !0, wy = "clear_current_fault", Ty = {
 		inverter: "inverter",
 		battery: "battery",
 		ev: "ev_charger"
-	}, Uv = class extends X {
+	}, Ey = class extends X {
 		constructor(...e) {
-			super(...e), this.cardRows = zv, this.hasControls = !0;
+			super(...e), this.cardRows = Sy, this.hasControls = !0;
 		}
 		static {
-			this.styles = [...Iv, d`
+			this.styles = [...yy, d`
             h3 {
                 margin: 8px 0 0;
                 font-size: 1rem;
@@ -2790,24 +2857,24 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		static getConfigForm() {
 			return I(() => [F({
 				name: "show_groups_without_faults",
-				fallback: Bv
+				fallback: Cy
 			})]);
 		}
 		static getStubConfig(e) {
 			return L(e);
 		}
 		shownEntities(e) {
-			return zg(e).map(({ summary: e }) => e);
+			return S_(e).map(({ summary: e }) => e);
 		}
 		renderBody(e) {
-			let t = this.config?.show_groups_without_faults ?? Bv, n = zg(e.entities).filter(({ active: e }) => e || t), r = e.entities.has(Vv);
+			let t = this.config?.show_groups_without_faults ?? Cy, n = S_(e.entities).filter(({ active: e }) => e || t), r = e.entities.has(wy);
 			return x`${r ? this.renderLockedBanner(e) : w}${n.map((t) => this.renderGroup({
 				context: e,
 				group: t
 			}))}`;
 		}
 		renderGroup({ context: e, group: t }) {
-			let n = this.text(Hv[t.id]);
+			let n = this.text(Ty[t.id]);
 			return t.active ? x`<h3>${n}</h3>
             ${t.rows.map((t) => this.renderRow({
 				context: e,
@@ -2823,7 +2890,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             ></saj-value-row>`;
 		}
 		renderRow({ context: e, row: t }) {
-			let n = Sg({
+			let n = a_({
 				from: t.since,
 				now: /* @__PURE__ */ new Date(),
 				language: e.hass.language
@@ -2837,7 +2904,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			})}${t.unrecognised ? x`<div class="hint">${this.text("see_diagnostics")}</div>` : w}`;
 		}
 		renderClear(e) {
-			let t = e.entities.get(Vv);
+			let t = e.entities.get(wy);
 			if (t === void 0) return w;
 			let n = this.tracker.isBusy(t.entityId), r = this.tracker.errorOf(t.entityId);
 			return x`<div class="control">
@@ -2848,7 +2915,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                     @click=${() => {
 				this.tracker.submit({
 					entityId: t.entityId,
-					request: rv()
+					request: Bv()
 				});
 			}}
                 >
@@ -2863,26 +2930,26 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             </div>
             ${r === null ? w : x`<div class="error" role="alert">${r}</div>`}`;
 		}
-	}, customElements.define(Rv, Uv), z({
-		type: Rv,
+	}, customElements.define(xy, Ey), z({
+		type: xy,
 		nameKey: "faults_card_name",
 		descriptionKey: "faults_card_description",
 		preview: !0
 	});
-})), Gv = /* @__PURE__ */ n({
-	POWER_FLOW_CARD_TYPE: () => Kv,
-	POWER_FLOW_SCOPES: () => Zv,
-	SajLocalPowerFlowCard: () => yy,
+})), Oy = /* @__PURE__ */ n({
+	POWER_FLOW_CARD_TYPE: () => ky,
+	POWER_FLOW_SCOPES: () => Py,
+	SajLocalPowerFlowCard: () => nb,
 	VIEW_HEIGHT: () => 520,
 	VIEW_WIDTH: () => 400
-}), Kv, qv, Jv, Yv, Xv, Zv, Qv, $v, ey, ty, ny, ry, iy, ay, oy, sy, cy, ly, uy, dy, fy, py, my, hy, gy, _y, vy, yy, by = t((() => {
-	D(), ut(), B(), Wg(), N_(), d_(), q(), R(), Z(), Kv = "saj-local-power-flow-card", qv = 6, Jv = !1, Yv = !0, Xv = "system", Zv = ["system", "parallel"], Qv = 104, $v = 84, ey = 12, ty = 24, ny = -38, ry = 8, iy = 22, ay = 35, oy = 16, sy = 16, cy = " · ", ly = 460, uy = {
+}), ky, Ay, jy, My, Ny, Py, Fy, Iy, Ly, Ry, zy, By, Vy, Hy, Uy, Wy, Gy, Ky, qy, Jy, Yy, Xy, Zy, Qy, $y, eb, tb, nb, rb = t((() => {
+	D(), dt(), B(), D_(), gv(), J_(), q(), R(), Z(), ky = "saj-local-power-flow-card", Ay = 6, jy = !1, My = !0, Ny = "system", Py = ["system", "parallel"], Fy = 104, Iy = 84, Ly = 12, Ry = 24, zy = -38, By = 8, Vy = 22, Hy = 35, Uy = 16, Wy = 16, Gy = " · ", Ky = 460, qy = {
 		x: 200,
 		y: 225
-	}, dy = {
+	}, Jy = {
 		x: 200,
 		y: 50
-	}, fy = [
+	}, Yy = [
 		{
 			id: "solar",
 			labelKey: "solar",
@@ -2895,7 +2962,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			flowWords: !1,
 			absolute: !1,
 			optional: !1,
-			position: dy
+			position: Jy
 		},
 		{
 			id: "battery",
@@ -2995,7 +3062,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			absolute: !1,
 			optional: !0
 		}
-	], py = "operating_mode", my = /^pv([1-9]\d*)_power$/, hy = /\D/g, gy = {
+	], Xy = "operating_mode", Zy = /^pv([1-9]\d*)_power$/, Qy = /\D/g, $y = {
 		idle: "var(--divider-color, #e0e0e0)",
 		producing: "var(--energy-solar-color, #ff9800)",
 		consuming: "var(--primary-color, #03a9f4)",
@@ -3003,12 +3070,12 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		discharging: "var(--energy-battery-out-color, #4db6ac)",
 		importing: "var(--energy-grid-consumption-color, #488fc2)",
 		exporting: "var(--energy-grid-return-color, #8353d1)"
-	}, _y = {
+	}, eb = {
 		state: "idle",
 		line: "none"
-	}, vy = (e) => e.key === "Enter" || e.key === " ", yy = class extends X {
+	}, tb = (e) => e.key === "Enter" || e.key === " ", nb = class extends X {
 		constructor(...e) {
-			super(...e), this.cardRows = qv;
+			super(...e), this.cardRows = Ay;
 		}
 		static {
 			this.styles = [K, d`
@@ -3083,33 +3150,33 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			return I((e) => [
 				F({
 					name: "show_strings",
-					fallback: Jv
+					fallback: jy
 				}),
 				F({
 					name: "show_optional_equipment",
-					fallback: Yv
+					fallback: My
 				}),
-				Mg({
+				h_({
 					name: "scope",
-					options: Zv.map((t) => ({
+					options: Py.map((t) => ({
 						value: t,
 						label: e(`option_scope_${t}`)
 					})),
-					fallback: Xv
+					fallback: Ny
 				})
 			]);
 		}
 		static getStubConfig(e) {
 			return {
 				...L(e),
-				scope: Xv
+				scope: Ny
 			};
 		}
 		get scope() {
-			return this.config?.scope ?? Xv;
+			return this.config?.scope ?? Ny;
 		}
 		drawnNodes(e) {
-			let { scope: t } = this, n = this.config?.show_optional_equipment ?? Yv, r = fy.flatMap((r) => {
+			let { scope: t } = this, n = this.config?.show_optional_equipment ?? My, r = Yy.flatMap((r) => {
 				let i = e.get(r.keys[t]);
 				return i === void 0 || r.optional && !n ? [] : [{
 					spec: r,
@@ -3117,7 +3184,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				}];
 			}), i = r.filter(({ spec: e }) => e.optional).length, a = 0;
 			return r.map(({ spec: n, entity: r }) => {
-				let o = j_(r), s = n.secondaryKeys?.[t], c = n.position ?? this.optionalPosition({
+				let o = mv(r), s = n.secondaryKeys?.[t], c = n.position ?? this.optionalPosition({
 					index: a++,
 					count: i
 				});
@@ -3127,7 +3194,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 					secondaryEntity: s === void 0 ? void 0 : e.get(s),
 					watts: o,
 					position: c,
-					flow: n.kind === null || o === null ? _y : O_({
+					flow: n.kind === null || o === null ? eb : dv({
 						kind: n.kind,
 						watts: o
 					})
@@ -3137,22 +3204,22 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		optionalPosition({ index: e, count: t }) {
 			return {
 				x: 400 * (e + 1) / (t + 1),
-				y: ly
+				y: Ky
 			};
 		}
 		stringEntities(e) {
-			return this.config?.show_strings ?? Jv ? [...e.values()].filter((e) => my.test(e.key)).sort((e, t) => this.stringNumber(e) - this.stringNumber(t)) : [];
+			return this.config?.show_strings ?? jy ? [...e.values()].filter((e) => Zy.test(e.key)).sort((e, t) => this.stringNumber(e) - this.stringNumber(t)) : [];
 		}
 		stringNumber(e) {
-			return Number(e.key.replace(hy, ""));
+			return Number(e.key.replace(Qy, ""));
 		}
 		hasScopedReadings(e) {
 			let { scope: t } = this;
-			return fy.some(({ keys: n }) => n.system !== n.parallel && e.has(n[t]));
+			return Yy.some(({ keys: n }) => n.system !== n.parallel && e.has(n[t]));
 		}
 		shownEntities(e) {
 			if (this.scope === "parallel" && !this.hasScopedReadings(e)) return [];
-			let t = e.get(py);
+			let t = e.get(Xy);
 			return [
 				...t === void 0 ? [] : [t],
 				...this.drawnNodes(e).map(({ entity: e }) => e),
@@ -3160,7 +3227,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			];
 		}
 		renderBody(e) {
-			let t = this.drawnNodes(e.entities), n = e.entities.get(py), r = this.stringEntities(e.entities);
+			let t = this.drawnNodes(e.entities), n = e.entities.get(Xy), r = this.stringEntities(e.entities);
 			return x`<svg
             class=${e.dimmed ? "dimmed" : ""}
             viewBox="0 0 ${400} ${520}"
@@ -3192,16 +3259,16 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             class=${a}
             x1=${n.x}
             y1=${n.y}
-            x2=${uy.x}
-            y2=${uy.y}
-            style=${i ? `--flow-duration: ${String(k_(r))}s; stroke: ${gy[t.state]}` : ""}
+            x2=${qy.x}
+            y2=${qy.y}
+            style=${i ? `--flow-duration: ${String(fv(r))}s; stroke: ${$y[t.state]}` : ""}
         ></line>`;
 		}
 		renderNode({ node: e, context: t }) {
-			let { spec: n, entity: r, flow: i, position: a } = e, o = n.flowWords ? M_[i.state] : void 0, s = [...e.secondaryEntity === void 0 ? [] : [this.valueText({
+			let { spec: n, entity: r, flow: i, position: a } = e, o = n.flowWords ? hv[i.state] : void 0, s = [...e.secondaryEntity === void 0 ? [] : [this.valueText({
 				context: t,
 				entity: e.secondaryEntity
-			})], ...o === void 0 || e.watts === null ? [] : [this.text(o)]].join(cy);
+			})], ...o === void 0 || e.watts === null ? [] : [this.text(o)]].join(Gy);
 			return this.renderTarget({
 				entity: r,
 				position: a,
@@ -3218,7 +3285,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		renderHub({ entity: e, context: t }) {
 			return this.renderTarget({
 				entity: e,
-				position: uy,
+				position: qy,
 				icon: "inverter",
 				label: this.text("inverter"),
 				value: this.valueText({
@@ -3226,7 +3293,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 					entity: e
 				}),
 				secondary: "",
-				colour: G(Ug(e.state.state))
+				colour: G(E_(e.state.state))
 			});
 		}
 		renderTarget({ entity: e, position: t, icon: n, label: r, value: i, secondary: a, colour: o }) {
@@ -3236,26 +3303,26 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				label: `${r} ${i} ${a}`.trim(),
 				content: S`<rect
                 class="box"
-                x=${s - Qv / 2}
-                y=${c - $v / 2}
-                width=${Qv}
-                height=${$v}
-                rx=${ey}
+                x=${s - Fy / 2}
+                y=${c - Iy / 2}
+                width=${Fy}
+                height=${Iy}
+                rx=${Ly}
             ></rect>
             <path
                 class="icon"
-                d=${u_[n]}
-                transform="translate(${s - ty / 2} ${c + ny})"
+                d=${q_[n]}
+                transform="translate(${s - Ry / 2} ${c + zy})"
             ></path>
             <text
                 class="value"
                 x=${s}
-                y=${c + ry}
+                y=${c + By}
                 text-anchor="middle"
                 style=${o === void 0 ? "" : `fill: ${o}`}
             >${i}</text>
-            <text class="label" x=${s} y=${c + iy} text-anchor="middle">${r}</text>
-            <text class="secondary" x=${s} y=${c + ay} text-anchor="middle">${a}</text>`
+            <text class="label" x=${s} y=${c + Vy} text-anchor="middle">${r}</text>
+            <text class="secondary" x=${s} y=${c + Hy} text-anchor="middle">${a}</text>`
 			});
 		}
 		renderString({ entity: e, index: t, context: n }) {
@@ -3271,8 +3338,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				label: r,
 				content: S`<text
                 class="string"
-                x=${dy.x}
-                y=${dy.y + $v / 2 + sy + t * oy}
+                x=${Jy.x}
+                y=${Jy.y + Iy / 2 + Wy + t * Uy}
                 text-anchor="middle"
             >${r}</text>`
 			});
@@ -3291,21 +3358,21 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             aria-label=${t}
             @click=${r}
             @keydown=${(e) => {
-				vy(e) && (e.preventDefault(), r());
+				tb(e) && (e.preventDefault(), r());
 			}}
         >${n}</g>`;
 		}
-	}, customElements.define(Kv, yy), z({
-		type: Kv,
+	}, customElements.define(ky, nb), z({
+		type: ky,
 		nameKey: "power_flow_card_name",
 		descriptionKey: "power_flow_card_description",
 		preview: !0
 	});
-})), xy = /* @__PURE__ */ n({
-	STATUS_CARD_TYPE: () => Sy,
-	SajLocalStatusCard: () => jy
-}), Sy, Cy, wy, Ty, Ey, Dy, Oy, ky, Ay, jy, My = t((() => {
-	D(), B(), P(), Vg(), Wg(), q(), R(), Z(), Sy = "saj-local-status-card", Cy = 5, wy = !0, Ty = [
+})), ib = /* @__PURE__ */ n({
+	STATUS_CARD_TYPE: () => ab,
+	SajLocalStatusCard: () => mb
+}), ab, ob, sb, cb, lb, ub, db, fb, pb, mb, hb = t((() => {
+	D(), B(), P(), w_(), D_(), q(), R(), Z(), ab = "saj-local-status-card", ob = 5, sb = !0, cb = [
 		{
 			key: "battery_soc",
 			icon: "battery"
@@ -3322,16 +3389,16 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			key: "off_grid_mode",
 			icon: "grid"
 		}
-	], Ey = [
+	], lb = [
 		"pv_energy_today",
 		"load_energy_today",
 		"grid_import_energy_today",
 		"grid_export_energy_today",
 		"battery_charge_energy_today",
 		"battery_discharge_energy_today"
-	], Dy = "operating_mode", Oy = "application_mode", ky = "application_mode_active", Ay = "control_allowed", jy = class extends X {
+	], ub = "operating_mode", db = "application_mode", fb = "application_mode_active", pb = "control_allowed", mb = class extends X {
 		constructor(...e) {
-			super(...e), this.cardRows = Cy;
+			super(...e), this.cardRows = ob;
 		}
 		static {
 			this.styles = [K, d`
@@ -3346,26 +3413,26 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		static getConfigForm() {
 			return I(() => [F({
 				name: "show_energy",
-				fallback: wy
+				fallback: sb
 			})]);
 		}
 		static getStubConfig(e) {
 			return L(e);
 		}
 		get showEnergy() {
-			return this.config?.show_energy ?? wy;
+			return this.config?.show_energy ?? sb;
 		}
 		shownEntities(e) {
 			return Y({
 				entities: e,
 				keys: [
-					Dy,
-					Oy,
-					ky,
-					...Ty.map(({ key: e }) => e),
-					...this.showEnergy ? Ey : [],
+					ub,
+					db,
+					fb,
+					...cb.map(({ key: e }) => e),
+					...this.showEnergy ? lb : [],
 					...V.map(({ summaryKey: e }) => e),
-					Ay
+					pb
 				]
 			});
 		}
@@ -3376,18 +3443,18 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			return e.length === 0 ? w : x`<div class="section">${e}</div>`;
 		}
 		renderState(e) {
-			let t = e.entities.get(Dy);
+			let t = e.entities.get(ub);
 			return t === void 0 ? [] : [this.valueRow({
 				context: e,
 				entity: t,
 				icon: "inverter",
-				tone: Ug(t.state.state)
+				tone: E_(t.state.state)
 			})];
 		}
 		renderMode(e) {
-			let t = e.entities.get(Oy);
+			let t = e.entities.get(db);
 			if (t === void 0) return [];
-			let n = e.entities.get(ky);
+			let n = e.entities.get(fb);
 			return [this.valueRow({
 				context: e,
 				entity: t,
@@ -3400,7 +3467,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			})]];
 		}
 		renderReadings(e) {
-			return Ty.flatMap(({ key: t, icon: n }) => {
+			return cb.flatMap(({ key: t, icon: n }) => {
 				let r = e.entities.get(t);
 				return r === void 0 ? [] : [this.valueRow({
 					context: e,
@@ -3412,7 +3479,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		renderToday(e) {
 			return Y({
 				entities: e.entities,
-				keys: Ey
+				keys: lb
 			}).map((t) => this.valueRow({
 				context: e,
 				entity: t,
@@ -3424,7 +3491,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				entities: e.entities,
 				keys: V.map(({ summaryKey: e }) => e)
 			}).length === 0) return [];
-			let t = Bg(e.entities), [n] = t, r = t.length;
+			let t = C_(e.entities), [n] = t, r = t.length;
 			return [x`<saj-value-row
                 .label=${this.text("faults")}
                 .value=${r === 0 ? this.text("no_faults") : this.text("faults_count", { count: r })}
@@ -3435,34 +3502,34 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             ></saj-value-row>`];
 		}
 		renderChanges(e) {
-			let t = e.entities.get(Ay);
+			let t = e.entities.get(pb);
 			if (t === void 0) return [];
-			let n = N(t);
+			let n = N(t), r = e.lock.modelUnverified ? "changes_model_unverified" : "changes_off";
 			return [this.valueRow({
 				context: e,
 				entity: t,
 				icon: "lock",
 				label: this.text("changes"),
 				tone: n ? "success" : "warning",
-				value: j(t) ? this.text("unavailable") : this.text(n ? "changes_allowed" : "changes_off")
+				value: j(t) ? this.text("unavailable") : this.text(n ? "changes_allowed" : r)
 			})];
 		}
-	}, customElements.define(Sy, jy), z({
-		type: Sy,
+	}, customElements.define(ab, mb), z({
+		type: ab,
 		nameKey: "status_card_name",
 		descriptionKey: "status_card_description",
 		preview: !0
 	});
-})), Ny, Py = t((() => {
-	Ke(), Ny = (e) => e ?? w;
-})), Fy = t((() => {
-	Py();
-})), Iy, Ly, Ry = t((() => {
-	D(), Fy(), $(), Iy = ({ mode: e, range: t }) => {
+})), gb, _b = t((() => {
+	Ke(), gb = (e) => e ?? w;
+})), vb = t((() => {
+	_b();
+})), yb, bb, xb = t((() => {
+	D(), vb(), $(), yb = ({ mode: e, range: t }) => {
 		if (e !== "auto") return e;
 		let { min: n, max: r, step: i } = t;
 		return n === void 0 || r === void 0 || i === void 0 ? "box" : (r - n) / i <= 256 ? "slider" : "box";
-	}, Ly = class extends Q {
+	}, bb = class extends Q {
 		static {
 			this.properties = {
 				...Q.properties,
@@ -3488,7 +3555,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}, this.value = 0, this.unit = "", this.displayValue = "", this.mode = "auto", this.draft = null;
 		}
 		render() {
-			let e = Iy({
+			let e = yb({
 				mode: this.mode,
 				range: {
 					min: this.min,
@@ -3498,9 +3565,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}) === "slider";
 			return this.renderFrame(x`<input
                     type=${e ? "range" : "number"}
-                    min=${Ny(this.min)}
-                    max=${Ny(this.max)}
-                    step=${Ny(this.step)}
+                    min=${gb(this.min)}
+                    max=${gb(this.max)}
+                    step=${gb(this.step)}
                     aria-label=${this.label}
                     .value=${e ? this.draftOrValue : String(this.value)}
                     ?disabled=${this.inactive}
@@ -3515,9 +3582,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		get draftOrValue() {
 			return String(this.draft ?? this.value);
 		}
-	}, customElements.define("saj-number-control", Ly);
-})), zy, By = t((() => {
-	D(), $(), zy = class extends Q {
+	}, customElements.define("saj-number-control", bb);
+})), Sb, Cb = t((() => {
+	D(), $(), Sb = class extends Q {
 		render() {
 			return this.renderFrame(x`<button
                 type="button"
@@ -3530,9 +3597,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 ${this.text("press")}
             </button>`);
 		}
-	}, customElements.define("saj-press-control", zy);
-})), Vy, Hy = t((() => {
-	D(), $(), Vy = class extends Q {
+	}, customElements.define("saj-press-control", Sb);
+})), wb, Tb = t((() => {
+	D(), $(), wb = class extends Q {
 		static {
 			this.properties = {
 				...Q.properties,
@@ -3560,9 +3627,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                         </option>`)}
             </select>`);
 		}
-	}, customElements.define("saj-select-control", Vy);
-})), Uy, Wy = t((() => {
-	D(), $(), Uy = class extends Q {
+	}, customElements.define("saj-select-control", wb);
+})), Eb, Db = t((() => {
+	D(), $(), Eb = class extends Q {
 		static {
 			this.properties = {
 				...Q.properties,
@@ -3570,7 +3637,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			};
 		}
 		static {
-			this.styles = [...Iv, d`
+			this.styles = [...yy, d`
             button {
                 position: relative;
                 width: 36px;
@@ -3620,9 +3687,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 <span class="thumb"></span>
             </button>`);
 		}
-	}, customElements.define("saj-switch", Uy);
-})), Gy, Ky, qy = t((() => {
-	D(), $(), Gy = 5, Ky = class extends Q {
+	}, customElements.define("saj-switch", Eb);
+})), Ob, kb, Ab = t((() => {
+	D(), $(), Ob = 5, kb = class extends Q {
 		static {
 			this.properties = {
 				...Q.properties,
@@ -3643,7 +3710,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			super.disconnectedCallback(), this.finish();
 		}
 		get shownText() {
-			return this.value.slice(0, Gy);
+			return this.value.slice(0, Ob);
 		}
 		willUpdate(e) {
 			this.disabled && this.draft !== null && (this.draft = null), super.willUpdate(e);
@@ -3663,10 +3730,10 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			let e = this.draft;
 			this.draft = null, e !== null && e !== "" && e !== this.shownText && this.commit(e);
 		}
-	}, customElements.define("saj-time-control", Ky);
-})), Jy, Yy, Xy, Zy = t((() => {
-	D(), J(), P(), Ry(), By(), Hy(), Wy(), qy(), X_(), Jy = [{ type: "entity" }], Yy = ({ hass: e, entity: t }) => e.formatEntityName(t.state, Jy), Xy = ({ context: e, entity: t, labelHidden: n = !1 }) => {
-		let { hass: r, lock: i, tracker: a } = e, { attributes: o } = t.state, s = Yy({
+	}, customElements.define("saj-time-control", kb);
+})), jb, Mb, Nb, Pb = t((() => {
+	D(), J(), P(), xb(), Cb(), Tb(), Db(), Ab(), Nv(), jb = [{ type: "entity" }], Mb = ({ hass: e, entity: t }) => e.formatEntityName(t.state, jb), Nb = ({ context: e, entity: t, labelHidden: n = !1 }) => {
+		let { hass: r, lock: i, tracker: a } = e, { attributes: o } = t.state, s = Mb({
 			hass: r,
 			entity: t
 		}), c = i.locked || j(t), l = a.isBusy(t.entityId), u = a.errorOf(t.entityId) ?? "", d = (e) => {
@@ -3691,7 +3758,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 .mode=${o.mode ?? "auto"}
                 .displayValue=${r.formatEntityState(t.state)}
                 @saj-commit=${(e) => {
-				d($_(e.detail));
+				d(Iv(e.detail));
 			}}
             ></saj-number-control>`;
 			case "select": return x`<saj-select-control
@@ -3707,7 +3774,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				label: r.formatEntityState(t.state, e)
 			}))}
                 @saj-commit=${(e) => {
-				d(ev(e.detail));
+				d(Lv(e.detail));
 			}}
             ></saj-select-control>`;
 			case "switch": return x`<saj-switch
@@ -3719,7 +3786,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 .error=${u}
                 .checked=${t.state.state === "on"}
                 @saj-commit=${(e) => {
-				d(nv(e.detail));
+				d(zv(e.detail));
 			}}
             ></saj-switch>`;
 			case "time": return x`<saj-time-control
@@ -3731,7 +3798,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 .error=${u}
                 .value=${t.state.state}
                 @saj-commit=${(e) => {
-				d(tv(e.detail));
+				d(Rv(e.detail));
 			}}
             ></saj-time-control>`;
 			case "button": return x`<saj-press-control
@@ -3742,7 +3809,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 .busy=${l}
                 .error=${u}
                 @saj-commit=${() => {
-				d(rv());
+				d(Bv());
 			}}
             ></saj-press-control>`;
 			default: return x`<saj-value-row
@@ -3752,19 +3819,19 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             ></saj-value-row>`;
 		}
 	};
-})), Qy = /* @__PURE__ */ n({
-	CONTROLS_CARD_TAG: () => $y,
-	SECTION_IDS: () => eb,
-	SajControlsCard: () => sb
-}), $y, eb, tb, nb, rb, ib, ab, ob, sb, cb = t((() => {
-	D(), B(), P(), Z(), q(), R(), Zy(), $y = "saj-local-controls-card", eb = [
+})), Fb = /* @__PURE__ */ n({
+	CONTROLS_CARD_TAG: () => Ib,
+	SECTION_IDS: () => Lb,
+	SajControlsCard: () => Wb
+}), Ib, Lb, Rb, zb, Bb, Vb, Hb, Ub, Wb, Gb = t((() => {
+	D(), B(), P(), Z(), q(), R(), Pb(), Ib = "saj-local-controls-card", Lb = [
 		"mode",
 		"battery",
 		"grid",
 		"power_control",
 		"ev_charger",
 		"device"
-	], tb = {
+	], Rb = {
 		mode: [
 			"application_mode",
 			"time_of_use_idle_mode",
@@ -3796,7 +3863,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			"led_mode",
 			"synchronise_clock"
 		]
-	}, nb = [
+	}, zb = [
 		{
 			id: "battery",
 			signHintKey: "sign_battery"
@@ -3809,13 +3876,13 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			id: "inverter",
 			signHintKey: "sign_inverter"
 		}
-	], rb = ({ entities: e, keys: t }) => t.flatMap((t) => {
+	], Bb = ({ entities: e, keys: t }) => t.flatMap((t) => {
 		let n = e.get(t);
 		return n === void 0 ? [] : [{
 			kind: "entity",
 			entity: n
 		}];
-	}), ib = (e) => nb.flatMap((t) => {
+	}), Vb = (e) => zb.flatMap((t) => {
 		let n = e.get(`${t.id}_power_control`), r = e.get(`${t.id}_power_target`);
 		return n === void 0 && r === void 0 ? [] : [{
 			kind: "power",
@@ -3823,13 +3890,13 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			control: n,
 			target: r
 		}];
-	}), ab = ({ entities: e, sections: t }) => eb.filter((e) => t.includes(e)).map((t) => ({
+	}), Hb = ({ entities: e, sections: t }) => Lb.filter((e) => t.includes(e)).map((t) => ({
 		id: t,
-		rows: t === "power_control" ? ib(e) : rb({
+		rows: t === "power_control" ? Vb(e) : Bb({
 			entities: e,
-			keys: tb[t]
+			keys: Rb[t]
 		})
-	})).filter((e) => e.rows.length > 0), ob = (e) => e.kind === "entity" ? [e.entity] : [e.control, e.target].filter((e) => e !== void 0), sb = class extends X {
+	})).filter((e) => e.rows.length > 0), Ub = (e) => e.kind === "entity" ? [e.entity] : [e.control, e.target].filter((e) => e !== void 0), Wb = class extends X {
 		constructor(...e) {
 			super(...e), this.hasControls = !0, this.entityKindKey = "entity_kind_configuration";
 		}
@@ -3859,9 +3926,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         `];
 		}
 		static getConfigForm() {
-			return I((e) => [gv({
+			return I((e) => [$v({
 				name: "sections",
-				options: eb.map((t) => ({
+				options: Lb.map((t) => ({
 					value: t,
 					label: e(`section_${t}`)
 				}))
@@ -3870,12 +3937,12 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		static getStubConfig(e) {
 			return {
 				...L(e),
-				sections: [...eb]
+				sections: [...Lb]
 			};
 		}
 		get cardRows() {
 			let { hass: e, config: t } = this;
-			return e === void 0 || t?.device === void 0 ? 1 : ab({
+			return e === void 0 || t?.device === void 0 ? 1 : Hb({
 				entities: A({
 					hass: e,
 					deviceId: t.device
@@ -3884,13 +3951,13 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}).reduce((e, t) => e + 1 + t.rows.length, 1);
 		}
 		shownEntities(e) {
-			return ab({
+			return Hb({
 				entities: e,
 				sections: this.sections
-			}).flatMap((e) => e.rows.flatMap(ob));
+			}).flatMap((e) => e.rows.flatMap(Ub));
 		}
 		renderBody(e) {
-			let t = ab({
+			let t = Hb({
 				entities: e.entities,
 				sections: this.sections
 			});
@@ -3903,7 +3970,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			});
 		}
 		get sections() {
-			return this.config?.sections ?? eb;
+			return this.config?.sections ?? Lb;
 		}
 		renderSection({ context: e, section: t }) {
 			return x`<h3>${this.text(`section_${t.id}`)}</h3>
@@ -3913,11 +3980,11 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}))}`;
 		}
 		renderRow({ context: e, row: t }) {
-			if (t.kind === "entity") return Xy({
+			if (t.kind === "entity") return Nb({
 				context: e,
 				entity: t.entity
 			});
-			let n = (t) => t === void 0 ? w : Xy({
+			let n = (t) => t === void 0 ? w : Nb({
 				context: e,
 				entity: t,
 				labelHidden: !0
@@ -3932,14 +3999,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                       </div>`}
         </div>`;
 		}
-	}, customElements.define($y, sb), z({
-		type: $y,
+	}, customElements.define(Ib, Wb), z({
+		type: Ib,
 		nameKey: "controls_card_name",
 		descriptionKey: "controls_card_description",
 		preview: !0
 	});
-})), lb, ub, db, fb, pb, mb, hb, gb, _b, vb, yb, bb = t((() => {
-	lb = Date.UTC(2024, 0, 1), ub = 864e5, db = {
+})), Kb, qb, Jb, Yb, Xb, Zb, Qb, $b, ex, tx, nx, rx = t((() => {
+	Kb = Date.UTC(2024, 0, 1), qb = 864e5, Jb = {
 		monday: 0,
 		tuesday: 1,
 		wednesday: 2,
@@ -3947,43 +4014,43 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		friday: 4,
 		saturday: 5,
 		sunday: 6
-	}, fb = () => Array.from({ length: 7 }, (e, t) => t), pb = (e) => fb().filter((t) => (e >> t) % 2 == 1), mb = (e) => {
+	}, Yb = () => Array.from({ length: 7 }, (e, t) => t), Xb = (e) => Yb().filter((t) => (e >> t) % 2 == 1), Zb = (e) => {
 		let t = 0;
 		for (let n of new Set(e)) t += 2 ** n;
 		return t;
-	}, hb = ({ value: e, day: t }) => {
-		let n = new Set(pb(e));
-		return n.has(t) ? n.delete(t) : n.add(t), mb(n);
-	}, gb = (e) => {
+	}, Qb = ({ value: e, day: t }) => {
+		let n = new Set(Xb(e));
+		return n.has(t) ? n.delete(t) : n.add(t), Zb(n);
+	}, $b = (e) => {
 		let t = new Intl.Locale(e), n = t.getWeekInfo?.() ?? t.weekInfo;
 		return n === void 0 ? 0 : n.firstDay - 1;
-	}, _b = ({ language: e, locale: t }) => db[t.first_weekday] ?? gb(e), vb = (e) => {
-		let t = _b(e);
-		return fb().map((e) => (t + e) % 7);
-	}, yb = ({ day: e, language: t, width: n }) => new Intl.DateTimeFormat(t, {
+	}, ex = ({ language: e, locale: t }) => Jb[t.first_weekday] ?? $b(e), tx = (e) => {
+		let t = ex(e);
+		return Yb().map((e) => (t + e) % 7);
+	}, nx = ({ day: e, language: t, width: n }) => new Intl.DateTimeFormat(t, {
 		weekday: n,
 		timeZone: "UTC"
-	}).format(lb + e * ub);
-})), xb, Sb, Cb, wb, Tb, Eb, Db, Ob, kb, Ab, jb, Mb, Nb, Pb, Fb, Ib, Lb, Rb, zb, Bb, Vb, Hb, Ub, Wb = t((() => {
-	P(), bb(), xb = 1440, Sb = ["time_of_use", "time_of_use_bms"], Cb = "application_mode", wb = 60, Tb = 2, Eb = [
+	}).format(Kb + e * qb);
+})), ix, ax, ox, sx, cx, lx, ux, dx, fx, px, mx, hx, gx, _x, vx, yx, bx, xx, Sx, Cx, wx, Tx, Ex, Dx = t((() => {
+	P(), rx(), ix = 1440, ax = ["time_of_use", "time_of_use_bms"], ox = "application_mode", sx = 60, cx = 2, lx = [
 		"charge",
 		"discharge",
 		"ev_charger"
-	], Db = {
+	], ux = {
 		charge: "charge",
 		discharge: "discharge",
 		ev_charger: "ev"
-	}, Ob = [
+	}, dx = [
 		"start",
 		"end",
 		"days",
 		"power"
-	], kb = [...Ob, "enabled"], Ab = [
-		...Ob,
+	], fx = [...dx, "enabled"], px = [
+		...dx,
 		"mode",
 		"grid_charging",
 		"battery_discharge"
-	], jb = [
+	], mx = [
 		"#307ce8",
 		"#f42828",
 		"#1a9224",
@@ -3991,14 +4058,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		"#b153e1",
 		"#198c8c",
 		"#f21182"
-	], Mb = (e) => {
-		let t = (e - 1) % jb.length;
-		return jb.slice(t, t + 1).join("");
-	}, Nb = (e) => e === "ev_charger" ? Ab : kb, Pb = () => Array.from({ length: 7 }, (e, t) => t + 1), Fb = ({ kind: e, number: t }) => `${Db[e]}_slot_${String(t)}`, Ib = ({ entities: e, kind: t, number: n }) => {
-		let r = Fb({
+	], hx = (e) => {
+		let t = (e - 1) % mx.length;
+		return mx.slice(t, t + 1).join("");
+	}, gx = (e) => e === "ev_charger" ? px : fx, _x = () => Array.from({ length: 7 }, (e, t) => t + 1), vx = ({ kind: e, number: t }) => `${ux[e]}_slot_${String(t)}`, yx = ({ entities: e, kind: t, number: n }) => {
+		let r = vx({
 			kind: t,
 			number: n
-		}), i = Nb(t).map((t) => e.get(`${r}_${t}`)), a = i.filter((e) => e !== void 0);
+		}), i = gx(t).map((t) => e.get(`${r}_${t}`)), a = i.filter((e) => e !== void 0);
 		if (a.length === 0) return {
 			slot: null,
 			partial: !1
@@ -4023,10 +4090,10 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			},
 			partial: !1
 		};
-	}, Lb = ({ entities: e, kinds: t }) => {
+	}, bx = ({ entities: e, kinds: t }) => {
 		let n = [], r = 0;
-		for (let i of Eb.filter((e) => t.includes(e))) for (let t of Pb()) {
-			let a = Ib({
+		for (let i of lx.filter((e) => t.includes(e))) for (let t of _x()) {
+			let a = yx({
 				entities: e,
 				kind: i,
 				number: t
@@ -4037,15 +4104,15 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			slots: n,
 			leftOut: r
 		};
-	}, Rb = (e) => e.enabled === null || e.enabled.state.state === "on", zb = (e) => {
+	}, xx = (e) => e.enabled === null || e.enabled.state.state === "on", Sx = (e) => {
 		let [t, n] = e.state.state.split(":").map(Number);
-		return t === void 0 || n === void 0 || !Number.isFinite(t) || !Number.isFinite(n) ? null : t * wb + n;
-	}, Bb = (e) => {
+		return t === void 0 || n === void 0 || !Number.isFinite(t) || !Number.isFinite(n) ? null : t * sx + n;
+	}, Cx = (e) => {
 		let t = [];
 		for (let n of e) {
-			let e = zb(n.start), r = zb(n.end), i = M(n.days);
+			let e = Sx(n.start), r = Sx(n.end), i = M(n.days);
 			if (e === null || r === null || i === null) continue;
-			let a = !Rb(n), o = (e) => {
+			let a = !xx(n), o = (e) => {
 				t.push({
 					...e,
 					slot: n,
@@ -4065,7 +4132,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				o({
 					day: t,
 					startMinute: e,
-					endMinute: xb,
+					endMinute: ix,
 					continuation: !1
 				}), o({
 					day: (t + 1) % 7,
@@ -4076,13 +4143,13 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}
 		}
 		return t;
-	}, Vb = ({ day: e, bars: t }) => {
+	}, wx = ({ day: e, bars: t }) => {
 		let n = [...new Set(t.flatMap((e) => [e.startMinute, e.endMinute]))].sort((e, t) => e - t), r = [];
 		for (let [i, a] of n.entries()) {
 			let o = n[i + 1];
 			if (o === void 0) break;
 			let s = t.filter((e) => e.startMinute <= a && e.endMinute >= o).map((e) => e.slot).sort((e, t) => e.number - t.number);
-			s.length >= Tb && r.push({
+			s.length >= cx && r.push({
 				day: e,
 				startMinute: a,
 				endMinute: o,
@@ -4090,15 +4157,15 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			});
 		}
 		return r;
-	}, Hb = (e) => Array.from({ length: 7 }, (e, t) => t).flatMap((t) => Vb({
+	}, Tx = (e) => Array.from({ length: 7 }, (e, t) => t).flatMap((t) => wx({
 		day: t,
 		bars: e.filter((e) => e.day === t && !e.disabled)
-	})), Ub = ({ entities: e, slots: t }) => {
-		let n = e.get(Cb);
-		return t.some((e) => e.kind !== "ev_charger") && n !== void 0 && !Sb.includes(n.state.state);
+	})), Ex = ({ entities: e, slots: t }) => {
+		let n = e.get(ox);
+		return t.some((e) => e.kind !== "ev_charger") && n !== void 0 && !ax.includes(n.state.state);
 	};
-})), Gb, Kb = t((() => {
-	D(), J(), bb(), $(), Gb = class extends Q {
+})), Ox, kx = t((() => {
+	D(), J(), rx(), $(), Ox = class extends Q {
 		static {
 			this.properties = {
 				...Q.properties,
@@ -4107,7 +4174,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			};
 		}
 		static {
-			this.styles = [...Iv, d`
+			this.styles = [...yy, d`
             :host {
                 display: block;
             }
@@ -4155,8 +4222,8 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         `];
 		}
 		constructor() {
-			super(), this.delayedCommit = new sv({
-				delayMilliseconds: Z_,
+			super(), this.delayedCommit = new Wv({
+				delayMilliseconds: Pv,
 				commit: (e) => {
 					this.draft = null, this.commit(e);
 				}
@@ -4170,7 +4237,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		render() {
 			let { hass: e } = this;
 			if (e === void 0) return x``;
-			let { language: t } = e, n = new Set(pb(this.draft ?? this.value)), r = vb(e);
+			let { language: t } = e, n = new Set(Xb(this.draft ?? this.value)), r = tx(e);
 			return this.renderFrame(x`<div
                 class="days"
                 role="group"
@@ -4180,7 +4247,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 ${r.map((e) => x`<button
                             type="button"
                             aria-pressed=${String(n.has(e))}
-                            aria-label=${yb({
+                            aria-label=${nx({
 				day: e,
 				language: t,
 				width: "long"
@@ -4191,13 +4258,13 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			}}
                         >
                             <span class="short"
-                                >${yb({
+                                >${nx({
 				day: e,
 				language: t,
 				width: "short"
 			})}</span
                             ><span class="narrow"
-                                >${yb({
+                                >${nx({
 				day: e,
 				language: t,
 				width: "narrow"
@@ -4207,14 +4274,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             </div>`);
 		}
 		press(e) {
-			this.draft = hb({
+			this.draft = Qb({
 				value: this.draft ?? this.value,
 				day: e
 			}), this.delayedCommit.push(this.draft);
 		}
-	}, customElements.define("saj-weekday-buttons", Gb);
-})), qb, Jb, Yb, Xb, Zb, Qb, $b, ex, tx = t((() => {
-	D(), it(), J(), P(), Wb(), q(), bb(), H(), Kb(), Zy(), Z(), R(), qb = 4, Jb = !0, Yb = 4, Xb = "-45deg", Zb = (e) => e / xb * 100, Qb = (e) => [...e.filter((e) => e.disabled), ...e.filter((e) => !e.disabled)], $b = (e) => `repeating-linear-gradient(${Xb}, ${e.map((e, t) => `${e} ${String(t * Yb)}px ${String((t + 1) * Yb)}px`).join(", ")})`, ex = class extends X {
+	}, customElements.define("saj-weekday-buttons", Ox);
+})), Ax, jx, Mx, Nx, Px, Fx, Ix, Lx, Rx = t((() => {
+	D(), it(), J(), P(), Dx(), q(), rx(), H(), kx(), Pb(), Z(), R(), Ax = 4, jx = !0, Mx = 4, Nx = "-45deg", Px = (e) => e / ix * 100, Fx = (e) => [...e.filter((e) => e.disabled), ...e.filter((e) => !e.disabled)], Ix = (e) => `repeating-linear-gradient(${Nx}, ${e.map((e, t) => `${e} ${String(t * Mx)}px ${String((t + 1) * Mx)}px`).join(", ")})`, Lx = class extends X {
 		static {
 			this.properties = {
 				...X.properties,
@@ -4319,7 +4386,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		static getConfigForm() {
 			return I(() => [F({
 				name: "show_timeline",
-				fallback: Jb
+				fallback: jx
 			})]);
 		}
 		static getStubConfig(e) {
@@ -4335,7 +4402,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				hass: e,
 				deviceId: t.device
 			}));
-			return 1 + n.length + (this.showTimeline ? qb : 0);
+			return 1 + n.length + (this.showTimeline ? Ax : 0);
 		}
 		shownEntities(e) {
 			return this.scheduleFor(e).slots.flatMap((e) => this.slotEntities(e));
@@ -4360,14 +4427,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		scheduleFor(e) {
 			return this.scheduled?.entities !== e && (this.scheduled = {
 				entities: e,
-				schedule: Lb({
+				schedule: bx({
 					entities: e,
 					kinds: [this.kind]
 				})
 			}), this.scheduled.schedule;
 		}
 		get showTimeline() {
-			return this.config?.show_timeline ?? Jb;
+			return this.config?.show_timeline ?? jx;
 		}
 		slotEntities(e) {
 			return [
@@ -4382,14 +4449,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			].filter((e) => e !== null);
 		}
 		renderNotice(e, t) {
-			let n = e.entities.get(Cb);
-			return n === void 0 || !Ub({
+			let n = e.entities.get(ox);
+			return n === void 0 || !Ex({
 				entities: e.entities,
 				slots: t
 			}) ? w : x`<saj-notice
             tone="warning"
             .message=${this.text("time_of_use_notice")}
-            >${Xy({
+            >${Nb({
 				context: e,
 				entity: n,
 				labelHidden: !0
@@ -4397,22 +4464,22 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         >`;
 		}
 		renderTimeline(e, t) {
-			let n = Bb(t), r = Hb(n), { language: i } = e.hass;
+			let n = Cx(t), r = Tx(n), { language: i } = e.hass;
 			return x`<div
             class="timeline"
             role="group"
             aria-label=${this.text("week_timeline")}
         >
-            ${vb(e.hass).map((e) => x`<div class="day">
+            ${tx(e.hass).map((e) => x`<div class="day">
                         <span class="day-name"
-                            >${yb({
+                            >${nx({
 				day: e,
 				language: i,
 				width: "short"
 			})}</span
                         >
                         <div class="track">
-                            ${Qb(n.filter((t) => t.day === e)).map((e) => this.renderBar(e))}${r.filter((t) => t.day === e).map((e) => this.renderOverlap(e))}
+                            ${Fx(n.filter((t) => t.day === e)).map((e) => this.renderBar(e))}${r.filter((t) => t.day === e).map((e) => this.renderOverlap(e))}
                         </div>
                     </div>`)}
         </div>`;
@@ -4423,9 +4490,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             type="button"
             class=${e.disabled ? "bar disabled" : "bar"}
             style=${O({
-				left: `${String(Zb(e.startMinute))}%`,
-				width: `${String(Zb(e.endMinute - e.startMinute))}%`,
-				"--bar-colour": Mb(t.number)
+				left: `${String(Px(e.startMinute))}%`,
+				width: `${String(Px(e.endMinute - e.startMinute))}%`,
+				"--bar-colour": hx(t.number)
 			})}
             aria-label=${this.slotName(t)}
             @click=${() => {
@@ -4438,9 +4505,9 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
             class="overlap"
             aria-hidden="true"
             style=${O({
-				left: `${String(Zb(e.startMinute))}%`,
-				width: `${String(Zb(e.endMinute - e.startMinute))}%`,
-				background: $b(e.slots.map((e) => Mb(e.number)))
+				left: `${String(Px(e.startMinute))}%`,
+				width: `${String(Px(e.endMinute - e.startMinute))}%`,
+				background: Ix(e.slots.map((e) => hx(e.number)))
 			})}
             @click=${() => {
 				this.expand(e.slots.slice(0, 1).map(({ stem: e }) => e));
@@ -4451,7 +4518,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			return `${this.text(`option_kind_${e.kind}`)} ${this.text("slot_number", { number: e.number })}`;
 		}
 		renderSlot({ context: e, slot: t }) {
-			let { hass: n } = e, r = this.expanded.has(t.stem), i = M(t.days) ?? 0, a = new Set(pb(i)), o = vb(n).filter((e) => a.has(e)).map((e) => yb({
+			let { hass: n } = e, r = this.expanded.has(t.stem), i = M(t.days) ?? 0, a = new Set(Xb(i)), o = tx(n).filter((e) => a.has(e)).map((e) => nx({
 				day: e,
 				language: n.language,
 				width: "short"
@@ -4470,7 +4537,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                     <span
                         class="colour-mark"
                         aria-hidden="true"
-                        style=${O({ "--mark-colour": Mb(t.number) })}
+                        style=${O({ "--mark-colour": hx(t.number) })}
                     ></span>
                     <span class="slot-name"
                         >${this.text("slot_number", { number: t.number })}</span
@@ -4484,7 +4551,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                         >${n.formatEntityState(t.power.state)}</span
                     >
                 </button>
-                ${t.enabled === null ? w : Xy({
+                ${t.enabled === null ? w : Nb({
 				context: e,
 				entity: t.enabled,
 				labelHidden: !0
@@ -4497,7 +4564,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
         </div>`;
 		}
 		renderEditor({ context: e, slot: t }) {
-			let { hass: n, lock: r } = e, i = (t) => t === null ? w : Xy({
+			let { hass: n, lock: r } = e, i = (t) => t === null ? w : Nb({
 				context: e,
 				entity: t
 			}), { days: a } = t;
@@ -4513,7 +4580,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
                 @saj-commit=${(e) => {
 				this.tracker.submit({
 					entityId: a.entityId,
-					request: $_(e.detail)
+					request: Iv(e.detail)
 				});
 			}}
             ></saj-weekday-buttons>
@@ -4528,62 +4595,62 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			this.expanded = /* @__PURE__ */ new Set([...this.expanded, ...e]);
 		}
 	};
-})), nx = /* @__PURE__ */ n({
-	CHARGE_SCHEDULE_CARD_TAG: () => rx,
-	SajChargeScheduleCard: () => ix
-}), rx, ix, ax = t((() => {
-	B(), tx(), rx = "saj-local-charge-schedule-card", ix = class extends ex {
+})), zx = /* @__PURE__ */ n({
+	CHARGE_SCHEDULE_CARD_TAG: () => Bx,
+	SajChargeScheduleCard: () => Vx
+}), Bx, Vx, Hx = t((() => {
+	B(), Rx(), Bx = "saj-local-charge-schedule-card", Vx = class extends Lx {
 		constructor(...e) {
 			super(...e), this.kind = "charge";
 		}
-	}, customElements.define(rx, ix), z({
-		type: rx,
+	}, customElements.define(Bx, Vx), z({
+		type: Bx,
 		nameKey: "charge_schedule_card_name",
 		descriptionKey: "charge_schedule_card_description",
 		preview: !0
 	});
-})), ox = /* @__PURE__ */ n({
-	DISCHARGE_SCHEDULE_CARD_TAG: () => sx,
-	SajDischargeScheduleCard: () => cx
-}), sx, cx, lx = t((() => {
-	B(), tx(), sx = "saj-local-discharge-schedule-card", cx = class extends ex {
+})), Ux = /* @__PURE__ */ n({
+	DISCHARGE_SCHEDULE_CARD_TAG: () => Wx,
+	SajDischargeScheduleCard: () => Gx
+}), Wx, Gx, Kx = t((() => {
+	B(), Rx(), Wx = "saj-local-discharge-schedule-card", Gx = class extends Lx {
 		constructor(...e) {
 			super(...e), this.kind = "discharge";
 		}
-	}, customElements.define(sx, cx), z({
-		type: sx,
+	}, customElements.define(Wx, Gx), z({
+		type: Wx,
 		nameKey: "discharge_schedule_card_name",
 		descriptionKey: "discharge_schedule_card_description",
 		preview: !0
 	});
-})), ux = /* @__PURE__ */ n({
-	EV_CHARGER_SCHEDULE_CARD_TAG: () => dx,
-	SajEvChargerScheduleCard: () => fx
-}), dx, fx, px = t((() => {
-	B(), tx(), dx = "saj-local-ev-charger-schedule-card", fx = class extends ex {
+})), qx = /* @__PURE__ */ n({
+	EV_CHARGER_SCHEDULE_CARD_TAG: () => Jx,
+	SajEvChargerScheduleCard: () => Yx
+}), Jx, Yx, Xx = t((() => {
+	B(), Rx(), Jx = "saj-local-ev-charger-schedule-card", Yx = class extends Lx {
 		constructor(...e) {
 			super(...e), this.kind = "ev_charger";
 		}
-	}, customElements.define(dx, fx), z({
-		type: dx,
+	}, customElements.define(Jx, Yx), z({
+		type: Jx,
 		nameKey: "ev_charger_schedule_card_name",
 		descriptionKey: "ev_charger_schedule_card_description",
 		preview: !0
 	});
-})), mx = /* @__PURE__ */ n({
-	SajWeekdaysFeature: () => yx,
-	WEEKDAYS_FEATURE_TAG: () => hx,
-	supportsWeekdays: () => vx
-}), hx, gx, _x, vx, yx, bx = t((() => {
-	D(), B(), J(), P(), g_(), Kb(), Zy(), hx = "saj-local-weekdays-feature", gx = "number.", _x = "_days", vx = ({ hass: e, context: t }) => {
+})), Zx = /* @__PURE__ */ n({
+	SajWeekdaysFeature: () => nS,
+	WEEKDAYS_FEATURE_TAG: () => Qx,
+	supportsWeekdays: () => tS
+}), Qx, $x, eS, tS, nS, rS = t((() => {
+	D(), B(), J(), P(), $_(), kx(), Pb(), Qx = "saj-local-weekdays-feature", $x = "number.", eS = "_days", tS = ({ hass: e, context: t }) => {
 		let n = t.entity_id ?? "";
-		return n.startsWith(gx) && (Ag({
+		return n.startsWith($x) && (p_({
 			hass: e,
 			entityId: n
-		})?.key.endsWith(_x) ?? !1);
-	}, yx = class extends W {
+		})?.key.endsWith(eS) ?? !1);
+	}, nS = class extends W {
 		constructor(...e) {
-			super(...e), this.tracker = new ov(this, () => this.hass);
+			super(...e), this.tracker = new Uv(this, () => this.hass);
 		}
 		static {
 			this.properties = {
@@ -4593,14 +4660,14 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 			};
 		}
 		static getStubConfig() {
-			return { type: `custom:${hx}` };
+			return { type: `custom:${Qx}` };
 		}
 		setConfig(e) {
 			this.config = e;
 		}
 		watchedDeviceId() {
 			let { hass: e, context: t } = this, n = t?.entity_id;
-			return e === void 0 || n === void 0 ? void 0 : Ag({
+			return e === void 0 || n === void 0 ? void 0 : p_({
 				hass: e,
 				entityId: n
 			})?.deviceId;
@@ -4608,7 +4675,7 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 		render() {
 			let { hass: e, context: t } = this, n = t?.entity_id;
 			if (e === void 0 || n === void 0) return x``;
-			let r = Ag({
+			let r = p_({
 				hass: e,
 				entityId: n
 			});
@@ -4617,35 +4684,41 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 				hass: e,
 				deviceId: r.deviceId
 			}), a = i.get(r.key);
-			return a === void 0 ? x`` : x`<div
+			if (a === void 0) return x``;
+			let o = Fv(i);
+			return x`<div
             @click=${(e) => {
 				e.stopPropagation();
 			}}
         >
             <saj-weekday-buttons
                 .hass=${e}
-                .label=${Yy({
+                .label=${Mb({
 				hass: e,
 				entity: a
 			})}
                 .labelHidden=${!0}
                 .value=${M(a) ?? 0}
-                .disabled=${Q_(i).locked || j(a)}
+                .disabled=${o.locked || j(a)}
+                .lockReason=${this.lockReasonText(o)}
                 .busy=${this.tracker.isBusy(n)}
                 .error=${this.tracker.errorOf(n) ?? ""}
                 @saj-commit=${(e) => {
 				this.tracker.submit({
 					entityId: n,
-					request: $_(e.detail)
+					request: Iv(e.detail)
 				});
 			}}
             ></saj-weekday-buttons>
         </div>`;
 		}
-	}, customElements.define(hx, yx), Pg({
-		type: hx,
+		lockReasonText(e) {
+			return e.locked ? this.text(e.modelUnverified ? "locked_model_unverified" : "locked_message") : "";
+		}
+	}, customElements.define(Qx, nS), __({
+		type: Qx,
 		nameKey: "weekdays_feature_name",
-		isSupported: (e, t) => vx({
+		isSupported: (e, t) => tS({
 			hass: e,
 			context: t
 		}),
@@ -4655,15 +4728,15 @@ var ve, ye, be, xe, Se, h, Ce, we, g, _, v, Te, Ee, De, y, Oe, ke, b, Ae, je, Me
 //#endregion
 //#region src/index.ts
 i().then(() => Promise.all([
-	Promise.resolve().then(() => (C_(), v_)),
-	Promise.resolve().then(() => (Pv(), _v)),
-	Promise.resolve().then(() => (Wv(), Lv)),
-	Promise.resolve().then(() => (by(), Gv)),
-	Promise.resolve().then(() => (My(), xy)),
-	Promise.resolve().then(() => (cb(), Qy)),
-	Promise.resolve().then(() => (ax(), nx)),
-	Promise.resolve().then(() => (lx(), ox)),
-	Promise.resolve().then(() => (px(), ux)),
-	Promise.resolve().then(() => (bx(), mx))
+	Promise.resolve().then(() => (ov(), tv)),
+	Promise.resolve().then(() => (_y(), ey)),
+	Promise.resolve().then(() => (Dy(), by)),
+	Promise.resolve().then(() => (rb(), Oy)),
+	Promise.resolve().then(() => (hb(), ib)),
+	Promise.resolve().then(() => (Gb(), Fb)),
+	Promise.resolve().then(() => (Hx(), zx)),
+	Promise.resolve().then(() => (Kx(), Ux)),
+	Promise.resolve().then(() => (Xx(), qx)),
+	Promise.resolve().then(() => (rS(), Zx))
 ]));
 //#endregion

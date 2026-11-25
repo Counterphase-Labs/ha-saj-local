@@ -16,6 +16,17 @@ Elke meting, instelling en opdracht die SAJ Local voor uw model kent, is een ent
 
 Wanneer u het model met de hand instelt voor een omvormer die niet wordt herkend, krijgt het systeem elke entiteit van het gekozen model, waarbij de entiteiten voorbij één fase en twee zonnestrings zijn uitgeschakeld. Zie [aan de slag](getting-started.md#wanneer-de-omvormer-niet-wordt-herkend).
 
+### Entiteiten van een eenfasige HS3
+
+Een HS3-5K-S2 (apparaattype `0x1410`) heeft één fase en twee zonnestrings, dus het systeem heeft geen entiteiten voor L2 en L3. Andere entiteiten, namen en geschiedenis blijven.
+
+Bij een bestaand systeem verwijdert de update de registervermeldingen van de entiteiten voor L2 en L3 wanneer SAJ Local het systeem laadt. De verwijdering is een brekende wijziging.
+
+- Maak vóór de update een back-up van Home Assistant. Een herstel van de back-up brengt de verwijderde vermeldingen terug.
+- Pas de automatiseringen, scripts en dashboards aan die een entiteit voor L2 of L3 van het systeem gebruiken.
+- Een verwijdering die mislukt, wordt op debugniveau met de entiteit gelogd, en het laden gaat door.
+- Een systeem met alle fasen, zoals een HS3 met apparaattype `0x1610`, verliest geen entiteit.
+
 ## Teken van het vermogen
 
 Batterijvermogen en netvermogen gebruiken op elk model één teken, zodat een meting op een HS3 en op een H2 dezelfde betekenis heeft.

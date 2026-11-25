@@ -1,0 +1,12 @@
+device:
+  model: hs3-one-phase
+  rated_power_w: 5000
+  serial_number: HS3MOCK0000000000002
+simulation:
+  seed: 106
+site:
+  pv_strings:
+    - peak_power_w: 3000
+    - peak_power_w: 3000
+battery:
+  modules: 2

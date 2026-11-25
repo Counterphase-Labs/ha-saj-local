@@ -2,13 +2,14 @@ import pytest
 
 import saj.device as device_module
 from saj.catalogue import Fit
-from saj.device import Device, identify
+from saj.client import ModbusError, ModbusErrorMessage
+from saj.device import Device, identify, read_identity_block
 from saj.errors import ModelMismatchError, UnsupportedDeviceError
 from saj.models import Equipment
 from saj.models.hs3 import PROFILE as HS3
 from saj.profiles import AUTOMATIC, Resolution
 from tests.profiles import profile
-from tests.saj.fakes import FakeClient
+from tests.saj.fakes import FakeClient, text_words
 
 RECOGNISED_TYPE = 0x0001
 UNRECOGNISED_TYPE = 0x7777
@@ -21,20 +22,13 @@ SECOND = profile(
 )
 
 
-def _words(text: bytes) -> tuple[int, ...]:
-    padded = text.ljust(20, b"\0")
-    return tuple(
-        int.from_bytes(padded[index : index + 2], "big") for index in range(0, 20, 2)
-    )
-
-
 def _client(
     *, device_type: int = RECOGNISED_TYPE, serial: bytes = b"UNIT-0001"
 ) -> FakeClient:
     return FakeClient(
         {
             (0x8F00, 2): (device_type, RATED_POWER),
-            (0x8F03, 10): _words(serial),
+            (0x8F03, 10): text_words(serial),
         }
     )
 
@@ -55,6 +49,26 @@ def _resolver(monkeypatch, outcome: Resolution | Exception) -> StubResolver:
     resolver = StubResolver(outcome)
     monkeypatch.setattr(device_module, "resolve_profile", resolver)
     return resolver
+
+
+async def test_the_identity_block_is_read_in_one_request():
+    client = FakeClient({(0x8F0D, 16): (0,) * 16})
+
+    assert await read_identity_block(client=client) is True
+    assert client.reads == [(0x8F0D, 16)]
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        ModbusError(ModbusErrorMessage.EXCEPTION_RESPONSE, exception_code=2),
+        ModbusError(ModbusErrorMessage.REQUEST_TIMEOUT),
+    ],
+)
+async def test_a_refused_or_unanswered_identity_block_is_reported_not_raised(failure):
+    client = FakeClient({(0x8F0D, 16): failure})
+
+    assert await read_identity_block(client=client) is False
 
 
 async def test_identify_reads_type_and_power_together_then_serial(monkeypatch):

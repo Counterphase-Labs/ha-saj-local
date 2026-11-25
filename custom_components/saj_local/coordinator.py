@@ -33,6 +33,8 @@ from .const import (
     SCHEDULE_POWER_ATTRIBUTE,
     STORED_MODES,
     STORED_TARGETS,
+    ControlReason,
+    control_reason,
     enabled_entity_keys,
     enabled_power_keys,
     group_cadences,
@@ -191,9 +193,11 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
         self.power_targets: dict[PowerFunction, int] = {}
         self.remembered_modes: dict[PowerFunction, int] = {}
         self.schedules: tuple[PowerSchedule, ...] = power_schedules(entry=entry)
-        self.control_allowed: bool = bool(
-            entry.options.get(CONF_ALLOW_CONTROL, False) and device.detected
+        self.allow_control: bool = bool(entry.options.get(CONF_ALLOW_CONTROL, False))
+        self.control_reason = control_reason(
+            allow_control=self.allow_control, verified=device.detected
         )
+        self.control_allowed: bool = self.control_reason is ControlReason.ALLOWED
         self.outstanding: dict[PowerFunction, str] = {}
         self._started: dict[PowerFunction, int | None] = {}
         self._stopping: set[PowerFunction] = set()

@@ -9,7 +9,7 @@ De termen die SAJ Local, de dashboardkaarten en de documentatie gebruiken, elk m
 | Term | Betekenis |
 | --- | --- |
 | Omvormer | De SAJ-eenheid die de gelijkstroom van de zonnepanelen en de batterij omzet in wisselstroom voor het huis en het net. |
-| HS3 | Het SAJ HS3-hybride omvormermodel, een driefasig model. |
+| HS3 | Het SAJ HS3-hybride omvormermodel, met drie fasen of, bij de HS3-5K-S2, met één fase. |
 | H2 | Het SAJ H2-hybride omvormermodel, een eenfasig model. |
 | Model | Het omvormertype dat SAJ Local gebruikt om de registerlijst te kiezen: Automatisch, HS3 of H2. |
 | Automatisch | De modelkeuze die het model herkent aan het apparaattype dat de omvormer meldt. |

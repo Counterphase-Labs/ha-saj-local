@@ -27,6 +27,7 @@ Il file contiene:
 - i problemi da riparare aperti, e da quanto tempo l'inverter sta fallendo;
 - le funzioni di controllo della potenza, quale è in esecuzione, quale è gestita da SAJ Local e l'azione in sospeso per ogni pianificazione;
 - un'istantanea delle parole grezze di ogni registro che SAJ Local ha letto da quando il sistema è stato caricato, con l'età di ciascuna, così un manutentore può confrontare una lettura con il dispositivo reale;
+- i registri di identità `0x8F0D` fino a `0x8F1C`, che SAJ Local legge una volta a ogni caricamento, anche quando le entità sono disabilitate. Le versioni compaiono per intero, e il codice prodotto è mascherato agli ultimi tre caratteri. Una lettura rifiutata o senza risposta compare tra le richieste fallite;
 - ogni richiesta che non ha ricevuto una risposta utilizzabile, con il motivo. Una richiesta scaduta ha un aspetto diverso da una richiesta che l'inverter ha rifiutato, e la differenza conta quando un altro client occupa la connessione dell'inverter. Ogni entità rifiutata, ogni richiesta fallita e ogni riga del log di debug nomina la funzione Modbus della richiesta.
 
 L'istantanea non aggiunge alcuna richiesta all'inverter. L'istantanea parte vuota a ogni caricamento del sistema.
@@ -50,12 +51,30 @@ La diagnostica e i log non contengono mai l'host, la porta, l'ID unità, il nume
 | Che cosa vedi | Che cosa controllare |
 | --- | --- |
 | La configurazione fallisce senza connessione o senza risposta | L'host, la porta e l'ID unità. Assicurati che nessun altro client Modbus occupi la connessione dell'inverter. |
-| La configurazione dice che il dispositivo non è riconosciuto | Scegli il modello a mano. Vedi [inizia](getting-started.md#quando-linverter-non-viene-riconosciuto). |
+| La configurazione dice che l'inverter non è supportato | Scegli il modello a mano per leggere l'inverter senza controllo, e segnala l'inverter. Vedi [inizia](getting-started.md#quando-linverter-non-viene-riconosciuto). |
 | Un'impostazione rifiuta una modifica | Consenti controllo è disattivato, il modello non è verificato o l'impostazione è un'impostazione di messa in servizio. Il messaggio indica quale. Vedi la [modifica delle impostazioni](changing-settings.md). |
+| Consenti controllo è attivo, ma il controllo è bloccato | L'inverter non è supportato. Vedi [la sezione qui sotto](#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato). |
 | Le letture sono più lente dell'intervallo impostato | Il carico supera il limite di 40 richieste al minuto. Vedi il [polling](polling.md#il-carico-di-richieste). |
 | Un'entità che hai abilitato non ha ancora un valore | Home Assistant ricarica il sistema circa 30 secondi dopo che abiliti un'entità, e l'entità viene letta dalla lettura successiva. |
 | Gli ID entità hanno ottenuto un numero | L'ID che l'entità voleva era già in uso. Vedi [entità e prefisso](entities-and-prefix.md#il-prefisso). |
 | Mancano delle entità | L'apparecchiatura non è rilevata o è impostata su Non installato. Vedi le [apparecchiature opzionali](optional-equipment.md). |
+
+## Consenti controllo è attivo, ma il controllo è bloccato
+
+I controlli sono bloccati perché l'inverter non è supportato. SAJ Local non scrive mai su un inverter che non supporta, quindi nessuna impostazione toglie il blocco.
+
+Che cosa vedi:
+
+- I controlli compaiono, ma ogni controllo è bloccato.
+- Il sensore Controllo consentito è spento, e il suo attributo `reason` è `model_unverified`. Gli altri valori sono `allowed` e `control_off`.
+- Le schede dicono che i controlli sono bloccati perché l'inverter non è supportato, e rimandano a questa pagina invece che alle impostazioni.
+- Un problema da riparare dice che i controlli sono bloccati. SAJ Local elimina il problema quando Consenti controllo è disattivato o l'inverter è supportato.
+
+Che cosa puoi fare:
+
+1. Apri il [tracker delle segnalazioni](https://github.com/Counterphase-Labs/ha-saj-local/issues).
+2. Indica il tipo di dispositivo comunicato dall'inverter e l'etichetta dell'inverter. Il [download della diagnostica](#download-della-diagnostica) contiene il tipo di dispositivo.
+3. Aspetta il supporto per l'inverter. La lettura funziona nel frattempo.
 
 ## Aiuto e feedback
 

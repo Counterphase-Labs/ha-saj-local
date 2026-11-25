@@ -9,7 +9,7 @@ Die Begriffe, die SAJ Local, die Dashboard-Karten und die Dokumentation verwende
 | Begriff | Bedeutung |
 | --- | --- |
 | Wechselrichter | Das SAJ-Gerät, das den Gleichstrom von Solarmodulen und Batterie in Wechselstrom für das Haus und das Netz umwandelt. |
-| HS3 | Das SAJ-Hybrid-Wechselrichtermodell HS3, ein dreiphasiges Modell. |
+| HS3 | Das SAJ-Hybrid-Wechselrichtermodell HS3, mit drei Phasen oder, beim HS3-5K-S2, mit einer Phase. |
 | H2 | Das SAJ-Hybrid-Wechselrichtermodell H2, ein einphasiges Modell. |
 | Modell | Der Wechselrichtertyp, mit dem SAJ Local die Registerliste auswählt: Automatisch, HS3 oder H2. |
 | Automatisch | Die Modellauswahl, die das Modell anhand des vom Wechselrichter gemeldeten Gerätetyps erkennt. |

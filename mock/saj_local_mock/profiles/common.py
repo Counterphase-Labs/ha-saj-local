@@ -128,7 +128,7 @@ def ems_labels() -> dict[int, str]:
 
 def information_fields(*, scenario: Scenario, spec: ModelSpec) -> list[Field]:
     fields = [
-        fixed(address=0x8F00, name="device_type", value=spec.device_type),
+        fixed(address=0x8F00, name="device_type", value=scenario.device.device_type),
         fixed(address=0x8F01, name="rated_power", value=scenario.device.rated_power_w),
         fixed(
             address=0x8F02,

@@ -43,7 +43,7 @@ Files: [status-card.ts](../src/cards/status-card.ts), [operating.ts](../src/syst
 - The status card shows the battery state of charge, the inverter and battery temperatures and off-grid mode.
 - With Show today's energy on, the default, the status card shows today's solar, load, grid import, grid export, battery charge and battery discharge energy.
 - The status card counts the pieces of equipment with an active fault, or says there are no faults.
-- The status card shows whether control is allowed for the system.
+- The status card shows whether control is allowed for the system. When control is locked because the inverter is not supported, the card says Inverter not supported instead of Control off.
 
 ## Faults card
 
@@ -53,7 +53,7 @@ Files: [faults-card.ts](../src/cards/faults-card.ts), [faults.ts](../src/system/
 
 - The faults card groups faults by inverter, battery and EV charger, and lists each active fault with how long ago the fault began.
 - An unrecognised fault says to look in the diagnostics download for the register and bit.
-- A Clear fault button sits under the inverter's active faults. While control is not allowed for the system, the button is disabled and a lock links to the integration's settings.
+- A Clear fault button sits under the inverter's active faults. While control is not allowed for the system, the button is disabled and a lock links to the integration's settings. When the lock is because the inverter is not supported, the lock says so and links to the troubleshooting page instead.
 - With Show groups without faults on, the default, a group with no active fault is shown as clear. With the option off, only groups with an active fault are shown.
 
 ## Battery card
@@ -80,7 +80,7 @@ Files: [controls-card.ts](../src/cards/controls-card.ts), [entity-controls.ts](.
 - Each setting uses the control that fits it: a slider or number field, a list, a switch, a time field or a button.
 - A control changes the inverter once per decision: a slider when released, a number field or time field on Enter or on leaving the field, and a list or switch on change. The control then shows the value the inverter holds.
 - A refused change is shown under the control in the integration's own words.
-- While control is not allowed for the system, every control is disabled and a lock above the controls links to the integration's settings, where Allow control is switched on.
+- While control is not allowed for the system, every control is disabled and a lock above the controls links to the integration's settings, where Allow control is switched on. When the lock is because the inverter is not supported, the lock says so and links to the troubleshooting page instead, because the settings do not solve this lock.
 - The controls card has no restart button, so a tap on a dashboard cannot restart the inverter.
 
 ## Schedule cards
@@ -99,7 +99,7 @@ Files: [schedule-card.ts](../src/cards/schedule-card.ts), [charge-schedule-card.
 - A slot is drawn only when every entity of the slot is enabled, and the card counts the slots left out.
 - A card for a kind that the system does not have, such as the EV charger schedule card on an H2, says which kind of entity to enable.
 - On the charge and discharge schedule cards, when the application mode is not a time-of-use mode, a notice says the slots only run in time-of-use mode, with the mode list beside it. The EV charger schedule card shows no notice.
-- While control is not allowed for the system, every control on a schedule card is disabled and a lock links to the integration's settings.
+- While control is not allowed for the system, every control on a schedule card is disabled and a lock links to the integration's settings. When the lock is because the inverter is not supported, the lock says so and links to the troubleshooting page instead.
 
 ## Weekdays tile card feature
 
@@ -110,7 +110,7 @@ Files: [weekdays-feature.ts](../src/features/weekdays-feature.ts), [weekday-butt
 - The weekdays feature is offered only for a tile card whose entity is a slot's days entity.
 - Seven named day buttons start on your first day of the week, taken from Home Assistant's settings or your language.
 - The change is sent 1.5 seconds after the last press, so several days can be picked in one change. A pending change is also sent when the buttons close.
-- The buttons are disabled while control is not allowed for the system.
+- The buttons are disabled while control is not allowed for the system, and a line under the buttons gives the reason: control is off for the system, or the controls are locked because the inverter is not supported.
 
 ## Status badge
 

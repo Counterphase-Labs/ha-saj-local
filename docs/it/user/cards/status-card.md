@@ -12,7 +12,7 @@ La pagina Scheda stato spiega la scheda stato, che riassume un sistema in un uni
 - Lo stato di carica della batteria, le temperature dell'inverter e della batteria e la modalità off-grid.
 - Con Mostra l'energia di oggi attivo, che è il valore predefinito, la scheda mostra l'energia di oggi solare, della casa, prelevata dalla rete, immessa nella rete, di carica della batteria e di scarica della batteria.
 - Il numero di apparecchiature con un guasto attivo, oppure che non ci sono guasti. Vedi i [guasti dell'apparecchiatura](../faults-and-repairs.md#guasti-dellapparecchiatura).
-- Se il controllo è consentito per il sistema. Vedi [Consenti controllo](../changing-settings.md#consentire-il-controllo).
+- Se il controllo è consentito per il sistema. Quando i controlli sono bloccati perché l'inverter non è supportato, la scheda dice Inverter non supportato invece di Controllo disattivato. Vedi [Consenti controllo](../changing-settings.md#consentire-il-controllo).
 
 ## Differenze tra i modelli
 

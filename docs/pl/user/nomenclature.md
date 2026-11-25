@@ -9,7 +9,7 @@ Terminy, których używają SAJ Local, karty pulpitu i dokumentacja, każdy z je
 | Termin | Znaczenie |
 | --- | --- |
 | Falownik | Urządzenie SAJ, które zamienia prąd stały z paneli słonecznych i baterii na prąd przemienny dla domu i sieci. |
-| HS3 | Hybrydowy falownik SAJ HS3, model trójfazowy. |
+| HS3 | Hybrydowy falownik SAJ HS3, model trójfazowy lub, w przypadku HS3-5K-S2, jednofazowy. |
 | H2 | Hybrydowy falownik SAJ H2, model jednofazowy. |
 | Model | Typ falownika, według którego SAJ Local wybiera listę rejestrów: Automatyczny, HS3 lub H2. |
 | Automatyczny | Wybór modelu, który rozpoznaje model po typie urządzenia zgłaszanym przez falownik. |

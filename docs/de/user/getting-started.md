@@ -18,13 +18,13 @@ Die Seite Erste Schritte fügt dein SAJ-System zu Home Assistant hinzu und sagt,
 | Port | Der Modbus-TCP-Port. Der Standard ist 502. |
 | Unit-ID | Die Modbus-Unit-ID, von 1 bis 247. Der Standard ist 1. |
 | Sekunden zwischen Aktualisierungen | Wie oft jede aktivierte Entität gelesen wird. Der Standard ist 60 und der kleinste Wert 10. Siehe [Abfrage](polling.md). |
-| Modell | Lass Automatisch stehen. SAJ Local erkennt den HS3 und den einphasigen H2 am Gerätetyp, den der Wechselrichter meldet. |
+| Modell | Lass Automatisch stehen. SAJ Local erkennt den dreiphasigen HS3, den einphasigen HS3 und den einphasigen H2 am Gerätetyp, den der Wechselrichter meldet. |
 | Präfix | Optional. Lass das Feld für das erste System leer. Siehe [Entitäten und das Präfix](entities-and-prefix.md#das-präfix). |
 | Steuerung zulassen | Standardmäßig aus, daher kann nichts eine Einstellung ändern. Siehe [Einstellungen ändern](changing-settings.md). |
 
 SAJ Local verbindet sich mit dem Wechselrichter, liest die Identität des Wechselrichters und sechs Kernmesswerte (Betriebsmodus, Batterie-Ladezustand, Lastleistung, Solarleistung, Batterieleistung und Netzleistung) und erstellt das System. Ein Register, das ein Gerät nicht hat, stoppt die Einrichtung nicht. Das System heißt SAJ gefolgt von der Seriennummer des Wechselrichters.
 
-Wenn die Einrichtung fehlschlägt, sagt das Formular, was schiefging: keine Verbindung, keine Antwort rechtzeitig, ein verweigertes Lesen, ungültige Daten, ein nicht erkanntes Gerät oder ein Modell, das nicht zum Wechselrichter passt. Nichts wird gespeichert, bis die Prüfung bestanden ist.
+Wenn die Einrichtung fehlschlägt, sagt das Formular, was schiefging: keine Verbindung, keine Antwort rechtzeitig, ein verweigertes Lesen, ungültige Daten, ein nicht unterstützter Wechselrichter oder ein Modell, das nicht zum Wechselrichter passt. Nichts wird gespeichert, bis die Prüfung bestanden ist.
 
 ## Was du bekommst
 
@@ -39,13 +39,16 @@ Füge SAJ Local unter Geräte & Dienste erneut hinzu. SAJ Local lehnt einen Endp
 
 ## Wenn der Wechselrichter nicht erkannt wird
 
-Wenn der Wechselrichter einen Gerätetyp meldet, den SAJ Local nicht erkennt, schlägt Automatisch mit einem Fehler fehl, der dich bittet, das Modell von Hand zu wählen. Wähle HS3 oder H2 im Feld Modell.
+Wenn der Wechselrichter einen Gerätetyp meldet, den SAJ Local nicht erkennt, wird der Wechselrichter nicht unterstützt. Automatisch schlägt mit einem Fehler fehl, der das sagt, den nächsten Schritt nennt und auf die [Seite Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt) verweist. Um den Wechselrichter ohne Steuerung zu lesen, wähle HS3 oder H2 im Feld Modell.
 
 ![Das geöffnete Feld Modell mit Automatisch, HS3 und H2](../../images/de/getting-started-manual-model.png)
 
 - Eine Wahl, die einem erkannten Wechselrichter widerspricht, wird abgelehnt. Wähle das Modell, das der Fehler nennt, oder Automatisch.
 - Bei einem nicht erkannten Wechselrichter liest SAJ Local die benötigten Register und bittet dich, das Modell zu bestätigen. Die Register müssen zuerst antworten.
+- Die Bestätigung sagt, dass die Bedienelemente eines nicht unterstützten Wechselrichters erscheinen, wenn du Steuerung zulassen einschaltest, aber gesperrt bleiben.
 - Das Gerät zeigt das Modell danach als ungeprüft. Messwerte können falsch sein, weil SAJ Local die Messwerte nicht am Gerätetyp prüfen kann, und jeder Versuch, eine Einstellung zu ändern, wird abgelehnt.
+- Wenn du HS3 von Hand für einen Gerätetyp wählst, den der HS3 erkennt, ist das Modell geprüft.
+- Nenne den Gerätetyp und das Typenschild des Wechselrichters im [Issue-Tracker](https://github.com/Counterphase-Labs/ha-saj-local/issues), damit die Unterstützung ergänzt werden kann.
 
 ## Ein System später ändern
 
@@ -53,5 +56,5 @@ Wenn der Wechselrichter einen Gerätetyp meldet, den SAJ Local nicht erkennt, sc
 
 ## Noch nicht unterstützt
 
-- Produkte außer dem HS3 und dem einphasigen H2. Siehe [unterstützte Ausstattung](supported-equipment.md).
+- Produkte außer dem HS3 (dreiphasig oder einphasig) und dem einphasigen H2. Siehe [unterstützte Ausstattung](supported-equipment.md).
 - Den Wechselrichter im Netzwerk finden. Du gibst die Adresse des Wechselrichters ein.

@@ -16,6 +16,17 @@ Varje avläsning, inställning och kommando som SAJ Local känner till för din 
 
 När du ställer in modellen för hand för en växelriktare som inte känns igen får systemet varje entitet för den valda modellen, med de entiteter som ligger utöver en fas och två solcellssträngar inaktiverade. Se [kom igång](getting-started.md#när-växelriktaren-inte-känns-igen).
 
+### Entiteter i en HS3 med en fas
+
+En HS3-5K-S2 (enhetstyp `0x1410`) har en fas och två solcellssträngar, så systemet har inga entiteter för L2 och L3. Andra entiteter, namn och historik finns kvar.
+
+I ett befintligt system tar uppdateringen bort registerposterna för entiteterna L2 och L3 när SAJ Local laddar systemet. Borttagningen är en bakåtinkompatibel ändring.
+
+- Gör en säkerhetskopia av Home Assistant före uppdateringen. En återställning av säkerhetskopian för tillbaka de borttagna posterna.
+- Uppdatera de automationer, skript och instrumentpaneler som använder en L2- eller L3-entitet i systemet.
+- En borttagning som misslyckas loggas på felsökningsnivå med entiteten, och laddningen fortsätter.
+- Ett system med alla faser, till exempel en HS3 med enhetstyp `0x1610`, förlorar ingen entitet.
+
 ## Effektens tecken
 
 Batteriets effekt och nätets effekt använder ett tecken på varje modell, så en avläsning har en betydelse på en HS3 och på en H2.

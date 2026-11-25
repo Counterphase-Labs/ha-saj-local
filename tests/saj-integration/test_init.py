@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 
 import custom_components.saj_local as integration
 from custom_components.saj_local import SajRuntimeData, errors
-from custom_components.saj_local.const import DOMAIN, endpoint_guard
+from custom_components.saj_local.const import DOMAIN, ControlReason, endpoint_guard
 from custom_components.saj_local.equipment import PackReport
 from custom_components.saj_local.saj import errors as saj_errors
 from custom_components.saj_local.saj.client import ModbusError, ModbusErrorMessage
@@ -59,7 +59,8 @@ class FakeCoordinator:
         self.shutdown = False
         self.released = 0
         self.battery_saves = 0
-        self.control_allowed = True
+        self.allow_control = True
+        self.control_reason = ControlReason.ALLOWED
         self.events: list[str] = []
         self.setup_events: list[str] = []
         self.instances.append(self)
@@ -150,6 +151,7 @@ def issues(monkeypatch) -> IssueRecorder:
             "raise_identity_issue",
             "raise_model_issue",
             "remove_issues",
+            "sync_locked_control",
         ),
     )
     return recorder
@@ -216,6 +218,13 @@ def _patch_success(monkeypatch) -> None:
         return device, {}, PACKS
 
     monkeypatch.setattr(integration, "settle_equipment", settle_equipment)
+
+    async def read_identity_block(*, client):
+        del client
+        return True
+
+    monkeypatch.setattr(integration, "read_identity_block", read_identity_block)
+    monkeypatch.setattr(integration, "remove_phase_entities", lambda **_: None)
 
 
 async def test_setup_gives_the_masked_label_to_the_client_and_control_and_logs_identity(
@@ -910,7 +919,7 @@ async def test_setup_applies_the_control_set_once_the_platforms_are_set_up(
     class AllowingCoordinator(FakeCoordinator):
         def __init__(self, *args, **kwargs) -> None:
             super().__init__(*args, **kwargs)
-            self.control_allowed = allowed
+            self.allow_control = allowed
 
     monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", forward)
     monkeypatch.setattr(integration, "apply_control_set", apply)
@@ -921,6 +930,104 @@ async def test_setup_applies_the_control_set_once_the_platforms_are_set_up(
     assert events == ["platforms", "apply"]
     assert controls.applied == [
         {"hass": hass, "entry": entry, "fit": DEVICE.fit, "allowed": allowed}
+    ]
+
+
+@pytest.mark.parametrize(
+    ("reason", "locked"),
+    [
+        (ControlReason.ALLOWED, False),
+        (ControlReason.CONTROL_OFF, False),
+        (ControlReason.MODEL_UNVERIFIED, True),
+    ],
+)
+async def test_setup_raises_the_locked_control_repair_only_for_an_unverified_model(
+    monkeypatch, issues, reason, locked
+):
+    hass = _hass()
+    _patch_success(monkeypatch)
+    entry = _entry()
+
+    class ReasonedCoordinator(FakeCoordinator):
+        def __init__(self, *args, **kwargs) -> None:
+            super().__init__(*args, **kwargs)
+            self.control_reason = reason
+
+    monkeypatch.setattr(integration, "SajCoordinator", ReasonedCoordinator)
+
+    assert await integration.async_setup_entry(hass, entry)
+
+    assert issues.called("sync_locked_control") == [
+        {"hass": hass, "entry": entry, "locked": locked}
+    ]
+
+
+async def test_setup_removes_the_entities_of_missing_phases_before_the_platforms(
+    monkeypatch,
+):
+    hass = _hass()
+    _patch_success(monkeypatch)
+    entry = _entry()
+    events = []
+
+    async def forward(_entry, _platforms):
+        events.append("platforms")
+
+    def remove(**kwargs):
+        events.append(("remove", kwargs))
+
+    monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", forward)
+    monkeypatch.setattr(integration, "remove_phase_entities", remove)
+
+    assert await integration.async_setup_entry(hass, entry)
+
+    assert events == [
+        ("remove", {"hass": hass, "entry": entry, "device": DEVICE}),
+        "platforms",
+    ]
+
+
+@pytest.mark.parametrize("answered", [True, False])
+async def test_setup_reads_the_identity_block_once_and_goes_on_when_it_fails(
+    monkeypatch, caplog, answered
+):
+    hass = _hass()
+    _patch_success(monkeypatch)
+    entry = _entry()
+    reads = []
+
+    async def read_identity_block(*, client):
+        reads.append(client)
+        return answered
+
+    monkeypatch.setattr(integration, "read_identity_block", read_identity_block)
+
+    with caplog.at_level(logging.DEBUG, logger=integration.__name__):
+        assert await integration.async_setup_entry(hass, entry)
+
+    assert reads == [FakeClient.instances[0]]
+    assert entry.runtime_data.coordinator.refreshed
+    assert ("The identity block could not be read" in caplog.text) is not answered
+
+
+async def test_setup_enables_the_control_set_of_an_unverified_model_with_control_on(
+    monkeypatch, controls
+):
+    hass = _hass()
+    _patch_success(monkeypatch)
+    entry = _entry()
+
+    class UnverifiedCoordinator(FakeCoordinator):
+        def __init__(self, *args, **kwargs) -> None:
+            super().__init__(*args, **kwargs)
+            self.control_reason = ControlReason.MODEL_UNVERIFIED
+
+    monkeypatch.setattr(integration, "SajCoordinator", UnverifiedCoordinator)
+
+    assert await integration.async_setup_entry(hass, entry)
+
+    assert controls.applied == [
+        {"hass": hass, "entry": entry, "fit": DEVICE.fit, "allowed": True}
     ]
 
 

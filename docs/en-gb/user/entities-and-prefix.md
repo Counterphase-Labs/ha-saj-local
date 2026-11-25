@@ -16,6 +16,17 @@ Every reading, setting and command that SAJ Local knows for your model is an ent
 
 When you set the model by hand for an inverter that is not recognised, the system gets every entity of the chosen model, with the entities beyond one phase and two solar strings disabled. See [get started](getting-started.md#when-the-inverter-is-not-recognised).
 
+### Entities of a single-phase HS3
+
+An HS3-5K-S2 (device type `0x1410`) has one phase and two solar strings, so the system has no L2 or L3 entities. Other entities, names and history stay.
+
+On a system that already exists, the update removes the registry entries of the L2 and L3 entities when SAJ Local loads the system. The removal is a breaking change.
+
+- Before the update, make a Home Assistant backup. A restore of the backup returns the removed entries.
+- Update the automations, scripts and dashboards that use an L2 or L3 entity of the system.
+- A removal that fails is logged at debug level with the entity, and the load goes on.
+- A system with every phase, such as an HS3 with device type `0x1610`, loses no entity.
+
 ## Sign of power
 
 Battery power and grid power use one sign on every model, so a reading has one meaning on an HS3 and on an H2.

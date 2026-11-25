@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Trois réglages choisissent l'onduleur que le simulateur joue :
+
+- **Le scénario `hs3-one-phase.yaml`** joue un HS3 monophasé de 5 kW de type d'appareil `0x1410`, comme un vrai HS3-5K-S2. Il a une phase, deux chaînes solaires et une batterie, pour qu'un développeur puisse vérifier la détection automatique et les entités d'un HS3 monophasé.
+- **Le scénario `hs3-unsupported.yaml`** joue un HS3 triphasé de 12 kW de type d'appareil `0xF0F0`, que SAJ Local ne reconnaît pas. SAJ Local lit les données du simulateur, mais les commandes restent verrouillées. Le service Compose `mock-unsupported` exécute le scénario sur le port hôte 5023 pour Modbus et sur le port hôte 5083 pour la page du simulateur.
+- **Le réglage de scénario `device.device_type`** définit le type d'appareil que le contrôleur simulé signale. Sans le réglage, le type d'appareil du modèle s'applique. Définissez un type d'appareil que SAJ Local ne reconnaît pas, puis choisissez le modèle à la main et activez Autoriser le contrôle, pour vérifier les commandes verrouillées, le problème de réparation et le message disant que l'onduleur n'est pas pris en charge.
+
 Une mauvaise clé ou une combinaison impossible arrête le simulateur au démarrage et nomme la clé. Le simulateur écrit la ligne sur la sortie d'erreur et quitte :
 
 ```text

@@ -16,6 +16,17 @@ Chaque mesure, réglage et commande que SAJ Local connaît pour votre modèle es
 
 Quand vous réglez le modèle à la main pour un onduleur qui n'est pas reconnu, le système obtient toutes les entités du modèle choisi, avec les entités au-delà d'une phase et de deux chaînes solaires désactivées. Voir la [prise en main](getting-started.md#quand-londuleur-nest-pas-reconnu).
 
+### Entités d'un HS3 monophasé
+
+Un HS3-5K-S2 (type d'appareil `0x1410`) a une phase et deux chaînes solaires, donc le système n'a pas d'entités L2 ni L3. Les autres entités, les noms et l'historique restent.
+
+Sur un système existant, la mise à jour supprime les entrées du registre des entités L2 et L3 quand SAJ Local charge le système. La suppression est un changement incompatible.
+
+- Avant la mise à jour, faites une sauvegarde de Home Assistant. Une restauration de la sauvegarde ramène les entrées supprimées.
+- Mettez à jour les automatisations, les scripts et les tableaux de bord qui utilisent une entité L2 ou L3 du système.
+- Une suppression qui échoue est consignée au niveau débogage avec l'entité, et le chargement continue.
+- Un système avec toutes les phases, comme un HS3 de type d'appareil `0x1610`, ne perd aucune entité.
+
 ## Signe de la puissance
 
 La puissance de la batterie et la puissance du réseau utilisent un seul signe sur chaque modèle, une mesure a donc le même sens sur un HS3 et sur un H2.

@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Facultatif. Ajoute un préfixe aux ID d'entité de cette installation, par exemple sensor.saj_house_pv_power au lieu de sensor.saj_pv_power. Utilisez-le si vous avez plus d'un système SAJ. Lettres minuscules et chiffres uniquement, sans tiret bas, 32 caractères au maximum, et deux installations ne peuvent pas partager le même préfixe.",
-          "allow_control": "Désactivé par défaut. Lorsque cette option est activée, les changements d'entité, les boutons et les automatisations peuvent modifier les réglages de l'onduleur. Les réglages de mise en service de l'onduleur (compteur, RS485, protocole de batterie, réseau, liaison du chargeur de VE) restent en lecture seule. Une confirmation vous est demandée lorsque vous activez cette option."
+          "allow_control": "Désactivé par défaut. Lorsque cette option est activée, les changements d'entité, les boutons et les automatisations peuvent modifier les réglages de l'onduleur. Les réglages de mise en service de l'onduleur (compteur, RS485, protocole de batterie, réseau, liaison du chargeur de VE) restent en lecture seule. Une confirmation vous est demandée lorsque vous activez cette option. Sur un onduleur que SAJ Local ne prend pas en charge, les commandes apparaissent mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge."
         }
       },
       "confirm_model": {
         "title": "Confirmer le modèle",
-        "description": "L'appareil signale le type {device_type}, qui n'est pas reconnu comme {model}. Il n'a donc pas pu être vérifié comme étant ce modèle. Ses registres obligatoires ont répondu, mais les mesures peuvent être erronées s'il s'agit d'un autre modèle. Utiliser {model} malgré tout ?"
+        "description": "L'appareil signale le type {device_type}, qui n'est pas reconnu comme {model}. Il n'a donc pas pu être vérifié comme étant ce modèle. Ses registres obligatoires ont répondu, mais les mesures peuvent être erronées s'il s'agit d'un autre modèle. Ses commandes apparaissent lorsque vous activez Autoriser le contrôle, mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge. Utiliser {model} malgré tout ?"
       },
       "confirm_control": {
         "title": "Confirmer que le contrôle est autorisé",
-        "description": "Lorsque le contrôle est autorisé, les changements d'entité et les automatisations modifient les réglages de votre onduleur. Un mauvais réglage peut arrêter l'onduleur, modifier la façon dont il utilise la batterie ou le réseau, ou vous coûter de l'argent.\n\nActiver les fonctions EMS désactive la protection contre le courant inverse de l'onduleur.\n\nLorsque Home Assistant s'arrête ou que cette installation est rechargée, Home Assistant essaie de désactiver les fonctions que vous avez activées depuis Home Assistant. C'est un effort au mieux, pas une garantie. Si l'onduleur est injoignable ou si Home Assistant s'arrête brutalement, elles peuvent rester activées. Le délai d'expiration EMS de l'onduleur peut alors y mettre fin, mais il ne s'est pas montré fiable.\n\nAutoriser le contrôle active aussi jusqu'à {count} entités de contrôle de ce système, comme les plages horaires et les limites de batterie, afin qu'elles puissent être affichées et modifiées sur les tableaux de bord. Leur lecture fait passer la charge de {before} à {after} requêtes par minute au maximum, sur {budget}. Les entités apparaissent environ 30 secondes après l'enregistrement. Attendez qu'elles apparaissent avant de modifier quoi que ce soit : le système se recharge une fois de plus à ce moment, et ce rechargement désactive toute fonction de pilotage de puissance activée auparavant.\n\nAutoriser le contrôle ?",
+        "description": "Lorsque le contrôle est autorisé, les changements d'entité et les automatisations modifient les réglages de votre onduleur. Un mauvais réglage peut arrêter l'onduleur, modifier la façon dont il utilise la batterie ou le réseau, ou vous coûter de l'argent.\n\nActiver les fonctions EMS désactive la protection contre le courant inverse de l'onduleur.\n\nLorsque Home Assistant s'arrête ou que cette installation est rechargée, Home Assistant essaie de désactiver les fonctions que vous avez activées depuis Home Assistant. C'est un effort au mieux, pas une garantie. Si l'onduleur est injoignable ou si Home Assistant s'arrête brutalement, elles peuvent rester activées. Le délai d'expiration EMS de l'onduleur peut alors y mettre fin, mais il ne s'est pas montré fiable.\n\nAutoriser le contrôle active aussi jusqu'à {count} entités de contrôle de ce système, comme les plages horaires et les limites de batterie, afin qu'elles puissent être affichées et modifiées sur les tableaux de bord. Leur lecture fait passer la charge de {before} à {after} requêtes par minute au maximum, sur {budget}. Les entités apparaissent environ 30 secondes après l'enregistrement. Attendez qu'elles apparaissent avant de modifier quoi que ce soit : le système se recharge une fois de plus à ce moment, et ce rechargement désactive toute fonction de pilotage de puissance activée auparavant.\n\nSur un onduleur que SAJ Local ne prend pas en charge, les commandes apparaissent mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge.\n\nAutoriser le contrôle ?",
         "data": {
           "ems_heartbeat": "Signal de vie EMS (secondes)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Saisissez un nom d'hôte ou une adresse IP.",
       "invalid_unit_id": "Saisissez un ID d'unité entier de 1 à 247.",
       "cannot_connect": "Impossible de se connecter à l'onduleur ou de le lire. Vérifiez le point d'accès et réessayez.",
-      "unsupported_device": "L'appareil signale le type {device_type}, qui n'est pas reconnu automatiquement. Choisissez son modèle manuellement.",
+      "unsupported_device": "L'appareil signale le type {device_type} : l'onduleur n'est donc pas pris en charge et n'a pas été reconnu automatiquement. Choisissez son modèle manuellement pour le lire sans contrôle, ou consultez la suite à donner : {documentation_url}/fr/user/troubleshooting.md",
       "invalid_device_data": "L'onduleur a renvoyé des données d'identité ou de télémétrie non valides.",
       "timeout": "L'onduleur n'a pas répondu à temps. Vérifiez le point d'accès et réessayez.",
       "read_rejected": "L'onduleur a refusé la lecture d'un registre obligatoire. Vérifiez qu'il s'agit d'un appareil et d'un modèle SAJ pris en charge.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Facultatif. Ajoute un préfixe aux ID d'entité de cette installation, par exemple sensor.saj_house_pv_power au lieu de sensor.saj_pv_power. Utilisez-le si vous avez plus d'un système SAJ. Lettres minuscules et chiffres uniquement, sans tiret bas, 32 caractères au maximum, et deux installations ne peuvent pas partager le même préfixe. Le modifier renomme les entités de cette installation après votre confirmation.",
-          "allow_control": "Désactivé par défaut. Lorsque cette option est activée, les changements d'entité, les boutons et les automatisations peuvent modifier les réglages de l'onduleur. Les réglages de mise en service de l'onduleur (compteur, RS485, protocole de batterie, réseau, liaison du chargeur de VE) restent en lecture seule. Une confirmation vous est demandée lorsque vous activez cette option.",
+          "allow_control": "Désactivé par défaut. Lorsque cette option est activée, les changements d'entité, les boutons et les automatisations peuvent modifier les réglages de l'onduleur. Les réglages de mise en service de l'onduleur (compteur, RS485, protocole de batterie, réseau, liaison du chargeur de VE) restent en lecture seule. Une confirmation vous est demandée lorsque vous activez cette option. Sur un onduleur que SAJ Local ne prend pas en charge, les commandes apparaissent mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge.",
           "ems_heartbeat": "La fréquence à laquelle les cibles des fonctions EMS que vous activez depuis Home Assistant, ainsi que les limites EMS, sont lues pour les maintenir actives, de 30 à 3600 secondes. Le délai d'expiration EMS de l'onduleur doit être plus long. Affiché uniquement pour les modèles avec EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Confirmer le modèle",
-        "description": "L'appareil signale le type {device_type}, qui n'est pas reconnu comme {model}. Il n'a donc pas pu être vérifié comme étant ce modèle. Ses registres obligatoires ont répondu, mais les mesures peuvent être erronées s'il s'agit d'un autre modèle. Utiliser {model} malgré tout ?"
+        "description": "L'appareil signale le type {device_type}, qui n'est pas reconnu comme {model}. Il n'a donc pas pu être vérifié comme étant ce modèle. Ses registres obligatoires ont répondu, mais les mesures peuvent être erronées s'il s'agit d'un autre modèle. Ses commandes apparaissent lorsque vous activez Autoriser le contrôle, mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge. Utiliser {model} malgré tout ?"
       },
       "confirm_prefix": {
         "title": "Confirmer le changement d'ID d'entité",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Confirmer que le contrôle est autorisé",
-        "description": "Lorsque le contrôle est autorisé, les changements d'entité et les automatisations modifient les réglages de votre onduleur. Un mauvais réglage peut arrêter l'onduleur, modifier la façon dont il utilise la batterie ou le réseau, ou vous coûter de l'argent.\n\nActiver les fonctions EMS désactive la protection contre le courant inverse de l'onduleur.\n\nLorsque Home Assistant s'arrête ou que cette installation est rechargée, Home Assistant essaie de désactiver les fonctions que vous avez activées depuis Home Assistant. C'est un effort au mieux, pas une garantie. Si l'onduleur est injoignable ou si Home Assistant s'arrête brutalement, elles peuvent rester activées. Le délai d'expiration EMS de l'onduleur peut alors y mettre fin, mais il ne s'est pas montré fiable.\n\nAutoriser le contrôle active aussi {count} entités de contrôle de ce système, comme les plages horaires et les limites de batterie, afin qu'elles puissent être affichées et modifiées sur les tableaux de bord. Leur lecture fait passer la charge de {before} à {after} requêtes par minute, sur {budget}. Les entités apparaissent environ 30 secondes après l'enregistrement. Attendez qu'elles apparaissent avant de modifier quoi que ce soit : le système se recharge une fois de plus à ce moment, et ce rechargement désactive toute fonction de pilotage de puissance activée auparavant.\n\nAutoriser le contrôle ?"
+        "description": "Lorsque le contrôle est autorisé, les changements d'entité et les automatisations modifient les réglages de votre onduleur. Un mauvais réglage peut arrêter l'onduleur, modifier la façon dont il utilise la batterie ou le réseau, ou vous coûter de l'argent.\n\nActiver les fonctions EMS désactive la protection contre le courant inverse de l'onduleur.\n\nLorsque Home Assistant s'arrête ou que cette installation est rechargée, Home Assistant essaie de désactiver les fonctions que vous avez activées depuis Home Assistant. C'est un effort au mieux, pas une garantie. Si l'onduleur est injoignable ou si Home Assistant s'arrête brutalement, elles peuvent rester activées. Le délai d'expiration EMS de l'onduleur peut alors y mettre fin, mais il ne s'est pas montré fiable.\n\nAutoriser le contrôle active aussi {count} entités de contrôle de ce système, comme les plages horaires et les limites de batterie, afin qu'elles puissent être affichées et modifiées sur les tableaux de bord. Leur lecture fait passer la charge de {before} à {after} requêtes par minute, sur {budget}. Les entités apparaissent environ 30 secondes après l'enregistrement. Attendez qu'elles apparaissent avant de modifier quoi que ce soit : le système se recharge une fois de plus à ce moment, et ce rechargement désactive toute fonction de pilotage de puissance activée auparavant.\n\nSur un onduleur que SAJ Local ne prend pas en charge, les commandes apparaissent mais restent verrouillées, car SAJ Local n'écrit pas sur un onduleur qu'il ne prend pas en charge.\n\nAutoriser le contrôle ?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Saisissez un port et un ID d'unité valides.",
       "invalid_scan_interval": "Saisissez un intervalle d'interrogation entier d'au moins 10 secondes.",
       "cannot_connect": "Impossible de se connecter à l'onduleur ou de le lire. Vérifiez le point d'accès et réessayez.",
-      "unsupported_device": "L'appareil signale le type {device_type}, qui n'est pas reconnu automatiquement. Choisissez son modèle manuellement.",
+      "unsupported_device": "L'appareil signale le type {device_type} : l'onduleur n'est donc pas pris en charge et n'a pas été reconnu automatiquement. Choisissez son modèle manuellement pour le lire sans contrôle, ou consultez la suite à donner : {documentation_url}/fr/user/troubleshooting.md",
       "invalid_device_data": "L'onduleur a renvoyé des données d'identité ou de télémétrie non valides.",
       "timeout": "L'onduleur n'a pas répondu à temps. Vérifiez le point d'accès et réessayez.",
       "read_rejected": "L'onduleur a refusé la lecture d'un registre obligatoire. Vérifiez qu'il s'agit d'un appareil et d'un modèle SAJ pris en charge.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Autoriser le contrôle est désactivé, un programme ne pourrait donc rien faire. Activez d'abord Autoriser le contrôle dans Configurer.",
+        "model_unverified": "L'onduleur n'est pas pris en charge : ses commandes sont verrouillées et un programme ne pourrait rien faire. Consultez la suite à donner : {documentation_url}/fr/user/troubleshooting.md",
         "function_already_scheduled": "Cette fonction suit déjà un programme dans ce système.",
         "schedule_in_use": "Cette entrée de programme horaire est déjà utilisée par un autre programme de pilotage de puissance de ce système.",
         "schedule_not_registered": "Cette entrée de programme horaire n'a pas d'enregistrement dans le registre des entités, le programme de pilotage de puissance ne pourrait donc pas suivre un renommage de l'entrée. Choisissez une entrée de programme horaire créée dans l'interface."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} atteint un appareil non reconnu",
-      "description": "L'appareil à l'adresse de {installation} signale le type {device_type}, qui n'est pas un modèle reconnu. Il n'a pas été chargé. Un modèle peut être choisi dans Configurer, où il est utilisé sans vérification."
+      "description": "L'appareil à l'adresse de {installation} signale le type {device_type} : l'onduleur n'est donc pas pris en charge. Il n'a pas été chargé. Choisissez un modèle dans Configurer pour utiliser l'onduleur sans vérification : ses mesures apparaissent, mais SAJ Local n'écrit jamais dessus. Consultez [la suite à donner]({documentation_url}/fr/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} a des commandes verrouillées",
+      "description": "Autoriser le contrôle est activé pour {installation}, mais l'onduleur n'est pas pris en charge : ses commandes sont donc verrouillées et SAJ Local n'écrit jamais dessus. Lisez [la suite à donner]({documentation_url}/fr/user/troubleshooting.md) et signalez l'onduleur sur le [suivi des problèmes]({issue_tracker_url}). Cette réparation disparaît lorsque Autoriser le contrôle est désactivé ou que l'onduleur est pris en charge."
     },
     "registers_refused": {
       "title": "{installation} a des mesures que l'onduleur refuse",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "L'appareil connecté signale le type {device_type}, qui n'est pas reconnu. Choisissez son modèle dans Configurer."
+      "message": "L'appareil connecté signale le type {device_type} : l'onduleur n'est donc pas pris en charge. Choisissez son modèle dans Configurer pour le lire sans contrôle, ou consultez la suite à donner : {documentation_url}/fr/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "L'onduleur a renvoyé des données d'identité ou de télémétrie non valides."
@@ -3219,7 +3224,7 @@
       "message": "Le contrôle n'est pas activé pour cette installation, l'onduleur n'a donc pas été modifié. Pour autoriser les changements, ouvrez Paramètres, Appareils et services, SAJ Local, Configurer, puis activez Autoriser le contrôle."
     },
     "model_unverified": {
-      "message": "Le modèle de cet onduleur n'a pas pu être vérifié, ses réglages ne peuvent donc pas être modifiés. L'onduleur n'a pas été modifié."
+      "message": "Cet onduleur n'est pas pris en charge : SAJ Local n'écrit pas dessus et ses réglages ne peuvent pas être modifiés. L'onduleur n'a pas été modifié. Consultez la suite à donner : {documentation_url}/fr/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} est un réglage de mise en service et ne peut pas être modifié depuis Home Assistant. L'onduleur n'a pas été modifié."

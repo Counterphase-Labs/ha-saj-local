@@ -9,7 +9,7 @@ Los términos que usan SAJ Local, las tarjetas del panel y la documentación, ca
 | Término | Significado |
 | --- | --- |
 | Inversor | La unidad SAJ que convierte la corriente continua solar y de la batería en corriente alterna para la casa y la red. |
-| HS3 | El modelo de inversor híbrido SAJ HS3, un modelo trifásico. |
+| HS3 | El modelo de inversor híbrido SAJ HS3, con tres fases o, en el HS3-5K-S2, con una fase. |
 | H2 | El modelo de inversor híbrido SAJ H2, un modelo monofásico. |
 | Modelo | El tipo de inversor que SAJ Local usa para elegir la lista de registros: Automático, HS3 o H2. |
 | Automático | La opción de modelo que reconoce el modelo a partir del tipo de dispositivo que informa el inversor. |

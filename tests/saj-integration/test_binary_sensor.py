@@ -9,6 +9,7 @@ from custom_components.saj_local.binary_sensor import (
     SajBinarySensor,
     SajControlAllowedSensor,
 )
+from custom_components.saj_local.const import ControlReason
 from custom_components.saj_local.saj.definitions import EntityKind
 from tests.entities import FakeCoordinator, register_of
 
@@ -48,6 +49,16 @@ def test_control_allowed_follows_the_coordinator(allowed):
     sensor = SajControlAllowedSensor(coordinator=coordinator, prefix="")
 
     assert sensor.is_on is allowed
+
+
+@pytest.mark.parametrize("reason", list(ControlReason))
+def test_control_allowed_gives_the_reason_of_the_coordinator_as_an_attribute(reason):
+    coordinator = FakeCoordinator()
+    coordinator.control_reason = reason
+
+    sensor = SajControlAllowedSensor(coordinator=coordinator, prefix="")
+
+    assert sensor.extra_state_attributes == {"reason": reason.value}
 
 
 def test_control_allowed_is_a_diagnostic_entity_enabled_by_default():

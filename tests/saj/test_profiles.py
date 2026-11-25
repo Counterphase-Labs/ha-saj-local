@@ -164,7 +164,15 @@ def test_only_verified_and_implemented_evidence_enables_a_row(
 @pytest.mark.parametrize(
     ("profile_", "types", "largest", "verified"),
     [
-        (HS3, {0x1610: Shape(phases=3, strings=2)}, 32, True),
+        (
+            HS3,
+            {
+                0x1410: Shape(phases=1, strings=2),
+                0x1610: Shape(phases=3, strings=2),
+            },
+            32,
+            True,
+        ),
         (
             H2,
             {
@@ -183,6 +191,22 @@ def test_the_shipped_models_declare_their_device_types_and_largest_request(
     assert profile_.largest_request == largest
     assert profile_.hand_verified is verified
     assert profile_.spans
+
+
+@pytest.mark.parametrize("selection", [AUTOMATIC, "hs3"])
+def test_the_hs3_on_type_0x1410_is_detected_and_verified_whether_chosen_or_not(
+    selection: str,
+):
+    resolution = resolve_profile(device_type=0x1410, selection=selection)
+
+    assert resolution == Resolution(profile=HS3, detected=True)
+
+
+@pytest.mark.parametrize(
+    ("device_type", "phases"), [(0x1410, 1), (0x1610, 3), (UNRECOGNISED_TYPE, 3)]
+)
+def test_the_hs3_shape_follows_the_device_type(device_type: int, phases: int):
+    assert HS3.shape_of(device_type=device_type).phases == phases
 
 
 def test_the_shipped_profiles_are_hs3_then_h2():

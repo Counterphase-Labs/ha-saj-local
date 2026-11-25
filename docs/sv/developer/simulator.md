@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Tre inställningar väljer vilken växelriktare simulatorn spelar:
+
+- **Scenariot `hs3-one-phase.yaml`** spelar en HS3 med en fas på 5 kW med enhetstyp `0x1410`, som en riktig HS3-5K-S2. Den har en fas, två solcellssträngar och ett batteri, så att en utvecklare kan kontrollera den automatiska identifieringen och entiteterna hos en HS3 med en fas.
+- **Scenariot `hs3-unsupported.yaml`** spelar en trefas-HS3 på 12 kW med enhetstyp `0xF0F0`, som SAJ Local inte känner igen. SAJ Local läser simulatorns data, men styrningen förblir låst. Compose-tjänsten `mock-unsupported` kör scenariot på värdporten 5023 för Modbus och värdporten 5083 för simulatorsidan.
+- **Scenarioinställningen `device.device_type`** anger den enhetstyp som den simulerade styrenheten rapporterar. Utan inställningen gäller modellens enhetstyp. Ange en enhetstyp som SAJ Local inte känner igen, välj sedan modellen för hand och slå på Tillåt styrning, för att kontrollera de låsta styrningarna, reparationsärendet och meddelandet att växelriktaren inte stöds.
+
 En felaktig nyckel eller en omöjlig kombination stoppar simulatorn vid start och namnger nyckeln. Simulatorn skriver raden till felutdata och avslutas:
 
 ```text

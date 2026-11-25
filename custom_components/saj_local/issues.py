@@ -10,11 +10,13 @@ from .const import (
     DOMAIN,
     EQUIPMENT_ISSUE_TRANSLATION_KEY,
     EQUIPMENT_SELECTOR,
+    ISSUE_CONTROL_LOCKED,
     ISSUE_ENDPOINT_UNREACHABLE,
     ISSUE_IDENTITY_MISMATCH,
     ISSUE_MODEL_MISMATCH,
     ISSUE_REGISTERS_REFUSED,
     ISSUE_UNSUPPORTED_DEVICE,
+    LINK_PLACEHOLDERS,
     MODEL_ISSUES,
     UNREACHABLE_AFTER,
     installation_entities,
@@ -46,6 +48,12 @@ NAMED_PLACEHOLDERS = {
     ISSUE_IDENTITY_MISMATCH: "found_serial",
     ISSUE_UNSUPPORTED_DEVICE: "device_type",
 }
+INSTALLATION_ISSUES = (
+    *MODEL_ISSUES,
+    ISSUE_REGISTERS_REFUSED,
+    ISSUE_ENDPOINT_UNREACHABLE,
+    ISSUE_CONTROL_LOCKED,
+)
 FIXABLE_MODEL_ISSUES = frozenset({ISSUE_MODEL_MISMATCH, ISSUE_IDENTITY_MISMATCH})
 
 
@@ -169,6 +177,25 @@ def model_issue_open(*, hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return any(_is_open(hass=hass, entry=entry, key=key) for key in MODEL_ISSUES)
 
 
+def sync_locked_control(
+    *, hass: HomeAssistant, entry: ConfigEntry, locked: bool
+) -> None:
+    if not locked:
+        _clear(hass=hass, entry=entry, key=ISSUE_CONTROL_LOCKED)
+        return
+    _raise(
+        hass=hass,
+        entry=entry,
+        issue=Issue(
+            key=ISSUE_CONTROL_LOCKED,
+            severity=ir.IssueSeverity.WARNING,
+            fixable=False,
+            placeholders=dict(LINK_PLACEHOLDERS),
+            data={},
+        ),
+    )
+
+
 def open_refusals(*, hass: HomeAssistant, entry: ConfigEntry) -> frozenset[str]:
     issue = ir.async_get(hass).async_get_issue(
         DOMAIN, issue_id(entry_id=entry.entry_id, key=ISSUE_REGISTERS_REFUSED)
@@ -269,9 +296,7 @@ async def sync_lapse_issues(
 
 def open_issue_keys(*, hass: HomeAssistant, entry: ConfigEntry) -> list[str]:
     keys = [
-        key
-        for key in (*MODEL_ISSUES, ISSUE_REGISTERS_REFUSED, ISSUE_ENDPOINT_UNREACHABLE)
-        if _is_open(hass=hass, entry=entry, key=key)
+        key for key in INSTALLATION_ISSUES if _is_open(hass=hass, entry=entry, key=key)
     ]
     registry = ir.async_get(hass)
     keys.extend(
@@ -290,5 +315,5 @@ def remove_issues(*, hass: HomeAssistant, entry: ConfigEntry) -> None:
         ir.async_delete_issue(
             hass, DOMAIN, equipment_issue_id(entry_id=entry.entry_id, equipment=item)
         )
-    for key in (*MODEL_ISSUES, ISSUE_REGISTERS_REFUSED, ISSUE_ENDPOINT_UNREACHABLE):
+    for key in INSTALLATION_ISSUES:
         ir.async_delete_issue(hass, DOMAIN, issue_id(entry_id=entry.entry_id, key=key))

@@ -10,7 +10,7 @@ Sidan Felkort förklarar felkortet, som listar de aktiva felen för varje del av
 
 - Felen grupperas efter växelriktare, batteri och elbilsladdare, och varje aktivt fel visar hur länge sedan felet började. Batteripackens fel och varningar finns i batterigruppen.
 - Ett okänt fel säger att du ska leta i [diagnostiknedladdningen](../troubleshooting.md#ladda-ner-diagnostik) efter registret och biten.
-- En knapp Rensa fel sitter under växelriktarens aktiva fel. Knappen skickar kommandot Rensa aktuellt fel. Medan styrning inte är tillåten för systemet är knappen inaktiverad och ett lås länkar till integrationens inställningar. Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
+- En knapp Rensa fel sitter under växelriktarens aktiva fel. Knappen skickar kommandot Rensa aktuellt fel. Medan styrning inte är tillåten för systemet är knappen inaktiverad och ett lås länkar till integrationens inställningar. När låset finns eftersom växelriktaren inte stöds säger låset det och länkar i stället till [felsökning](../troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst). Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
 - Med Visa grupper utan fel på, vilket är standard, visas en grupp utan aktivt fel som fri, som i skärmbilden. Med alternativet av visar kortet bara grupperna med ett aktivt fel.
 
 Ett system utan batteri eller elbilsladdare har inga fel att visa för den utrustning som saknas, så kortet ritar inte utrustningens grupp.

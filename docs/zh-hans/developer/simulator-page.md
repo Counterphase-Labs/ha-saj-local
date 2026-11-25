@@ -6,7 +6,7 @@
 
 该页面涵盖内容的完整列表见功能列表中的以下几节：[控制页面](../../../mock/docs/features.md#control-page)、[状态与预设](../../../mock/docs/features.md#state-and-presets)、[寄存器检查器与流量日志](../../../mock/docs/features.md#register-inspector-and-traffic-log)、[链路故障](../../../mock/docs/features.md#link-faults)。
 
-每个模拟器都在 `http://localhost:<panel port>/` 提供一个网页：`make up` 启动的 HS3 为 `5080`，H2 为 `5081`（`SAJ_MOCK_PANEL_HOST_PORT` 和 `SAJ_MOCK_H2_PANEL_HOST_PORT` 可更改这两个端口）。在容器内部，页面监听 `server.panel_port`，默认为 8080。页面没有身份验证：模拟器是开发工具。
+每个模拟器都在 `http://localhost:<panel port>/` 提供一个网页：`make up` 启动的 HS3 为 `5080`，H2 为 `5081`，设备类型不受支持的 HS3 为 `5083`（`SAJ_MOCK_PANEL_HOST_PORT`、`SAJ_MOCK_H2_PANEL_HOST_PORT` 和 `SAJ_MOCK_UNSUPPORTED_PANEL_HOST_PORT` 可更改这些端口）。在容器内部，页面监听 `server.panel_port`，默认为 8080。页面没有身份验证：模拟器是开发工具。
 
 该页面的存在是为了让开发人员看到被模拟的系统正在做什么，并在不编辑场景、不重启的情况下让系统进入某种情形。页面根据设备的描述构建每个控件，因此页面只列出已安装的设备。
 页面每 3 秒轮询一次状态，因此从 Home Assistant 做出的更改会显示出来，打开 Registers 和 Traffic 视图时，这两个视图还会每秒刷新一次。获得焦点的控件不会被覆盖。两个客户端可以同时更改内容：以最后一次写入为准，与真实设备一样。每次更改都会显示一条简短的确认，每次拒绝都会显示原因。

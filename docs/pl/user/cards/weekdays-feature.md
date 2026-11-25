@@ -27,7 +27,7 @@ ID encji w przykładzie nie ma prefiksu. Jeśli ustawisz [prefiks](../entities-a
 - Siedem nazwanych przycisków dni zaczyna się od Twojego pierwszego dnia tygodnia, który pochodzi z ustawień Home Assistanta lub z Twojego języka.
 - SAJ Local wysyła zmianę 1,5 sekundy po ostatnim naciśnięciu, więc możesz wybrać kilka dni w jednej zmianie.
 - Falownik przechowuje dni jako jedną liczbę, która nie przesuwa się razem z Twoim pierwszym dniem tygodnia. Poniedziałek to najniższy bit, a niedziela najwyższy na każdym modelu, więc od poniedziałku do piątku to 31, jak na zrzucie ekranu, a poniedziałek, środa i piątek to 21.
-- Przyciski są wyłączone, gdy [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie) jest wyłączone dla systemu.
+- Przyciski są wyłączone, gdy [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie) jest wyłączone dla systemu, albo gdy elementy sterowania są zablokowane, ponieważ falownik nie jest obsługiwany. Wiersz pod przyciskami podaje przyczynę.
 
 [Karty harmonogramu](schedule-cards.md) używają przycisków w edytorze przedziału.
 

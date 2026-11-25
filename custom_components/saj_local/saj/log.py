@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+PRODUCT_CODE_KEY = "product_code"
+WORD_BYTES = 2
 SERIAL_MASK = "xxxxx"
 SERIAL_VISIBLE_CHARACTERS = 3
 LOG_CALLER_STACKLEVEL = 2
@@ -13,6 +18,11 @@ def mask_serial(*, serial: str) -> str:
     if len(serial) <= SERIAL_VISIBLE_CHARACTERS:
         return SERIAL_MASK
     return SERIAL_MASK + serial[-SERIAL_VISIBLE_CHARACTERS:]
+
+
+def mask_product_code(*, words: Sequence[int]) -> str:
+    raw = b"".join(word.to_bytes(WORD_BYTES, "big") for word in words)
+    return mask_serial(serial=raw.rstrip(b"\x00").decode("ascii", errors="replace"))
 
 
 def system_label(*, title: str, serial: str | None) -> str:

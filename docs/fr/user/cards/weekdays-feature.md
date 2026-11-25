@@ -27,7 +27,7 @@ L'ID d'entité de l'exemple n'a pas de préfixe. Si vous définissez un [préfix
 - Sept boutons de jour nommés commencent par votre premier jour de la semaine, qui vient des paramètres de Home Assistant ou de votre langue.
 - SAJ Local envoie le changement 1,5 seconde après le dernier appui, pour que vous puissiez choisir plusieurs jours en un seul changement.
 - L'onduleur stocke les jours sous la forme d'un seul nombre qui ne suit pas votre premier jour de la semaine. Le lundi est le bit le plus bas et le dimanche le plus haut sur chaque modèle, donc du lundi au vendredi vaut 31, comme sur la capture d'écran, et lundi, mercredi et vendredi vaut 21.
-- Les boutons sont désactivés tant qu'[Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle) est désactivé pour le système.
+- Les boutons sont désactivés tant qu'[Autoriser le contrôle](../changing-settings.md#autoriser-le-contrôle) est désactivé pour le système, ou tant que les commandes sont verrouillées parce que l'onduleur n'est pas pris en charge. Une ligne sous les boutons donne la raison.
 
 Les [cartes de programme](schedule-cards.md) utilisent les boutons dans l'éditeur de plage.
 

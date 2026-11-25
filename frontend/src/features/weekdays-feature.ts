@@ -6,6 +6,7 @@ import {
     ControlTracker,
     controlLock,
     setNumberRequest,
+    type ControlLock,
 } from "../system/control";
 import {
     isUnavailable,
@@ -80,6 +81,7 @@ export class SajWeekdaysFeature extends SystemElement {
         if (entity === undefined) {
             return html``;
         }
+        const lock = controlLock(entities);
         return html`<div
             @click=${(event: Event) => {
                 event.stopPropagation();
@@ -90,9 +92,8 @@ export class SajWeekdaysFeature extends SystemElement {
                 .label=${entityLabel({ hass, entity })}
                 .labelHidden=${true}
                 .value=${numericValue(entity) ?? 0}
-                .disabled=${
-                    controlLock(entities).locked || isUnavailable(entity)
-                }
+                .disabled=${lock.locked || isUnavailable(entity)}
+                .lockReason=${this.lockReasonText(lock)}
                 .busy=${this.tracker.isBusy(entityId)}
                 .error=${this.tracker.errorOf(entityId) ?? ""}
                 @saj-commit=${(event: CustomEvent<number>) => {
@@ -103,6 +104,15 @@ export class SajWeekdaysFeature extends SystemElement {
                 }}
             ></saj-weekday-buttons>
         </div>`;
+    }
+
+    private lockReasonText(lock: ControlLock): string {
+        if (!lock.locked) {
+            return "";
+        }
+        return this.text(
+            lock.modelUnverified ? "locked_model_unverified" : "locked_message",
+        );
     }
 }
 

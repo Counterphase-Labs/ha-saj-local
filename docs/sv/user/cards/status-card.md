@@ -12,7 +12,7 @@ Sidan Statuskort förklarar statuskortet, som sammanfattar ett system på ett st
 - Batteriets laddningsnivå, växelriktarens och batteriets temperaturer och fristående läge.
 - Med Visa dagens energi på, vilket är standard, visar kortet dagens energi för sol, last, nätimport, nätexport, batteriladdning och batteriurladdning.
 - Antalet delar av utrustningen med ett aktivt fel, eller att det inte finns några fel. Se [enhetsfel](../faults-and-repairs.md#enhetsfel).
-- Om styrning är tillåten för systemet. Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
+- Om styrning är tillåten för systemet. När styrningarna är låsta eftersom växelriktaren inte stöds säger kortet Växelriktaren stöds inte i stället för Styrning av. Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
 
 ## Skillnader mellan modellerna
 

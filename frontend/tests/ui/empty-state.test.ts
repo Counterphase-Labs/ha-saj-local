@@ -5,7 +5,7 @@ import {
     stylesModule,
 } from "../fakes/modules";
 
-import { fireNavigate } from "../../src/actions";
+import { fireNavigate, fireOpenUrl } from "../../src/actions";
 import "../../src/ui/empty-state";
 import { createFakeHass } from "../fakes/hass";
 import { inShadow, mount, shadowButton } from "./mount";
@@ -20,6 +20,7 @@ type EmptyState = HTMLElementTagNameMap["saj-empty-state"];
 afterEach(() => {
     document.body.replaceChildren();
     vi.mocked(fireNavigate).mockClear();
+    vi.mocked(fireOpenUrl).mockClear();
 });
 
 describe("saj-empty-state", () => {
@@ -76,5 +77,26 @@ describe("saj-empty-state", () => {
             host: state,
             path: "/settings",
         });
+    });
+
+    it("explains an unsupported inverter and links to troubleshooting instead of settings", async () => {
+        const state = await mount<EmptyState>("saj-empty-state", {
+            hass: createFakeHass(),
+            locked: true,
+            modelUnverified: true,
+            deviceId: "abc",
+        });
+
+        expect(inShadow(state, ".title").textContent).toContain(
+            "locked_model_unverified",
+        );
+        expect(state.shadowRoot?.querySelectorAll("button")).toHaveLength(1);
+        shadowButton(state).click();
+
+        expect(fireOpenUrl).toHaveBeenCalledWith({
+            host: state,
+            url: "troubleshooting_url",
+        });
+        expect(fireNavigate).not.toHaveBeenCalled();
     });
 });

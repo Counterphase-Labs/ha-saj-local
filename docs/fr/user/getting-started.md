@@ -18,13 +18,13 @@ La page Prise en main ajoute votre système SAJ à Home Assistant et indique ce 
 | Port | Le port Modbus TCP. La valeur par défaut est 502. |
 | ID d'unité | L'ID d'unité Modbus, de 1 à 247. La valeur par défaut est 1. |
 | Secondes entre les mises à jour | La fréquence de lecture de chaque entité activée. La valeur par défaut est 60 et la plus basse est 10. Voir l'[interrogation](polling.md). |
-| Modèle | Laissez sur Automatique. SAJ Local reconnaît le HS3 et le H2 monophasé d'après le type d'appareil que l'onduleur signale. |
+| Modèle | Laissez sur Automatique. SAJ Local reconnaît le HS3 triphasé, le HS3 monophasé et le H2 monophasé d'après le type d'appareil que l'onduleur signale. |
 | Préfixe | Facultatif. Laissez vide pour le premier système. Voir [entités et préfixe](entities-and-prefix.md#le-préfixe). |
 | Autoriser le contrôle | Désactivé par défaut, donc rien ne peut modifier un réglage. Voir [modifier les réglages](changing-settings.md). |
 
 SAJ Local se connecte à l'onduleur, lit l'identité de l'onduleur et six mesures essentielles (mode de fonctionnement, état de charge de la batterie, puissance de la maison, puissance solaire, puissance de la batterie et puissance du réseau) et crée le système. Un registre qu'un appareil n'a pas n'arrête pas la configuration. Le système a pour titre SAJ suivi du numéro de série de l'onduleur.
 
-Quand la configuration échoue, le formulaire indique ce qui s'est mal passé : pas de connexion, pas de réponse à temps, une lecture refusée, des données non valides, un appareil non reconnu ou un modèle qui ne correspond pas à l'onduleur. Rien n'est enregistré tant que la vérification n'a pas réussi.
+Quand la configuration échoue, le formulaire indique ce qui s'est mal passé : pas de connexion, pas de réponse à temps, une lecture refusée, des données non valides, un onduleur non pris en charge ou un modèle qui ne correspond pas à l'onduleur. Rien n'est enregistré tant que la vérification n'a pas réussi.
 
 ## Ce que vous obtenez
 
@@ -39,13 +39,16 @@ Ajoutez de nouveau SAJ Local depuis Appareils et services. SAJ Local refuse un p
 
 ## Quand l'onduleur n'est pas reconnu
 
-Quand l'onduleur signale un type d'appareil que SAJ Local ne reconnaît pas, Automatique échoue avec une erreur qui vous demande de choisir le modèle à la main. Choisissez HS3 ou H2 dans le champ Modèle.
+Quand l'onduleur signale un type d'appareil que SAJ Local ne reconnaît pas, l'onduleur n'est pas pris en charge. Automatique échoue avec une erreur qui le dit, donne l'étape suivante et renvoie vers la [page de dépannage](troubleshooting.md#autoriser-le-contrôle-est-activé-mais-le-contrôle-est-verrouillé). Pour lire l'onduleur sans contrôle, choisissez HS3 ou H2 dans le champ Modèle.
 
 ![Le champ Modèle ouvert, avec Automatique, HS3 et H2](../../images/fr/getting-started-manual-model.png)
 
 - Un choix qui contredit un onduleur reconnu est refusé. Choisissez le modèle que l'erreur nomme, ou Automatique.
 - Pour un onduleur non reconnu, SAJ Local lit les registres obligatoires et vous demande de confirmer le modèle. Les registres doivent d'abord répondre.
+- La confirmation dit que les commandes d'un onduleur non pris en charge apparaissent quand vous activez Autoriser le contrôle, mais restent verrouillées.
 - L'appareil affiche alors le modèle comme non vérifié. Les mesures peuvent être erronées, car SAJ Local ne peut pas les comparer au type d'appareil, et toute tentative de modifier un réglage est refusée.
+- Si vous choisissez HS3 à la main pour un type d'appareil que le HS3 reconnaît, le modèle est vérifié.
+- Indiquez le type d'appareil et l'étiquette de l'onduleur sur le [suivi des problèmes](https://github.com/Counterphase-Labs/ha-saj-local/issues), pour que la prise en charge puisse être ajoutée.
 
 ## Modifier un système ensuite
 
@@ -53,5 +56,5 @@ Ouvrez Configurer, l'engrenage sur la ligne du système dans la page de l'intég
 
 ## Pas encore pris en charge
 
-- Les produits autres que le HS3 et le H2 monophasé. Voir les [équipements pris en charge](supported-equipment.md).
+- Les produits autres que le HS3 (triphasé ou monophasé) et le H2 monophasé. Voir les [équipements pris en charge](supported-equipment.md).
 - La recherche de l'onduleur sur le réseau. Vous saisissez l'adresse de l'onduleur.

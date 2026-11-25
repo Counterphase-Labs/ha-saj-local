@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Trzy ustawienia wybierają, jaki falownik gra symulator:
+
+- **Scenariusz `hs3-one-phase.yaml`** gra jednofazowy HS3 o mocy 5 kW z typem urządzenia `0x1410`, jak prawdziwy HS3-5K-S2. Ma jedną fazę, dwa ciągi paneli i baterię, aby deweloper mógł sprawdzić automatyczne wykrywanie i encje jednofazowego HS3.
+- **Scenariusz `hs3-unsupported.yaml`** gra trójfazowy HS3 o mocy 12 kW z typem urządzenia `0xF0F0`, którego SAJ Local nie rozpoznaje. SAJ Local odczytuje dane symulatora, ale sterowanie pozostaje zablokowane. Usługa Compose `mock-unsupported` uruchamia scenariusz na porcie hosta 5023 dla Modbus i na porcie hosta 5083 dla strony symulatora.
+- **Ustawienie scenariusza `device.device_type`** ustawia typ urządzenia zgłaszany przez symulowany sterownik. Bez tego ustawienia obowiązuje typ urządzenia modelu. Ustaw typ urządzenia, którego SAJ Local nie rozpoznaje, potem wybierz model ręcznie i włącz Zezwól na sterowanie, aby sprawdzić zablokowane elementy sterowania, zgłoszenie naprawy i komunikat, że falownik nie jest obsługiwany.
+
 Błędny klucz lub niemożliwa kombinacja zatrzymuje symulator przy starcie i nazywa klucz. Symulator zapisuje wiersz na wyjściu błędów i kończy działanie:
 
 ```text

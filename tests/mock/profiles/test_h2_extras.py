@@ -34,6 +34,14 @@ def test_the_machine_mirrors_report_the_scenario_not_a_constant():
     assert fields[0x366C].initial == scenario.device.model.device_type
 
 
+def test_the_machine_mirror_reports_the_device_type_the_scenario_sets():
+    scenario = make_scenario(model="h2", device={"device_type": 0x1999})
+
+    fields = by_address(fields=h2_extras.settings_fields(scenario=scenario))
+
+    assert fields[0x366C].initial == 0x1999
+
+
 def test_the_lead_acid_capacity_keeps_its_default_with_a_lithium_battery_fitted():
     fields = by_name(fields=settings(battery={"modules": 3, "module_capacity_ah": 100}))
 

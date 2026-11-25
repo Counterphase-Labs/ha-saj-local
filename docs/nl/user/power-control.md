@@ -4,7 +4,7 @@
 
 De pagina Vermogensregeling legt uit hoe u de batterij, het aansluitpunt op het net of de omvormer op een ingesteld vermogen houdt, met de hand of met een Home Assistant-schema. De volledige lijst staat in de sectie [Vermogensregeling](../../../custom_components/saj_local/docs/features.md#power-control) van de functielijst van de integratie. De schakelaars en doelen staan in de [entiteiten die de integratie toevoegt](entities/added-by-the-integration.md) in het entiteitenoverzicht.
 
-Vermogensregeling werkt op elk model dat een functie aanbiedt op dezelfde manier. Vermogensregeling doet niets zolang [Bediening toestaan](changing-settings.md#bediening-toestaan) uit staat of het model niet is geverifieerd.
+Vermogensregeling werkt op elk model dat een functie aanbiedt op dezelfde manier. Vermogensregeling doet niets zolang [Bediening toestaan](changing-settings.md#bediening-toestaan) uit staat of het model niet is geverifieerd. Bij een niet-ondersteunde omvormer verschijnen de schakelaars en doelen maar blijven ze vergrendeld, zie [probleemoplossing](troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld).
 
 | Functie | Wat de functie op het ingestelde vermogen houdt | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Een blok van de schemahelper kan de extra gegevens `power` bevatten, in hele wat
 
 - Elke functie volgt één schema, en een schemahelper stuurt één functie van een systeem aan.
 - Het schema volgt een hernoeming van de helper. Een helper die niet in het entiteitenregister staat, wordt geweigerd, dus kies een helper die u in de interface hebt aangemaakt.
-- SAJ Local weigert een schema zolang Bediening toestaan uit staat.
+- SAJ Local weigert een schema zolang Bediening toegestaan uit staat. Dat geldt ook voor een niet-ondersteunde omvormer met Bediening toestaan aan, omdat een schema op een vergrendeld systeem nooit loopt. De melding noemt de reden.
 - Wijzig of verwijder een schema vanaf de integratiepagina. Het systeem wordt daarbij herladen.
 
 ### Wat een schema doet

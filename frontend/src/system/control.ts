@@ -10,14 +10,23 @@ import {
 export const CONTROL_ALLOWED_KEY = "control_allowed";
 export const WEEKDAY_COMMIT_DELAY_MILLISECONDS = 1500;
 
+export const MODEL_UNVERIFIED_REASON = "model_unverified";
+
 export interface ControlLock {
     locked: boolean;
+    modelUnverified: boolean;
     entity: SystemEntity | null;
 }
 
 export const controlLock = (entities: SystemEntities): ControlLock => {
     const entity = entities.get(CONTROL_ALLOWED_KEY) ?? null;
-    return { locked: entity?.state.state === "off", entity };
+    const locked = entity?.state.state === "off";
+    const reason = entity?.state.attributes.reason;
+    return {
+        locked,
+        modelUnverified: locked && reason === MODEL_UNVERIFIED_REASON,
+        entity,
+    };
 };
 
 export interface ServiceRequest {

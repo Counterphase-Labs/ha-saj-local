@@ -21,7 +21,7 @@ La página Tarjeta de controles explica la tarjeta de controles, que reúne los 
 
 ## Cuando no se permite el control
 
-Mientras [Permitir control](../changing-settings.md#permitir-control) está desactivado para el sistema, todos los controles están deshabilitados. Un candado sobre los controles enlaza con los ajustes de la integración, donde activas Permitir control.
+Mientras [Permitir control](../changing-settings.md#permitir-control) está desactivado para el sistema, todos los controles están deshabilitados. Un candado sobre los controles enlaza con los ajustes de la integración, donde activas Permitir control. Cuando los controles están bloqueados porque el inversor no es compatible, el candado lo dice y enlaza en su lugar con la [solución de problemas](../troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado), porque los ajustes no resuelven este bloqueo.
 
 ![La tarjeta de controles con un candado que dice que el control está desactivado para el sistema, y controles deshabilitados](../../../images/es/cards-controls-card-locked.png)
 

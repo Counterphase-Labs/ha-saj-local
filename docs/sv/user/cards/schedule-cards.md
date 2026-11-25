@@ -13,7 +13,7 @@ Sidan Schemakort förklarar de tre schemakorten. Varje kort visar och redigerar 
 - En tidslucka som är av är en kontur i tidsluckans färg, utan fyllning. Fältet för en tidslucka som är på döljer den del av en kontur som fältet korsar. Där två eller fler tidsluckor som är på överlappar en dag ritar tidslinjen överlappningen som ränder i de överlappande tidsluckornas färger. En tidslucka som är av skapar ingen överlappning. Tryck på en överlappning för att öppna den överlappande tidsluckan med lägst nummer.
 - En öppen tidslucka har ett redigeringsverktyg för start, slut, effekt, dagar och tidsluckans andra inställningar.
 - En tidslucka visas bara när varje entitet i tidsluckan är aktiverad, och kortet räknar de tidsluckor som kortet utelämnar. Att slå på [Tillåt styrning](../changing-settings.md#styrningsuppsättningen) aktiverar tidsluckornas entiteter.
-- Medan styrning inte är tillåten för systemet är varje styrning på kortet inaktiverad och ett lås länkar till integrationens inställningar. Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
+- Medan styrning inte är tillåten för systemet är varje styrning på kortet inaktiverad och ett lås länkar till integrationens inställningar. När låset finns eftersom växelriktaren inte stöds säger låset det och länkar i stället till [felsökning](../troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst). Se [Tillåt styrning](../changing-settings.md#tillåt-styrning).
 
 En tidsluckas dagknappar är knapparna i [funktionen veckodagar för brickkort](weekdays-feature.md).
 

@@ -12,7 +12,7 @@ Strona Karta stanu wyjaśnia kartę stanu, która podsumowuje system w jednym mi
 - Stan naładowania baterii, temperatury falownika i baterii oraz tryb poza siecią.
 - Przy włączonym Pokaż dzisiejszą energię, co jest domyślne, karta pokazuje dzisiejszą energię ze słońca, zużytą przez odbiory, pobraną z sieci, oddaną do sieci, ładowania baterii i rozładowania baterii.
 - Liczbę elementów wyposażenia z aktywną usterką albo informację, że nie ma usterek. Zobacz [usterki urządzeń](../faults-and-repairs.md#usterki-urządzeń).
-- Informację, czy sterowanie jest dozwolone dla systemu. Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
+- Informację, czy sterowanie jest dozwolone dla systemu. Gdy elementy sterowania są zablokowane, ponieważ falownik nie jest obsługiwany, karta mówi Falownik nieobsługiwany zamiast Sterowanie wyłączone. Zobacz [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie).
 
 ## Różnice między modelami
 

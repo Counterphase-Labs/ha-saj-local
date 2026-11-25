@@ -4,7 +4,7 @@
 
 Sidan Effektstyrning förklarar hur du håller batteriet, nätanslutningspunkten eller växelriktaren vid en inställd effekt, för hand eller med ett Home Assistant-schema. Den fullständiga listan finns i avsnittet [Effektstyrning](../../../custom_components/saj_local/docs/features.md#power-control) i integrationens funktionslista. Brytarna och målen finns bland [entiteterna som integrationen lägger till](entities/added-by-the-integration.md) i entitetsreferensen.
 
-Effektstyrning fungerar på ett sätt på varje modell som erbjuder en funktion. Effektstyrning gör ingenting medan [Tillåt styrning](changing-settings.md#tillåt-styrning) är av eller modellen är overifierad.
+Effektstyrning fungerar på ett sätt på varje modell som erbjuder en funktion. Effektstyrning gör ingenting medan [Tillåt styrning](changing-settings.md#tillåt-styrning) är av eller modellen är overifierad. På en växelriktare som inte stöds visas brytarna och målen men förblir låsta, se [felsökning](troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst).
 
 | Funktion | Vad funktionen håller vid den inställda effekten | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Ett block i schemahjälparen kan bära tilläggsdatat `power`, i hela watt med t
 
 - Varje funktion följer ett schema, och en schemahjälpare styr en funktion i ett system.
 - Schemat följer ett namnbyte av hjälparen. En hjälpare som saknas i entitetsregistret nekas, så välj en hjälpare som du skapat i gränssnittet.
-- SAJ Local nekar ett schema medan Tillåt styrning är av.
+- SAJ Local nekar ett schema medan Styrning tillåten är av. Det gäller även en växelriktare som inte stöds med Tillåt styrning på, eftersom ett schema på ett låst system aldrig körs. Meddelandet anger orsaken.
 - Ändra eller ta bort ett schema från integrationssidan. Systemet läses in igen när du gör det.
 
 ### Vad ett schema gör

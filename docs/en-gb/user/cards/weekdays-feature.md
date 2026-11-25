@@ -27,7 +27,7 @@ The entity ID in the example has no prefix. If you set a [prefix](../entities-an
 - Seven named day buttons start on your first day of the week, which comes from the Home Assistant settings or your language.
 - SAJ Local sends the change 1.5 seconds after the last press, so you can pick several days in one change.
 - The inverter stores the days as one number that does not move with your first day of the week. Monday is the lowest bit and Sunday the highest on every model, so Monday to Friday is 31, as in the screenshot, and Monday, Wednesday and Friday is 21.
-- The buttons are disabled while [Allow control](../changing-settings.md#allow-control) is off for the system.
+- The buttons are disabled while [Allow control](../changing-settings.md#allow-control) is off for the system, or while the controls are locked because the inverter is not supported. A line under the buttons gives the reason.
 
 The [schedule cards](schedule-cards.md) use the buttons in the slot editor.
 

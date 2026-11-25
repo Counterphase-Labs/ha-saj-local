@@ -198,6 +198,9 @@ export class SajLocalStatusCard extends SystemCard<StatusCardConfig> {
             return [];
         }
         const allowed = isOn(entity);
+        const offKey = context.lock.modelUnverified
+            ? "changes_model_unverified"
+            : "changes_off";
         return [
             this.valueRow({
                 context,
@@ -207,7 +210,7 @@ export class SajLocalStatusCard extends SystemCard<StatusCardConfig> {
                 tone: allowed ? "success" : "warning",
                 value: isUnavailable(entity)
                     ? this.text("unavailable")
-                    : this.text(allowed ? "changes_allowed" : "changes_off"),
+                    : this.text(allowed ? "changes_allowed" : offKey),
             }),
         ];
     }

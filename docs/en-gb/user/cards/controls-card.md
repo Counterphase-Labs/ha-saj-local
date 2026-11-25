@@ -21,7 +21,7 @@ The Controls card page explains the controls card, which gathers the settings of
 
 ## When control is not allowed
 
-While [Allow control](../changing-settings.md#allow-control) is off for the system, every control is disabled. A lock above the controls links to the settings of the integration, where you switch Allow control on.
+While [Allow control](../changing-settings.md#allow-control) is off for the system, every control is disabled. A lock above the controls links to the settings of the integration, where you switch Allow control on. When the controls are locked because the inverter is not supported, the lock says so and links to [troubleshooting](../troubleshooting.md#allow-control-is-on-but-control-is-locked) instead, because the settings do not solve this lock.
 
 ![The controls card with a lock that says control is off for the system, and disabled controls](../../../images/en-gb/cards-controls-card-locked.png)
 

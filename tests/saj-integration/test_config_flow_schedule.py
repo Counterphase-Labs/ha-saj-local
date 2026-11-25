@@ -5,7 +5,11 @@ import pytest
 import voluptuous as vol
 
 from custom_components.saj_local import config_flow
-from custom_components.saj_local.const import PowerSchedule, power_schedules
+from custom_components.saj_local.const import (
+    LINK_PLACEHOLDERS,
+    PowerSchedule,
+    power_schedules,
+)
 from custom_components.saj_local.saj.models import PowerFunction
 
 ENTRY_ID = "entry-a"
@@ -75,7 +79,12 @@ def _polling_group():
 
 
 def _flow(
-    monkeypatch, *, subentries=(), allow=True, editing=None, functions=(BATTERY, GRID)
+    monkeypatch,
+    *,
+    subentries=(),
+    allow=True,
+    editing=None,
+    functions=(BATTERY, GRID),
 ):
     entry = SimpleNamespace(
         entry_id=ENTRY_ID,
@@ -105,6 +114,11 @@ def _flow(
         config_flow, "er", SimpleNamespace(async_get=lambda hass: hass.registry)
     )
     monkeypatch.setattr(config_flow, "_stored_fit", lambda **_: STORED_FIT)
+    monkeypatch.setattr(
+        config_flow,
+        "_stored_resolution",
+        lambda **_: SimpleNamespace(detected=True),
+    )
     monkeypatch.setattr(
         config_flow,
         "power_functions",
@@ -238,6 +252,57 @@ async def test_a_schedule_is_refused_while_allow_control_is_off(monkeypatch):
 
     assert form["errors"] == {"base": "control_not_allowed"}
     assert flow.created == []
+
+
+@pytest.mark.parametrize(
+    ("allow", "verified", "error"),
+    [
+        (True, False, "model_unverified"),
+        (False, False, "control_not_allowed"),
+        (False, True, "control_not_allowed"),
+    ],
+)
+async def test_a_schedule_is_refused_while_control_is_not_allowed_and_says_why(
+    monkeypatch, allow, verified, error
+):
+    flow, _ = _flow(monkeypatch, allow=allow)
+    monkeypatch.setattr(
+        config_flow,
+        "_stored_resolution",
+        lambda **_: SimpleNamespace(detected=verified),
+    )
+
+    form = await flow.async_step_user(_input())
+
+    assert form["errors"] == {"base": error}
+    assert form["description_placeholders"] == LINK_PLACEHOLDERS
+    assert flow.created == []
+
+
+@pytest.mark.parametrize(
+    ("model", "device_type", "verified"),
+    [
+        ("hs3", 0x1410, True),
+        ("automatic", 0x1410, True),
+        ("hs3", 0x7777, False),
+    ],
+)
+def test_a_stored_system_is_verified_when_its_device_type_belongs_to_its_model(
+    model, device_type, verified
+):
+    entry = SimpleNamespace(data={"model": model, "device_type": device_type})
+
+    assert config_flow._stored_resolution(entry=entry).detected is verified
+
+
+async def test_a_schedule_is_accepted_while_control_is_allowed_on_a_verified_model(
+    monkeypatch,
+):
+    flow, _ = _flow(monkeypatch, allow=True)
+
+    await flow.async_step_user(_input())
+
+    assert len(flow.created) == 1
 
 
 async def test_a_refused_form_is_shown_again_with_what_was_submitted(monkeypatch):

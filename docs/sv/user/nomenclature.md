@@ -9,7 +9,7 @@ De termer som SAJ Local, instrumentpanelens kort och dokumentationen använder, 
 | Term | Betydelse |
 | --- | --- |
 | Växelriktare | SAJ-enheten som omvandlar likström från solcellerna och batteriet till växelström för hemmet och nätet. |
-| HS3 | SAJ HS3, en hybridväxelriktare med tre faser. |
+| HS3 | SAJ HS3, en hybridväxelriktare med tre faser eller, för HS3-5K-S2, med en fas. |
 | H2 | SAJ H2, en hybridväxelriktare med en fas. |
 | Modell | Växelriktartypen som SAJ Local använder för att välja registerlista: Automatisk, HS3 eller H2. |
 | Automatisk | Modellvalet som känner igen modellen från den enhetstyp som växelriktaren rapporterar. |

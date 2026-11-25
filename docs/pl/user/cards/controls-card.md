@@ -21,7 +21,7 @@ Strona Karta sterowania wyjaśnia kartę sterowania, która zbiera ustawienia sy
 
 ## Gdy sterowanie nie jest dozwolone
 
-Gdy [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie) jest wyłączone dla systemu, każdy element sterowania jest wyłączony. Kłódka nad elementami sterowania prowadzi do ustawień integracji, gdzie włączasz Zezwól na sterowanie.
+Gdy [Zezwól na sterowanie](../changing-settings.md#zezwól-na-sterowanie) jest wyłączone dla systemu, każdy element sterowania jest wyłączony. Kłódka nad elementami sterowania prowadzi do ustawień integracji, gdzie włączasz Zezwól na sterowanie. Gdy elementy sterowania są zablokowane, ponieważ falownik nie jest obsługiwany, kłódka to mówi i prowadzi zamiast tego do [rozwiązywania problemów](../troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane), ponieważ ustawienia nie rozwiązują tej blokady.
 
 ![Karta sterowania z kłódką, która mówi, że sterowanie jest wyłączone dla systemu, i wyłączonymi elementami sterowania](../../../images/pl/cards-controls-card-locked.png)
 

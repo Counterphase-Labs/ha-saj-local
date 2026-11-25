@@ -37,7 +37,7 @@ Elementen hittar ett systems entiteter via entitetsregistret, och inte via entit
 - **Ett tomt kort säger varför.** Ett kort där ingen av kortets entiteter är aktiverad anger vilken sorts entitet du ska aktivera, med en länk till systemets enhetssida.
 - **Ett system som inte svarar.** Ett kort säger det och tonar ned värdena.
 - **Tryck på ett värde.** Ett tryck på ett värde öppnar entitetens detaljer i Home Assistant.
-- **Låsta styrningar.** Medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet är varje styrning inaktiverad och ett lås länkar till integrationens inställningar. Att slå på Tillåt styrning aktiverar också de entiteter som korten behöver, se [styrningsuppsättningen](../changing-settings.md#styrningsuppsättningen).
+- **Låsta styrningar.** Medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet är varje styrning inaktiverad och ett lås länkar till integrationens inställningar. När styrningarna är låsta eftersom växelriktaren inte stöds säger låset det och länkar i stället till [felsökning](../troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst). Att slå på Tillåt styrning aktiverar också de entiteter som korten behöver, se [styrningsuppsättningen](../changing-settings.md#styrningsuppsättningen).
 - **En ändring per beslut.** Ett reglage ändrar växelriktaren när du släpper reglaget. Ett nummerfält eller ett tidsfält ändrar växelriktaren vid Enter eller när du lämnar fältet. En lista eller en brytare ändrar växelriktaren vid ändring. Styrningen visar sedan det värde som växelriktaren håller, och en nekad ändring visas under styrningen med integrationens ord.
 
 ## Tema och språk

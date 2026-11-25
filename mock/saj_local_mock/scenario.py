@@ -17,7 +17,7 @@ from .link import (
     check_combination,
     link_values,
 )
-from .models import MAX_PV_STRINGS, MODELS, ModelSpec
+from .models import MODELS, ModelSpec
 from .simulation.environment import (
     LOAD_BASE,
     LOAD_PEAK,
@@ -78,6 +78,7 @@ class DeviceConfig:
     model: ModelSpec
     rated_power_w: int
     serial_number: str
+    device_type: int
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -269,7 +270,9 @@ def _parse_device(*, root: Section) -> DeviceConfig:
     section = root.section(name="device")
     model_name = section.required_text(name="model")
     if model_name not in MODELS:
-        raise ScenarioError(key="device.model", reason="must be one of hs3, h2")
+        raise ScenarioError(
+            key="device.model", reason=f"must be one of {', '.join(MODELS)}"
+        )
     model = MODELS[model_name]
     rated = section.integer(
         name="rated_power_w", default=model.default_rated_power_w, minimum=1
@@ -281,8 +284,19 @@ def _parse_device(*, root: Section) -> DeviceConfig:
             reason=f"{model.name} exists in {allowed}",
         )
     serial = section.text(name="serial_number", default=model.default_serial_number)
+    device_type = section.integer(
+        name="device_type",
+        default=model.device_type,
+        minimum=0,
+        maximum=WORD_MAXIMUM,
+    )
     section.finish()
-    return DeviceConfig(model=model, rated_power_w=rated, serial_number=serial)
+    return DeviceConfig(
+        model=model,
+        rated_power_w=rated,
+        serial_number=serial,
+        device_type=device_type,
+    )
 
 
 def _parse_server(*, root: Section) -> ServerConfig:
@@ -331,10 +345,10 @@ def _parse_pv_strings(
         {"peak_power_w": rated // DEFAULT_STRING_SHARE_DIVISOR}
     ] * DEFAULT_PV_STRINGS
     entries = site.items(name="pv_strings", default=default)
-    if len(entries) > MAX_PV_STRINGS:
+    if len(entries) > model.max_pv_strings:
         raise ScenarioError(
             key="site.pv_strings",
-            reason=f"{model.name} supports at most {MAX_PV_STRINGS} strings",
+            reason=f"{model.name} supports at most {model.max_pv_strings} strings",
         )
     peaks = []
     for index, entry in enumerate(entries):
@@ -663,6 +677,7 @@ def _dump_sections(*, scenario: Scenario) -> dict[str, Any]:
             "model": scenario.device.model.name,
             "rated_power_w": scenario.device.rated_power_w,
             "serial_number": scenario.device.serial_number,
+            "device_type": scenario.device.device_type,
         },
         "server": {
             "port": server.port,

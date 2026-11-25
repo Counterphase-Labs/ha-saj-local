@@ -18,13 +18,13 @@ Sidan Kom igång lägger till ditt SAJ-system i Home Assistant och berättar vad
 | Port | Modbus TCP-porten. Standard är 502. |
 | Enhets-ID | Modbus-enhets-ID:t, från 1 till 247. Standard är 1. |
 | Sekunder mellan uppdateringar | Hur ofta varje aktiverad entitet läses av. Standard är 60 och lägsta värde är 10. Se [avfrågning](polling.md). |
-| Modell | Låt stå på Automatisk. SAJ Local känner igen HS3 och H2 med en fas från den enhetstyp som växelriktaren rapporterar. |
+| Modell | Låt stå på Automatisk. SAJ Local känner igen HS3 med tre faser, HS3 med en fas och H2 med en fas från den enhetstyp som växelriktaren rapporterar. |
 | Prefix | Valfritt. Lämna tomt för det första systemet. Se [entiteter och prefixet](entities-and-prefix.md#prefixet). |
 | Tillåt styrning | Av som standard, så att inget kan ändra en inställning. Se [ändra inställningar](changing-settings.md). |
 
 SAJ Local ansluter till växelriktaren, läser växelriktarens identitet och sex centrala avläsningar (driftläge, batteriets laddningsnivå, lasteffekt, solcellseffekt, batterieffekt och nätets effekt) och skapar systemet. Ett register som en enhet saknar stoppar inte installationen. Systemet får titeln SAJ följt av växelriktarens serienummer.
 
-När installationen misslyckas anger formuläret vad som gick fel: ingen anslutning, inget svar i tid, en nekad avläsning, ogiltiga data, en enhet som inte känns igen eller en modell som inte stämmer med växelriktaren. Ingenting sparas förrän kontrollen lyckas.
+När installationen misslyckas anger formuläret vad som gick fel: ingen anslutning, inget svar i tid, en nekad avläsning, ogiltiga data, en växelriktare som inte stöds eller en modell som inte stämmer med växelriktaren. Ingenting sparas förrän kontrollen lyckas.
 
 ## Vad du får
 
@@ -39,13 +39,16 @@ Lägg till SAJ Local igen från Enheter och tjänster. SAJ Local nekar en slutpu
 
 ## När växelriktaren inte känns igen
 
-När växelriktaren rapporterar en enhetstyp som SAJ Local inte känner igen misslyckas Automatisk med ett fel som ber dig välja modell för hand. Välj HS3 eller H2 i fältet Modell.
+När växelriktaren rapporterar en enhetstyp som SAJ Local inte känner igen stöds växelriktaren inte. Automatisk misslyckas med ett fel som säger det, anger nästa steg och länkar till [felsökningssidan](troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst). För att läsa växelriktaren utan styrning, välj HS3 eller H2 i fältet Modell.
 
 ![Fältet Modell öppet, med Automatisk, HS3 och H2](../../images/sv/getting-started-manual-model.png)
 
 - Ett val som motsäger en igenkänd växelriktare nekas. Välj den modell som felet anger, eller Automatisk.
 - För en växelriktare som inte känns igen läser SAJ Local de nödvändiga registren och ber dig bekräfta modellen. Registren måste svara först.
+- Bekräftelsen säger att styrningarna hos en växelriktare som inte stöds visas när du slår på Tillåt styrning, men förblir låsta.
 - Enheten visar sedan modellen som overifierad. Avläsningarna kan vara felaktiga, eftersom SAJ Local inte kan kontrollera avläsningarna mot enhetstypen, och varje försök att ändra en inställning nekas.
+- Om du väljer HS3 för hand för en enhetstyp som HS3 känner igen är modellen verifierad.
+- Ange enhetstypen och växelriktarens typskylt i [ärendehanteraren](https://github.com/Counterphase-Labs/ha-saj-local/issues), så att stöd kan läggas till.
 
 ## Ändra ett system senare
 
@@ -53,5 +56,5 @@ När växelriktaren rapporterar en enhetstyp som SAJ Local inte känner igen mis
 
 ## Stöds inte ännu
 
-- Andra produkter än HS3 och H2 med en fas. Se [utrustning som stöds](supported-equipment.md).
+- Andra produkter än HS3 (med tre faser eller en fas) och H2 med en fas. Se [utrustning som stöds](supported-equipment.md).
 - Att hitta växelriktaren i nätverket. Du anger växelriktarens adress.

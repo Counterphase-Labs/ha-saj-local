@@ -4,7 +4,7 @@
 
 Die Seite Leistungssteuerung erklärt, wie du die Batterie, den Netzanschlusspunkt oder den Wechselrichter auf einer festen Leistung hältst, von Hand oder mit einem Zeitplan von Home Assistant. Die vollständige Liste steht im Abschnitt [Leistungssteuerung](../../../custom_components/saj_local/docs/features.md#power-control) der Funktionsliste der Integration. Die Schalter und Ziele stehen in den [von der Integration hinzugefügten Entitäten](entities/added-by-the-integration.md) der Entitätsreferenz.
 
-Die Leistungssteuerung funktioniert auf jedem Modell, das eine Funktion anbietet, auf dieselbe Weise. Die Leistungssteuerung tut nichts, solange [Steuerung zulassen](changing-settings.md#steuerung-zulassen) aus ist oder das Modell ungeprüft ist.
+Die Leistungssteuerung funktioniert auf jedem Modell, das eine Funktion anbietet, auf dieselbe Weise. Die Leistungssteuerung tut nichts, solange [Steuerung zulassen](changing-settings.md#steuerung-zulassen) aus ist oder das Modell ungeprüft ist. Bei einem nicht unterstützten Wechselrichter erscheinen die Schalter und Zielwerte, bleiben aber gesperrt, siehe [Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt).
 
 | Funktion | Was die Funktion auf der festen Leistung hält | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Ein Block des Zeitplan-Helfers kann die Zusatzdaten `power` tragen, in ganzen Wa
 
 - Jede Funktion folgt einem Zeitplan, und ein Zeitplan-Helfer steuert eine Funktion eines Systems.
 - Der Zeitplan folgt einer Umbenennung des Helfers. Ein Helfer, der nicht in der Entitätsregistrierung steht, wird abgelehnt, wähle also einen Helfer, den du in der Oberfläche erstellt hast.
-- SAJ Local lehnt einen Zeitplan ab, solange Steuerung zulassen aus ist.
+- SAJ Local lehnt einen Zeitplan ab, solange Steuerung zugelassen aus ist. Das gilt auch für einen nicht unterstützten Wechselrichter mit Steuerung zulassen an, weil ein Zeitplan auf einem gesperrten System nie läuft. Die Meldung nennt den Grund.
 - Ändere oder entferne einen Zeitplan auf der Integrationsseite. Das System wird dabei neu geladen.
 
 ### Was ein Zeitplan tut

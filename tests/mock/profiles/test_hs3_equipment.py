@@ -16,7 +16,7 @@ def stubbed_helpers(monkeypatch):
 
 
 def test_average_registers_read_the_five_minute_mean_of_their_quantity():
-    fields = by_address(fields=eq.average_fields())
+    fields = by_address(fields=eq.average_fields(phases=3))
 
     assert fields[0x513E].source == "avg_grid_w"
     assert fields[0x5140].source == "avg_grid_r_w"
@@ -24,6 +24,21 @@ def test_average_registers_read_the_five_minute_mean_of_their_quantity():
     assert fields[0x5197].encoding is Encoding.U32
     assert fields[0x5196].encoding is Encoding.U16
     assert fields[0x51A5].source == ZERO
+
+
+@pytest.mark.parametrize(
+    ("phases", "sources"),
+    [
+        (3, ["avg_grid_r_w", "avg_grid_s_w", "avg_grid_t_w"]),
+        (1, ["avg_grid_r_w", ZERO, ZERO]),
+    ],
+)
+def test_average_registers_of_a_phase_the_model_lacks_read_zero(phases, sources):
+    fields = by_name(fields=eq.average_fields(phases=phases))
+
+    assert [
+        fields[f"five_minute_average_grid_{name}_power"].source for name in "rst"
+    ] == sources
 
 
 def test_the_ethernet_block_has_a_three_word_mac_and_writable_addresses():

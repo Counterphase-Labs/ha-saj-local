@@ -12,7 +12,7 @@ Die Seite Status-Karte erklärt die Status-Karte, die ein System an einer Stelle
 - Den Batterie-Ladezustand, die Temperaturen von Wechselrichter und Batterie und den netzunabhängigen Modus.
 - Bei eingeschaltetem Energie von heute anzeigen, was der Standard ist, zeigt die Karte die heutige Energie aus Solar, Last, Netzbezug, Einspeisung, Batterieladung und Batterieentladung.
 - Die Anzahl der Ausstattungsteile mit einem aktiven Fehler oder dass es keine Fehler gibt. Siehe [Gerätefehler](../faults-and-repairs.md#gerätefehler).
-- Ob die Steuerung für das System zugelassen ist. Siehe [Steuerung zulassen](../changing-settings.md#steuerung-zulassen).
+- Ob die Steuerung für das System zugelassen ist. Wenn die Steuerung gesperrt ist, weil der Wechselrichter nicht unterstützt wird, zeigt die Karte Wechselrichter nicht unterstützt statt Steuerung aus. Siehe [Steuerung zulassen](../changing-settings.md#steuerung-zulassen).
 
 ## Unterschiede zwischen den Modellen
 

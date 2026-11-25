@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "Optional. Adds a prefix to this installation's entity IDs, for example sensor.saj_house_pv_power instead of sensor.saj_pv_power. Use it when you have more than one SAJ system. Lowercase letters and digits only, no underscores, up to 32 characters, and no two installations can share one.",
-          "allow_control": "Off by default. When on, entity changes, buttons and automations can change the inverter's settings. Settings that commission the inverter (meter, RS485, battery protocol, network, EV charger link) stay read-only. You are asked to confirm when you switch this on."
+          "allow_control": "Off by default. When on, entity changes, buttons and automations can change the inverter's settings. Settings that commission the inverter (meter, RS485, battery protocol, network, EV charger link) stay read-only. You are asked to confirm when you switch this on. On an inverter that SAJ Local does not support, the controls appear but stay locked, because SAJ Local does not write to an inverter it does not support."
         }
       },
       "confirm_model": {
         "title": "Confirm model",
-        "description": "The device reports type {device_type}, which is not recognised as {model}, so it could not be verified as that model. Its required registers answered, but readings may be wrong if it is a different model. Use {model} anyway?"
+        "description": "The device reports type {device_type}, which is not recognised as {model}, so it could not be verified as that model. Its required registers answered, but readings may be wrong if it is a different model. Its controls appear when you switch on Allow control, but stay locked, because SAJ Local does not write to an inverter it does not support. Use {model} anyway?"
       },
       "confirm_control": {
         "title": "Confirm that control is allowed",
-        "description": "With control allowed, entity changes and automations will change the settings of your inverter. A wrong setting can stop the inverter, change how it uses the battery or the grid, or cost you money.\n\nEnabling EMS functions disables the inverter's reverse-current protection.\n\nWhen Home Assistant stops or this installation is reloaded, it tries to switch off the functions you switched on from Home Assistant. This is a best effort, not a guarantee. If the inverter cannot be reached or Home Assistant stops abruptly, they can stay on. The inverter's own EMS timeout may then end them, but it has not proved reliable.\n\nAllowing control also enables up to {count} control entities of this system, such as schedule slots and battery limits, so they can be shown and changed on dashboards. Reading them raises the load from {before} to up to {after} of {budget} requests per minute. The entities appear about 30 seconds after saving. Wait until they appear before changing anything: the system reloads once more when they appear, and the reload switches off any power control function switched on before then.\n\nAllow control?",
+        "description": "With control allowed, entity changes and automations will change the settings of your inverter. A wrong setting can stop the inverter, change how it uses the battery or the grid, or cost you money.\n\nEnabling EMS functions disables the inverter's reverse-current protection.\n\nWhen Home Assistant stops or this installation is reloaded, it tries to switch off the functions you switched on from Home Assistant. This is a best effort, not a guarantee. If the inverter cannot be reached or Home Assistant stops abruptly, they can stay on. The inverter's own EMS timeout may then end them, but it has not proved reliable.\n\nAllowing control also enables up to {count} control entities of this system, such as schedule slots and battery limits, so they can be shown and changed on dashboards. Reading them raises the load from {before} to up to {after} of {budget} requests per minute. The entities appear about 30 seconds after saving. Wait until they appear before changing anything: the system reloads once more when they appear, and the reload switches off any power control function switched on before then.\n\nOn an inverter that SAJ Local does not support, the controls appear but stay locked, because SAJ Local does not write to an inverter it does not support.\n\nAllow control?",
         "data": {
           "ems_heartbeat": "EMS heartbeat (seconds)"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "Enter a host name or IP address.",
       "invalid_unit_id": "Enter a whole-number unit ID from 1 to 247.",
       "cannot_connect": "Could not connect or read the inverter. Check the endpoint and try again.",
-      "unsupported_device": "The device reports type {device_type}, which is not recognised automatically. Choose its model manually.",
+      "unsupported_device": "The device reports type {device_type}, so the inverter is not supported and was not recognised automatically. Choose its model manually to read it without control, or see what to do next: {documentation_url}/en-gb/user/troubleshooting.md",
       "invalid_device_data": "The inverter returned invalid identity or telemetry data.",
       "timeout": "The inverter did not respond in time. Check the endpoint and try again.",
       "read_rejected": "The inverter rejected a required register read. Check that this is a supported SAJ device and model.",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "Optional. Adds a prefix to this installation's entity IDs, for example sensor.saj_house_pv_power instead of sensor.saj_pv_power. Use it when you have more than one SAJ system. Lowercase letters and digits only, no underscores, up to 32 characters, and no two installations can share one. Changing it renames this installation's entities after you confirm.",
-          "allow_control": "Off by default. When on, entity changes, buttons and automations can change the inverter's settings. Settings that commission the inverter (meter, RS485, battery protocol, network, EV charger link) stay read-only. You are asked to confirm when you switch this on.",
+          "allow_control": "Off by default. When on, entity changes, buttons and automations can change the inverter's settings. Settings that commission the inverter (meter, RS485, battery protocol, network, EV charger link) stay read-only. You are asked to confirm when you switch this on. On an inverter that SAJ Local does not support, the controls appear but stay locked, because SAJ Local does not write to an inverter it does not support.",
           "ems_heartbeat": "How often the targets of the EMS functions you switch on from Home Assistant, and the EMS limits, are read to keep them alive, from 30 to 3600 seconds. The inverter's EMS timeout must be longer than this. Shown only for models with EMS."
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "Confirm model",
-        "description": "The device reports type {device_type}, which is not recognised as {model}, so it could not be verified as that model. Its required registers answered, but readings may be wrong if it is a different model. Use {model} anyway?"
+        "description": "The device reports type {device_type}, which is not recognised as {model}, so it could not be verified as that model. Its required registers answered, but readings may be wrong if it is a different model. Its controls appear when you switch on Allow control, but stay locked, because SAJ Local does not write to an inverter it does not support. Use {model} anyway?"
       },
       "confirm_prefix": {
         "title": "Confirm entity ID change",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "Confirm that control is allowed",
-        "description": "With control allowed, entity changes and automations will change the settings of your inverter. A wrong setting can stop the inverter, change how it uses the battery or the grid, or cost you money.\n\nEnabling EMS functions disables the inverter's reverse-current protection.\n\nWhen Home Assistant stops or this installation is reloaded, it tries to switch off the functions you switched on from Home Assistant. This is a best effort, not a guarantee. If the inverter cannot be reached or Home Assistant stops abruptly, they can stay on. The inverter's own EMS timeout may then end them, but it has not proved reliable.\n\nAllowing control also enables {count} control entities of this system, such as schedule slots and battery limits, so they can be shown and changed on dashboards. Reading them raises the load from {before} to {after} of {budget} requests per minute. The entities appear about 30 seconds after saving. Wait until they appear before changing anything: the system reloads once more when they appear, and the reload switches off any power control function switched on before then.\n\nAllow control?"
+        "description": "With control allowed, entity changes and automations will change the settings of your inverter. A wrong setting can stop the inverter, change how it uses the battery or the grid, or cost you money.\n\nEnabling EMS functions disables the inverter's reverse-current protection.\n\nWhen Home Assistant stops or this installation is reloaded, it tries to switch off the functions you switched on from Home Assistant. This is a best effort, not a guarantee. If the inverter cannot be reached or Home Assistant stops abruptly, they can stay on. The inverter's own EMS timeout may then end them, but it has not proved reliable.\n\nAllowing control also enables {count} control entities of this system, such as schedule slots and battery limits, so they can be shown and changed on dashboards. Reading them raises the load from {before} to {after} of {budget} requests per minute. The entities appear about 30 seconds after saving. Wait until they appear before changing anything: the system reloads once more when they appear, and the reload switches off any power control function switched on before then.\n\nOn an inverter that SAJ Local does not support, the controls appear but stay locked, because SAJ Local does not write to an inverter it does not support.\n\nAllow control?"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "Enter a valid port and unit ID.",
       "invalid_scan_interval": "Enter a whole-number polling interval of at least 10 seconds.",
       "cannot_connect": "Could not connect or read the inverter. Check the endpoint and try again.",
-      "unsupported_device": "The device reports type {device_type}, which is not recognised automatically. Choose its model manually.",
+      "unsupported_device": "The device reports type {device_type}, so the inverter is not supported and was not recognised automatically. Choose its model manually to read it without control, or see what to do next: {documentation_url}/en-gb/user/troubleshooting.md",
       "invalid_device_data": "The inverter returned invalid identity or telemetry data.",
       "timeout": "The inverter did not respond in time. Check the endpoint and try again.",
       "read_rejected": "The inverter rejected a required register read. Check that this is a supported SAJ device and model.",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "Allow control is off, so a schedule could not do anything. Switch on Allow control in Configure first.",
+        "model_unverified": "The inverter is not supported, so its controls are locked and a schedule could not do anything. See what to do next: {documentation_url}/en-gb/user/troubleshooting.md",
         "function_already_scheduled": "This function already follows a schedule in this system.",
         "schedule_in_use": "This schedule helper is already used by another power control schedule of this system.",
         "schedule_not_registered": "This schedule helper has no entry in the entity registry, so the power control schedule could not follow a rename of the helper. Choose a schedule helper created in the interface."
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} reaches an unrecognised device",
-      "description": "The device at the address of {installation} reports type {device_type}, which is not a recognised model. It was not loaded. A model can be chosen in Configure, where it is used unverified."
+      "description": "The device at the address of {installation} reports type {device_type}, so the inverter is not supported. It was not loaded. Choose a model in Configure to use the inverter unverified: its readings appear, but SAJ Local never writes to it. See [what to do next]({documentation_url}/en-gb/user/troubleshooting.md)."
+    },
+    "control_locked": {
+      "title": "{installation} has locked controls",
+      "description": "Allow control is on for {installation}, but the inverter is not supported, so its controls are locked and SAJ Local never writes to it. Read [what to do next]({documentation_url}/en-gb/user/troubleshooting.md) and tell us about the inverter on the [issue tracker]({issue_tracker_url}). This repair goes away when Allow control is off or the inverter is supported."
     },
     "registers_refused": {
       "title": "{installation} has readings the inverter refuses",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "The connected device reports type {device_type}, which is not recognised. Choose its model in Configure."
+      "message": "The connected device reports type {device_type}, so the inverter is not supported. Choose its model in Configure to read it without control, or see what to do next: {documentation_url}/en-gb/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "The inverter returned invalid identity or telemetry data."
@@ -3219,7 +3224,7 @@
       "message": "Control is not enabled for this installation, so the inverter was not changed. To allow changes, open Settings, Devices & services, SAJ Local, Configure and switch on Allow control."
     },
     "model_unverified": {
-      "message": "The model of this inverter could not be verified, so its settings cannot be changed. The inverter was not changed."
+      "message": "This inverter is not supported, so SAJ Local does not write to it and its settings cannot be changed. The inverter was not changed. See what to do next: {documentation_url}/en-gb/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} is a commissioning setting and cannot be changed from Home Assistant. The inverter was not changed."

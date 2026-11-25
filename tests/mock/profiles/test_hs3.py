@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from saj_local_mock.exceptions import ExceptionCode
+from saj_local_mock.models import MODELS
 from saj_local_mock.profiles import hs3
 from saj_local_mock.registers import Field
 from tests.mock.builders import arguments_of, block_at, by_address, make_scenario
@@ -58,8 +59,16 @@ def calls(monkeypatch):
     return recorded
 
 
-def build(*, calls, **changes):
-    return hs3.build_blocks(scenario=make_scenario(model="hs3", **changes))
+def build(*, calls, model="hs3", **changes):
+    return hs3.build_blocks(scenario=make_scenario(model=model, **changes))
+
+
+def test_the_one_phase_model_asks_for_one_phase_of_realtime_and_meter_fields(calls):
+    build(calls=calls, model="hs3-one-phase")
+
+    assert arguments_of(calls=calls, name="realtime_energy_fields")["phases"] == 1
+    assert arguments_of(calls=calls, name="meter_fields")["phases"] == 1
+    assert arguments_of(calls=calls, name="average_fields") == {"phases": 1}
 
 
 def test_every_builder_fills_the_block_of_its_address_range(calls):
@@ -108,7 +117,7 @@ def test_the_common_builders_are_asked_for_the_hs3_layout(calls):
 
     assert arguments_of(calls=calls, name="information_fields") == {
         "scenario": scenario,
-        "spec": hs3.SPEC,
+        "spec": scenario.device.model,
     }
     assert arguments_of(calls=calls, name="realtime_energy_fields") == {
         "scenario": scenario,
@@ -195,5 +204,17 @@ def test_the_mirrors_report_the_device_type_and_the_scenario_rating(calls):
         ).fields
     )
 
-    assert fields[0x366C].initial == hs3.SPEC.device_type
+    assert fields[0x366C].initial == MODELS["hs3"].device_type
     assert fields[0x366D].initial == 10000
+
+
+@pytest.mark.parametrize("model", ["hs3", "hs3-one-phase"])
+def test_the_mirror_reports_the_device_type_the_scenario_sets(calls, model):
+    fields = by_address(
+        fields=block_at(
+            blocks=build(calls=calls, model=model, device={"device_type": 0x1999}),
+            address=0x366C,
+        ).fields
+    )
+
+    assert fields[0x366C].initial == 0x1999

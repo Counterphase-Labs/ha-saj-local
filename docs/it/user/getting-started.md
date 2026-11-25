@@ -18,13 +18,13 @@ La pagina Inizia aggiunge il tuo sistema SAJ a Home Assistant e spiega che cosa 
 | Porta | La porta Modbus TCP. Il valore predefinito è 502. |
 | ID unità | L'ID unità Modbus, da 1 a 247. Il valore predefinito è 1. |
 | Secondi tra gli aggiornamenti | Ogni quanto viene letta ogni entità abilitata. Il valore predefinito è 60 e il minimo è 10. Vedi il [polling](polling.md). |
-| Modello | Lascia su Automatico. SAJ Local riconosce l'HS3 e l'H2 monofase dal tipo di dispositivo comunicato dall'inverter. |
+| Modello | Lascia su Automatico. SAJ Local riconosce l'HS3 trifase, l'HS3 monofase e l'H2 monofase dal tipo di dispositivo comunicato dall'inverter. |
 | Prefisso | Facoltativo. Lascia vuoto per il primo sistema. Vedi [entità e prefisso](entities-and-prefix.md#il-prefisso). |
 | Consenti controllo | Disattivato per impostazione predefinita, quindi nulla può cambiare un'impostazione. Vedi [modifica delle impostazioni](changing-settings.md). |
 
 SAJ Local si connette all'inverter, legge l'identità dell'inverter e sei letture principali (modalità di funzionamento, stato di carica della batteria, potenza della casa, potenza solare, potenza della batteria e potenza della rete) e crea il sistema. Un registro che manca a un'unità non interrompe la configurazione. Il sistema ha come titolo SAJ seguito dal numero di serie dell'inverter.
 
-Quando la configurazione non riesce, il modulo indica che cosa è andato storto: nessuna connessione, nessuna risposta in tempo, una lettura rifiutata, dati non validi, un dispositivo non riconosciuto o un modello che non corrisponde all'inverter. Non viene salvato nulla finché il controllo non viene superato.
+Quando la configurazione non riesce, il modulo indica che cosa è andato storto: nessuna connessione, nessuna risposta in tempo, una lettura rifiutata, dati non validi, un inverter non supportato o un modello che non corrisponde all'inverter. Non viene salvato nulla finché il controllo non viene superato.
 
 ## Che cosa ottieni
 
@@ -39,13 +39,16 @@ Aggiungi di nuovo SAJ Local da Dispositivi e servizi. SAJ Local rifiuta un endpo
 
 ## Quando l'inverter non viene riconosciuto
 
-Quando l'inverter comunica un tipo di dispositivo che SAJ Local non riconosce, Automatico fallisce con un errore che ti chiede di scegliere il modello a mano. Scegli HS3 o H2 nel campo Modello.
+Quando l'inverter comunica un tipo di dispositivo che SAJ Local non riconosce, l'inverter non è supportato. Automatico fallisce con un errore che lo dice, indica il passo successivo e rimanda alla [pagina di risoluzione dei problemi](troubleshooting.md#consenti-controllo-è-attivo-ma-il-controllo-è-bloccato). Per leggere l'inverter senza controllo, scegli HS3 o H2 nel campo Modello.
 
 ![Il campo Modello aperto, con Automatico, HS3 e H2](../../images/it/getting-started-manual-model.png)
 
 - Una scelta che contraddice un inverter riconosciuto viene rifiutata. Scegli il modello indicato dall'errore, oppure Automatico.
 - Per un inverter non riconosciuto, SAJ Local legge i registri richiesti e ti chiede di confermare il modello. I registri devono prima rispondere.
+- La conferma dice che i controlli di un inverter non supportato compaiono quando attivi Consenti controllo, ma restano bloccati.
 - Il dispositivo mostra poi il modello come non verificato. Le letture possono essere errate, perché SAJ Local non può confrontarle con il tipo di dispositivo, e ogni tentativo di cambiare un'impostazione viene rifiutato.
+- Se scegli HS3 a mano per un tipo di dispositivo che l'HS3 riconosce, il modello è verificato.
+- Indica il tipo di dispositivo e l'etichetta dell'inverter sul [tracker delle segnalazioni](https://github.com/Counterphase-Labs/ha-saj-local/issues), così che il supporto possa essere aggiunto.
 
 ## Modificare un sistema in seguito
 
@@ -53,5 +56,5 @@ Apri Configura, l'ingranaggio sulla riga del sistema nella pagina dell'integrazi
 
 ## Non ancora supportato
 
-- Prodotti diversi dall'HS3 e dall'H2 monofase. Vedi le [apparecchiature supportate](supported-equipment.md).
+- Prodotti diversi dall'HS3 (trifase o monofase) e dall'H2 monofase. Vedi le [apparecchiature supportate](supported-equipment.md).
 - Il rilevamento dell'inverter sulla rete. Inserisci tu l'indirizzo dell'inverter.

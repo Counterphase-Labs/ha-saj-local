@@ -13,7 +13,7 @@ De pagina Schemakaarten legt de drie schemakaarten uit. Elke kaart toont en bewe
 - Een tijdvak dat uit staat is een omtrek in de kleur van het tijdvak, zonder vulling. De balk van een tijdvak dat aan staat verbergt het deel van een omtrek dat de balk kruist. Waar twee of meer tijdvakken die aan staan op een dag overlappen, tekent de tijdlijn de overlap als strepen in de kleuren van de overlappende tijdvakken. Een tijdvak dat uit staat maakt geen overlap. Tik op een overlap om het overlappende tijdvak met het laagste nummer te openen.
 - Een geopend tijdvak heeft een editor voor het begin, het einde, het vermogen, de dagen en de andere instellingen van het tijdvak.
 - Een tijdvak verschijnt alleen wanneer elke entiteit van het tijdvak is ingeschakeld, en de kaart telt de tijdvakken die de kaart weglaat. [Bediening toestaan](../changing-settings.md#de-bedieningsset) inschakelen schakelt de entiteiten van de tijdvakken in.
-- Zolang bediening niet is toegestaan voor het systeem, is elke bediening op de kaart uitgeschakeld en verwijst een slot naar de instellingen van de integratie. Zie [Bediening toestaan](../changing-settings.md#bediening-toestaan).
+- Zolang bediening niet is toegestaan voor het systeem, is elke bediening op de kaart uitgeschakeld en verwijst een slot naar de instellingen van de integratie. Wanneer het slot er is omdat de omvormer niet wordt ondersteund, zegt het slot dat en verwijst het in plaats daarvan naar [probleemoplossing](../troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld). Zie [Bediening toestaan](../changing-settings.md#bediening-toestaan).
 
 De dagknoppen van een tijdvak zijn de knoppen van de [weekdagen-tegelkaartfunctie](weekdays-feature.md).
 

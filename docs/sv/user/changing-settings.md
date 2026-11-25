@@ -19,10 +19,21 @@ Bekräftelsen varnar för att en felaktig inställning kan stoppa växelriktaren
 - Att aktivera EMS-funktioner stänger av växelriktarens skydd mot omvänd ström.
 - När Home Assistant stoppas, eller systemet läses in igen, försöker SAJ Local stänga av de funktioner som du slagit på från Home Assistant. Avstängningen görs efter bästa förmåga och är ingen garanti.
 - Att tillåta styrning aktiverar styrentiteter, och att läsa entiteterna höjer förfrågningsbelastningen. Dialogen visar antalet entiteter och belastningen före och efter.
+- På en växelriktare som SAJ Local inte stöder visas styrningarna men förblir låsta, eftersom SAJ Local inte skriver till en växelriktare som SAJ Local inte stöder.
 
 Endast HS3: bekräftelsen vid installationen frågar också efter EMS-hjärtslaget. I Konfigurera är hjärtslaget ett fält i huvudformuläret. Se [EMS](#ems).
 
 Att slå av Tillåt styrning kräver ingen bekräftelse. Varje system har en binär sensor Styrning tillåten, i kategorin diagnostik, som är på medan systemet tar emot ändringar. [Instrumentpanelskorten](cards/README.md) läser sensorn och låser styrningarna medan sensorn är av. Sensorn är skrivskyddad, eftersom en brytare på en instrumentpanel skulle slå på skrivning utan varningen.
+
+Sensorns attribut `reason` säger varför styrningarna är låsta:
+
+| Värde | Betydelse |
+| --- | --- |
+| `allowed` | Systemet tar emot ändringar. |
+| `control_off` | Tillåt styrning är av. Slå på Tillåt styrning i Konfigurera. |
+| `model_unverified` | Tillåt styrning är på, men växelriktaren stöds inte. Att slå på Tillåt styrning låser inte upp styrningarna. Se [felsökning](troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst). |
+
+Medan orsaken är `model_unverified` är ett reparationsärende öppet, se [enhetsfel och reparationer](faults-and-repairs.md#reparationsärenden).
 
 ## Styrningsuppsättningen
 
@@ -35,7 +46,7 @@ De flesta tidsluckor och många inställningar skapas inaktiverade, så ett inst
 - brytarna och målen för effektstyrning, se [effektstyrning](power-control.md);
 - LED-läget, summern (endast H2) samt knapparna Synkronisera klockan och Rensa aktuellt fel.
 
-Avläsningar av batteripack och andra skrivskyddade entiteter ingår inte i uppsättningen.
+Avläsningar av batteripack och andra skrivskyddade entiteter ingår inte i uppsättningen. På en overifierad modell aktiverar Tillåt styrning uppsättningen på samma sätt, och varje styrning är låst.
 
 - **Entiteterna visas efter ungefär 30 sekunder.** Home Assistant läser in ett system igen 30 sekunder efter att en entitet i systemet aktiverats. Vänta tills entiteterna visas innan du ändrar något, eftersom omläsningen stänger av alla effektstyrningsfunktioner som du slagit på under tiden. En ny omläsning följer när en ny medlem i uppsättningen visas senare, till exempel tidsluckorna för elbilsladdare efter att en elbilsladdare identifierats.
 - **Att slå av Tillåt styrning** inaktiverar de entiteter som SAJ Local aktiverade, och ingen omläsning följer.
@@ -46,7 +57,7 @@ Avläsningar av batteripack och andra skrivskyddade entiteter ingår inte i upps
 SAJ Local kontrollerar en ändring innan SAJ Local skickar något. SAJ Local nekar ändringen, med ett separat meddelande för varje fall, när:
 
 - Tillåt styrning är av;
-- modellen är overifierad. Ett system med en modell som inte kunde verifieras skrivs aldrig till, se [kom igång](getting-started.md#när-växelriktaren-inte-känns-igen);
+- modellen är overifierad. Ett system med en modell som inte kunde verifieras skrivs aldrig till, se [kom igång](getting-started.md#när-växelriktaren-inte-känns-igen). Meddelandet säger att växelriktaren inte stöds, anger nästa steg och länkar till [felsökningssidan](troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst);
 - inställningen är en driftsättningsinställning;
 - värdet är ogiltigt;
 - växelriktaren inte går att nå;

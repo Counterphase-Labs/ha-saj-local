@@ -10,7 +10,7 @@ La página Tarjeta de fallos explica la tarjeta de fallos, que lista los fallos 
 
 - Los fallos se agrupan por inversor, batería y cargador de VE, y cada fallo activo muestra cuánto hace que empezó. Los fallos y las advertencias de los módulos de batería están en el grupo de la batería.
 - Un fallo no reconocido indica que se consulte la [descarga de diagnósticos](../troubleshooting.md#descargar-los-diagnósticos) para ver el registro y el bit.
-- Un botón Borrar fallo está bajo los fallos activos del inversor. El botón envía la orden Borrar fallo actual. Mientras el control no está permitido para el sistema, el botón está deshabilitado y un candado enlaza con los ajustes de la integración. Consulta [Permitir control](../changing-settings.md#permitir-control).
+- Un botón Borrar fallo está bajo los fallos activos del inversor. El botón envía la orden Borrar fallo actual. Mientras el control no está permitido para el sistema, el botón está deshabilitado y un candado enlaza con los ajustes de la integración. Cuando el candado está porque el inversor no es compatible, el candado lo dice y enlaza en su lugar con la [solución de problemas](../troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). Consulta [Permitir control](../changing-settings.md#permitir-control).
 - Con Mostrar grupos sin fallos activado, que es el valor por defecto, un grupo sin ningún fallo activo se muestra como despejado, como en la captura de pantalla. Con la opción desactivada, la tarjeta muestra solo los grupos con un fallo activo.
 
 Un sistema sin batería o sin cargador de VE no tiene fallos que mostrar para el equipo que falta, así que la tarjeta no dibuja el grupo de ese equipo.

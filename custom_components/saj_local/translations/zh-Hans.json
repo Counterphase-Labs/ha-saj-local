@@ -15,16 +15,16 @@
         },
         "data_description": {
           "prefix": "可选。为此安装的实体 ID 添加前缀，例如用 sensor.saj_house_pv_power 代替 sensor.saj_pv_power。有多个 SAJ 系统时使用。只能使用小写字母和数字，不能含下划线，最多 32 个字符，且两个安装不能使用同一个前缀。",
-          "allow_control": "默认关闭。开启后，实体更改、按钮和自动化可以更改逆变器的设置。用于调试逆变器的设置（电表、RS485、电池协议、网络、充电桩连接）仍为只读。开启时会要求你确认。"
+          "allow_control": "默认关闭。开启后，实体更改、按钮和自动化可以更改逆变器的设置。用于调试逆变器的设置（电表、RS485、电池协议、网络、充电桩连接）仍为只读。开启时会要求你确认。对于 SAJ Local 不支持的逆变器，控制项会出现但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。"
         }
       },
       "confirm_model": {
         "title": "确认型号",
-        "description": "设备上报的类型为 {device_type}，无法识别为 {model}，因此无法验证其为该型号。其必需的寄存器已应答，但如果它是其他型号，读数可能有误。仍然使用 {model} 吗？"
+        "description": "设备上报的类型为 {device_type}，无法识别为 {model}，因此无法验证其为该型号。其必需的寄存器已应答，但如果它是其他型号，读数可能有误。其控制项会在你开启“允许控制”后出现，但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。仍然使用 {model} 吗？"
       },
       "confirm_control": {
         "title": "确认允许控制",
-        "description": "允许控制后，实体更改和自动化会更改你的逆变器的设置。错误的设置可能使逆变器停机、改变逆变器使用电池或电网的方式，或使你蒙受损失。\n\n启用 EMS 功能会关闭逆变器的防逆流保护。\n\n当 Home Assistant 停止或此安装被重新加载时，会尝试关闭你从 Home Assistant 打开的功能。这只是尽力而为，并不保证成功。如果无法连接逆变器，或 Home Assistant 突然停止，这些功能可能保持开启。逆变器自身的 EMS 超时可能随后将其结束，但这一点尚未被证明可靠。\n\n允许控制还会启用此系统最多 {count} 个控制实体，例如计划时段和电池限制，以便在仪表盘上显示和更改。读取这些实体会使负载从 {before} 升至最多 {after}（预算为每分钟 {budget} 次请求）。这些实体在保存后约 30 秒出现。请等它们出现后再更改任何内容：它们出现时系统会再重新加载一次，该次重新加载会关闭此前已打开的所有功率控制功能。\n\n允许控制吗？",
+        "description": "允许控制后，实体更改和自动化会更改你的逆变器的设置。错误的设置可能使逆变器停机、改变逆变器使用电池或电网的方式，或使你蒙受损失。\n\n启用 EMS 功能会关闭逆变器的防逆流保护。\n\n当 Home Assistant 停止或此安装被重新加载时，会尝试关闭你从 Home Assistant 打开的功能。这只是尽力而为，并不保证成功。如果无法连接逆变器，或 Home Assistant 突然停止，这些功能可能保持开启。逆变器自身的 EMS 超时可能随后将其结束，但这一点尚未被证明可靠。\n\n允许控制还会启用此系统最多 {count} 个控制实体，例如计划时段和电池限制，以便在仪表盘上显示和更改。读取这些实体会使负载从 {before} 升至最多 {after}（预算为每分钟 {budget} 次请求）。这些实体在保存后约 30 秒出现。请等它们出现后再更改任何内容：它们出现时系统会再重新加载一次，该次重新加载会关闭此前已打开的所有功率控制功能。\n\n对于 SAJ Local 不支持的逆变器，控制项会出现但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。\n\n允许控制吗？",
         "data": {
           "ems_heartbeat": "EMS 心跳（秒）"
         },
@@ -38,7 +38,7 @@
       "invalid_host": "请输入主机名或 IP 地址。",
       "invalid_unit_id": "请输入 1 到 247 的整数单元 ID。",
       "cannot_connect": "无法连接或读取逆变器。请检查端点后重试。",
-      "unsupported_device": "设备上报的类型为 {device_type}，无法自动识别。请手动选择其型号。",
+      "unsupported_device": "设备上报的类型为 {device_type}，因此该逆变器不受支持，也无法自动识别。请手动选择其型号以只读方式使用（不含控制），或查看接下来该怎么做：{documentation_url}/zh-hans/user/troubleshooting.md",
       "invalid_device_data": "逆变器返回了无效的标识或遥测数据。",
       "timeout": "逆变器未在规定时间内响应。请检查端点后重试。",
       "read_rejected": "逆变器拒绝了一次必需的寄存器读取。请确认这是受支持的 SAJ 设备和型号。",
@@ -75,7 +75,7 @@
         },
         "data_description": {
           "prefix": "可选。为此安装的实体 ID 添加前缀，例如用 sensor.saj_house_pv_power 代替 sensor.saj_pv_power。有多个 SAJ 系统时使用。只能使用小写字母和数字，不能含下划线，最多 32 个字符，且两个安装不能使用同一个前缀。更改前缀后，经你确认，此安装的实体会被重命名。",
-          "allow_control": "默认关闭。开启后，实体更改、按钮和自动化可以更改逆变器的设置。用于调试逆变器的设置（电表、RS485、电池协议、网络、充电桩连接）仍为只读。开启时会要求你确认。",
+          "allow_control": "默认关闭。开启后，实体更改、按钮和自动化可以更改逆变器的设置。用于调试逆变器的设置（电表、RS485、电池协议、网络、充电桩连接）仍为只读。开启时会要求你确认。对于 SAJ Local 不支持的逆变器，控制项会出现但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。",
           "ems_heartbeat": "读取你从 Home Assistant 打开的 EMS 功能的目标以及 EMS 限制以保持其有效的间隔，范围为 30 到 3600 秒。逆变器的 EMS 超时必须长于此值。仅对带 EMS 的型号显示。"
         },
         "sections": {
@@ -105,7 +105,7 @@
       },
       "confirm_model": {
         "title": "确认型号",
-        "description": "设备上报的类型为 {device_type}，无法识别为 {model}，因此无法验证其为该型号。其必需的寄存器已应答，但如果它是其他型号，读数可能有误。仍然使用 {model} 吗？"
+        "description": "设备上报的类型为 {device_type}，无法识别为 {model}，因此无法验证其为该型号。其必需的寄存器已应答，但如果它是其他型号，读数可能有误。其控制项会在你开启“允许控制”后出现，但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。仍然使用 {model} 吗？"
       },
       "confirm_prefix": {
         "title": "确认更改实体 ID",
@@ -117,7 +117,7 @@
       },
       "confirm_control": {
         "title": "确认允许控制",
-        "description": "允许控制后，实体更改和自动化会更改你的逆变器的设置。错误的设置可能使逆变器停机、改变逆变器使用电池或电网的方式，或使你蒙受损失。\n\n启用 EMS 功能会关闭逆变器的防逆流保护。\n\n当 Home Assistant 停止或此安装被重新加载时，会尝试关闭你从 Home Assistant 打开的功能。这只是尽力而为，并不保证成功。如果无法连接逆变器，或 Home Assistant 突然停止，这些功能可能保持开启。逆变器自身的 EMS 超时可能随后将其结束，但这一点尚未被证明可靠。\n\n允许控制还会启用此系统的 {count} 个控制实体，例如计划时段和电池限制，以便在仪表盘上显示和更改。读取这些实体会使负载从 {before} 升至 {after}（预算为每分钟 {budget} 次请求）。这些实体在保存后约 30 秒出现。请等它们出现后再更改任何内容：它们出现时系统会再重新加载一次，该次重新加载会关闭此前已打开的所有功率控制功能。\n\n允许控制吗？"
+        "description": "允许控制后，实体更改和自动化会更改你的逆变器的设置。错误的设置可能使逆变器停机、改变逆变器使用电池或电网的方式，或使你蒙受损失。\n\n启用 EMS 功能会关闭逆变器的防逆流保护。\n\n当 Home Assistant 停止或此安装被重新加载时，会尝试关闭你从 Home Assistant 打开的功能。这只是尽力而为，并不保证成功。如果无法连接逆变器，或 Home Assistant 突然停止，这些功能可能保持开启。逆变器自身的 EMS 超时可能随后将其结束，但这一点尚未被证明可靠。\n\n允许控制还会启用此系统的 {count} 个控制实体，例如计划时段和电池限制，以便在仪表盘上显示和更改。读取这些实体会使负载从 {before} 升至 {after}（预算为每分钟 {budget} 次请求）。这些实体在保存后约 30 秒出现。请等它们出现后再更改任何内容：它们出现时系统会再重新加载一次，该次重新加载会关闭此前已打开的所有功率控制功能。\n\n对于 SAJ Local 不支持的逆变器，控制项会出现但保持锁定，因为 SAJ Local 不会向不受支持的逆变器写入。\n\n允许控制吗？"
       }
     },
     "error": {
@@ -128,7 +128,7 @@
       "invalid_endpoint": "请输入有效的端口和单元 ID。",
       "invalid_scan_interval": "请输入不小于 10 秒的整数轮询间隔。",
       "cannot_connect": "无法连接或读取逆变器。请检查端点后重试。",
-      "unsupported_device": "设备上报的类型为 {device_type}，无法自动识别。请手动选择其型号。",
+      "unsupported_device": "设备上报的类型为 {device_type}，因此该逆变器不受支持，也无法自动识别。请手动选择其型号以只读方式使用（不含控制），或查看接下来该怎么做：{documentation_url}/zh-hans/user/troubleshooting.md",
       "invalid_device_data": "逆变器返回了无效的标识或遥测数据。",
       "timeout": "逆变器未在规定时间内响应。请检查端点后重试。",
       "read_rejected": "逆变器拒绝了一次必需的寄存器读取。请确认这是受支持的 SAJ 设备和型号。",
@@ -242,6 +242,7 @@
       },
       "error": {
         "control_not_allowed": "“允许控制”已关闭，因此计划不会起任何作用。请先在“配置”中开启“允许控制”。",
+        "model_unverified": "该逆变器不受支持，因此其控制项已锁定，计划不会起任何作用。请查看接下来该怎么做：{documentation_url}/zh-hans/user/troubleshooting.md",
         "function_already_scheduled": "此功能在此系统中已遵循一个计划。",
         "schedule_in_use": "此计划表辅助元素已被此系统的另一个功率控制计划使用。",
         "schedule_not_registered": "此计划表辅助元素在实体注册表中没有条目，因此功率控制计划无法跟随该辅助元素的重命名。请选择在界面中创建的计划表辅助元素。"
@@ -3169,7 +3170,11 @@
     },
     "unsupported_device": {
       "title": "{installation} 连接到未识别的设备",
-      "description": "{installation} 地址上的设备上报类型为 {device_type}，不是已识别的型号，因此未加载。可以在“配置”中选择型号，此时该型号将作为未验证使用。"
+      "description": "{installation} 地址上的设备上报类型为 {device_type}，因此该逆变器不受支持，未加载。可在“配置”中选择型号，以未验证方式使用该逆变器：其读数会出现，但 SAJ Local 绝不会向其写入。请查看[接下来该怎么做]({documentation_url}/zh-hans/user/troubleshooting.md)。"
+    },
+    "control_locked": {
+      "title": "{installation} 的控制项已锁定",
+      "description": "{installation} 已开启“允许控制”，但该逆变器不受支持，因此其控制项已锁定，SAJ Local 绝不会向其写入。请阅读[接下来该怎么做]({documentation_url}/zh-hans/user/troubleshooting.md)，并在[问题跟踪器]({issue_tracker_url})上报告该逆变器。关闭“允许控制”或该逆变器受支持后，此修复项会自动消失。"
     },
     "registers_refused": {
       "title": "{installation} 有逆变器拒绝的读数",
@@ -3189,7 +3194,7 @@
   },
   "exceptions": {
     "unsupported_device": {
-      "message": "所连接的设备上报类型为 {device_type}，无法识别。请在“配置”中选择其型号。"
+      "message": "所连接的设备上报类型为 {device_type}，因此该逆变器不受支持。请在“配置”中选择其型号以只读方式使用（不含控制），或查看接下来该怎么做：{documentation_url}/zh-hans/user/troubleshooting.md"
     },
     "invalid_device_data": {
       "message": "逆变器返回了无效的标识或遥测数据。"
@@ -3219,7 +3224,7 @@
       "message": "此安装未启用控制，因此未更改逆变器。如要允许更改，请打开“设置”“设备与服务”“SAJ Local”“配置”，并开启“允许控制”。"
     },
     "model_unverified": {
-      "message": "无法验证此逆变器的型号，因此无法更改其设置。未更改逆变器。"
+      "message": "此逆变器不受支持，因此 SAJ Local 不会向其写入，也无法更改其设置。未更改逆变器。请查看接下来该怎么做：{documentation_url}/zh-hans/user/troubleshooting.md"
     },
     "protected_setting": {
       "message": "{setting} 是调试设置，无法从 Home Assistant 更改。未更改逆变器。"

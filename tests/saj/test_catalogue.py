@@ -21,6 +21,7 @@ from saj.catalogue import (
     hidden_sources,
     known_keys,
     pack_maximum,
+    phase_absent_keys,
     private_rows,
 )
 from saj.codec import BitRange, Encoding, Range, decode
@@ -1525,6 +1526,41 @@ def test_nothing_is_absent_when_everything_is_fitted_and_no_limit_is_set():
     fit = Fit(profile=HS3, device_type=0x1610, equipment=ALL_EQUIPMENT)
 
     assert absent_keys(fit=fit) == frozenset()
+
+
+@pytest.mark.parametrize(
+    ("profile_under_test", "device_type", "phases_without"),
+    [(HS3, 0x1410, {"l2", "l3"}), (H2, 0x005A, {"l2", "l3"})],
+)
+def test_a_single_phase_device_lacks_exactly_the_entities_of_the_other_phases(
+    profile_under_test, device_type, phases_without
+):
+    fit = Fit(
+        profile=profile_under_test, device_type=device_type, equipment=ALL_EQUIPMENT
+    )
+
+    absent = phase_absent_keys(fit=fit)
+
+    assert absent
+    assert {
+        phase for key in absent for phase in phases_without if f"_{phase}_" in key
+    } == phases_without
+    assert not absent & {register.key for register in device_registers(fit=fit)}
+    assert "grid_l1_power" not in absent
+
+
+@pytest.mark.parametrize(
+    ("profile_under_test", "device_type"),
+    [(HS3, 0x1610), (HS3, 0x7777), (H2, 0x7777)],
+)
+def test_a_device_with_every_phase_or_an_assumed_shape_lacks_no_phase_entity(
+    profile_under_test, device_type
+):
+    fit = Fit(
+        profile=profile_under_test, device_type=device_type, equipment=ALL_EQUIPMENT
+    )
+
+    assert phase_absent_keys(fit=fit) == frozenset()
 
 
 def test_the_shipped_models_say_how_many_packs_they_have_rows_for():

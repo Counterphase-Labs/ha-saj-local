@@ -18,13 +18,13 @@ La página Primeros pasos añade tu sistema SAJ a Home Assistant e indica qué o
 | Puerto | El puerto Modbus TCP. El valor por defecto es 502. |
 | ID de unidad | El ID de unidad Modbus, de 1 a 247. El valor por defecto es 1. |
 | Segundos entre actualizaciones | Con qué frecuencia se lee cada entidad habilitada. El valor por defecto es 60 y el mínimo es 10. Consulta el [sondeo](polling.md). |
-| Modelo | Déjalo en Automático. SAJ Local reconoce el HS3 y el H2 monofásico a partir del tipo de dispositivo que informa el inversor. |
+| Modelo | Déjalo en Automático. SAJ Local reconoce el HS3 trifásico, el HS3 monofásico y el H2 monofásico a partir del tipo de dispositivo que informa el inversor. |
 | Prefijo | Opcional. Déjalo vacío para el primer sistema. Consulta [entidades y el prefijo](entities-and-prefix.md#el-prefijo). |
 | Permitir control | Desactivado por defecto, así que nada puede cambiar un ajuste. Consulta [cambiar ajustes](changing-settings.md). |
 
 SAJ Local se conecta al inversor, lee la identidad del inversor y seis lecturas básicas (modo de funcionamiento, estado de carga de la batería, potencia de la carga, potencia solar, potencia de la batería y potencia de la red) y crea el sistema. Un registro que falte en una unidad no detiene la configuración. El sistema se titula SAJ seguido del número de serie del inversor.
 
-Cuando la configuración falla, el formulario indica qué fue mal: sin conexión, sin respuesta a tiempo, una lectura rechazada, datos no válidos, un dispositivo que no se reconoce o un modelo que no coincide con el inversor. No se guarda nada hasta que se supera la comprobación.
+Cuando la configuración falla, el formulario indica qué fue mal: sin conexión, sin respuesta a tiempo, una lectura rechazada, datos no válidos, un inversor que no es compatible o un modelo que no coincide con el inversor. No se guarda nada hasta que se supera la comprobación.
 
 ## Qué obtienes
 
@@ -39,13 +39,16 @@ Añade SAJ Local otra vez desde Dispositivos y servicios. SAJ Local rechaza un p
 
 ## Cuando no se reconoce el inversor
 
-Cuando el inversor informa de un tipo de dispositivo que SAJ Local no reconoce, Automático falla con un error que te pide elegir el modelo a mano. Elige HS3 o H2 en el campo Modelo.
+Cuando el inversor informa de un tipo de dispositivo que SAJ Local no reconoce, el inversor no es compatible. Automático falla con un error que lo dice, indica el paso siguiente y enlaza con la [página de solución de problemas](troubleshooting.md#permitir-control-está-activado-pero-el-control-está-bloqueado). Para leer el inversor sin control, elige HS3 o H2 en el campo Modelo.
 
 ![El campo Modelo abierto, con Automático, HS3 y H2](../../images/es/getting-started-manual-model.png)
 
 - Se rechaza una elección que contradice un inversor reconocido. Elige el modelo que nombra el error, o Automático.
 - Para un inversor no reconocido, SAJ Local lee los registros necesarios y te pide confirmar el modelo. Los registros deben responder primero.
+- La confirmación dice que los controles de un inversor no compatible aparecen cuando activas Permitir control, pero siguen bloqueados.
 - El dispositivo muestra entonces el modelo como sin verificar. Las lecturas pueden ser erróneas, porque SAJ Local no puede comprobarlas con el tipo de dispositivo, y se rechaza cualquier intento de cambiar un ajuste.
+- Si eliges HS3 a mano para un tipo de dispositivo que el HS3 reconoce, el modelo queda verificado.
+- Indica el tipo de dispositivo y la etiqueta del inversor en el [gestor de incidencias](https://github.com/Counterphase-Labs/ha-saj-local/issues), para que se pueda añadir la compatibilidad.
 
 ## Cambiar un sistema más tarde
 
@@ -53,5 +56,5 @@ Abre Configurar, el engranaje de la fila del sistema en la página de la integra
 
 ## Aún no compatible
 
-- Productos distintos del HS3 y del H2 monofásico. Consulta los [equipos compatibles](supported-equipment.md).
+- Productos distintos del HS3 (trifásico o monofásico) y del H2 monofásico. Consulta los [equipos compatibles](supported-equipment.md).
 - Encontrar el inversor en la red. Tú introduces la dirección del inversor.

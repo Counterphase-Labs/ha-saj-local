@@ -27,6 +27,7 @@ Die Datei enthält:
 - die offenen Reparaturmeldungen und wie lange der Wechselrichter schon ausfällt;
 - die Funktionen der Leistungssteuerung, welche läuft, welche SAJ Local besitzt und die Aktion, die für jeden Zeitplan offen ist;
 - einen Schnappschuss der rohen Wörter jedes Registers, das SAJ Local seit dem Laden des Systems gelesen hat, mit dem Alter jedes Wortes, damit ein Maintainer einen Messwert am echten Gerät prüfen kann;
+- die Identitätsregister `0x8F0D` bis `0x8F1C`, die SAJ Local bei jedem Laden einmal liest, auch wenn die Entitäten deaktiviert sind. Die Versionen erscheinen vollständig, und der Produktcode ist auf seine letzten drei Zeichen maskiert. Eine verweigerte oder unbeantwortete Anfrage steht unter den fehlgeschlagenen Anfragen;
 - jede Anfrage, die keine brauchbare Antwort bekam, mit dem Grund. Eine Anfrage mit Zeitüberschreitung sieht anders aus als eine Anfrage, die der Wechselrichter verweigert hat, und der Unterschied zählt, wenn ein anderer Client die Verbindung des Wechselrichters hält. Jede verweigerte Entität, jede fehlgeschlagene Anfrage und jede Zeile des Debug-Logs nennt die Modbus-Funktion der Anfrage.
 
 Der Schnappschuss fügt keine Anfrage an den Wechselrichter hinzu. Der Schnappschuss beginnt jedes Mal leer, wenn das System geladen wird.
@@ -50,12 +51,30 @@ Diagnose und Protokolle enthalten nie Host, Port, Unit-ID, vollständige Serienn
 | Was du siehst | Was du prüfst |
 | --- | --- |
 | Die Einrichtung schlägt fehl, ohne Verbindung oder ohne Antwort | Host, Port und Unit-ID. Stelle sicher, dass kein anderer Modbus-Client die Verbindung des Wechselrichters hält. |
-| Die Einrichtung sagt, das Gerät wird nicht erkannt | Wähle das Modell von Hand. Siehe [Erste Schritte](getting-started.md#wenn-der-wechselrichter-nicht-erkannt-wird). |
+| Die Einrichtung sagt, der Wechselrichter wird nicht unterstützt | Wähle das Modell von Hand, um den Wechselrichter ohne Steuerung zu lesen, und melde den Wechselrichter. Siehe [Erste Schritte](getting-started.md#wenn-der-wechselrichter-nicht-erkannt-wird). |
 | Eine Einstellung lehnt eine Änderung ab | Steuerung zulassen ist aus, das Modell ist ungeprüft oder die Einstellung ist eine Inbetriebnahme-Einstellung. Die Meldung sagt, welcher Fall vorliegt. Siehe [Einstellungen ändern](changing-settings.md). |
+| Steuerung zulassen ist an, aber die Steuerung ist gesperrt | Der Wechselrichter wird nicht unterstützt. Siehe [den Eintrag weiter unten](#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt). |
 | Das Lesen läuft langsamer als das eingestellte Intervall | Die Last liegt über dem Limit von 40 Anfragen pro Minute. Siehe [Abfrage](polling.md#die-anfragelast). |
 | Eine Entität, die du aktiviert hast, hat noch keinen Wert | Home Assistant lädt das System etwa 30 Sekunden nach dem Aktivieren einer Entität neu, und die Entität wird ab dem nächsten Lesen gelesen. |
 | Entitäts-IDs haben eine Zahl bekommen | Die ID, die die Entität wollte, war vergeben. Siehe [Entitäten und das Präfix](entities-and-prefix.md#das-präfix). |
 | Entitäten fehlen | Die Ausstattung wird nicht erkannt oder ist auf Nicht vorhanden gestellt. Siehe [optionale Ausstattung](optional-equipment.md). |
+
+## Steuerung zulassen ist an, aber die Steuerung ist gesperrt
+
+Die Steuerung ist gesperrt, weil der Wechselrichter nicht unterstützt wird. SAJ Local schreibt nie auf einen Wechselrichter, den SAJ Local nicht unterstützt. Deshalb hebt keine Einstellung die Sperre auf.
+
+Was du siehst:
+
+- Die Bedienelemente erscheinen, aber jedes Bedienelement ist gesperrt.
+- Der Sensor Steuerung zugelassen ist aus, und sein Attribut `reason` ist `model_unverified`. Die anderen Werte sind `allowed` und `control_off`.
+- Die Karten sagen, dass die Steuerung gesperrt ist, weil der Wechselrichter nicht unterstützt wird, und verweisen auf diese Seite statt auf die Einstellungen.
+- Eine Reparaturmeldung sagt, dass die Steuerung gesperrt ist. SAJ Local löscht die Meldung, wenn Steuerung zulassen aus ist oder der Wechselrichter unterstützt wird.
+
+Was du tun kannst:
+
+1. Öffne den [Issue-Tracker](https://github.com/Counterphase-Labs/ha-saj-local/issues).
+2. Nenne den Gerätetyp, den der Wechselrichter meldet, und das Typenschild des Wechselrichters. Der [Diagnose-Download](#diagnose-herunterladen) enthält den Gerätetyp.
+3. Warte auf die Unterstützung für den Wechselrichter. Das Lesen funktioniert in der Zwischenzeit.
 
 ## Hilfe und Feedback
 

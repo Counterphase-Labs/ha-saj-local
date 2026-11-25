@@ -28,14 +28,15 @@ SAJ Local maakt een reparatie aan voor een situatie waar u iets aan kunt doen.
 | --- | --- | --- |
 | Het systeem is op het verkeerde model ingesteld | De omvormer op het adres identificeert zich als een ander model dan het gekozen model. | Een herstelactie neemt het model over dat SAJ Local vond. Zie [de omvormer vervangen](replacing-the-inverter.md). |
 | Het systeem bereikt nu een andere omvormer | De omvormer op het adres heeft een ander serienummer. | Een herstelactie neemt de nieuwe omvormer over. Zie [de omvormer vervangen](replacing-the-inverter.md). |
-| Het systeem bereikt een niet-herkend apparaat | Het apparaattype is geen herkend model. | Kies het model in Configureren. SAJ Local gebruikt het model dan niet geverifieerd. |
+| Het systeem bereikt een niet-herkend apparaat | Het apparaattype is geen herkend model, dus de omvormer wordt niet ondersteund. | Kies het model in Configureren. SAJ Local leest de omvormer dan niet geverifieerd uit en schrijft er nooit naar. Meld het apparaattype, zie [probleemoplossing](troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld). |
+| Het systeem heeft vergrendelde bedieningselementen | Bediening toestaan staat aan, maar het model is niet geverifieerd, dus de omvormer wordt niet ondersteund. | Meld de omvormer op de issue tracker, zie [probleemoplossing](troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld). De reparatie verdwijnt wanneer Bediening toestaan uit staat of de omvormer wordt ondersteund. De reparatie heeft geen oplossing. |
 | Het systeem heeft metingen die de omvormer weigert | De omvormer weigerde de metingen drie keer achter elkaar. | Een herstelactie schakelt de vermelde entiteiten uit, zodat SAJ Local de entiteiten niet meer uitleest. Zie [de omvormer beschermen](protecting-the-inverter.md#wanneer-de-omvormer-een-meting-weigert). |
 | Het systeem antwoordt niet meer | De omvormer heeft 15 minuten niet geantwoord. | Controleer de stroom, het netwerk en andere Modbus-clients. De reparatie verdwijnt bij de eerste goede meting. |
 | Apparatuur wordt niet meer gedetecteerd | Apparatuur die SAJ Local eerder detecteerde, wordt niet meer gedetecteerd. | Controleer de apparatuur, of stel de apparatuur in Configureren in op Niet geïnstalleerd. Zie [optionele apparatuur](optional-equipment.md#wanneer-onthouden-apparatuur-niet-meer-wordt-gedetecteerd). |
 
 ![Een reparatie in Home Assistant die zegt dat SAJ HS3MOCK000000000003 metingen heeft die de omvormer weigert](../../images/nl/faults-and-repairs-repair-issue.png)
 
-De eerste drie reparaties zijn de modelreparaties. Er is voor een systeem maar één modelreparatie tegelijk open, en de reparatie dat het systeem niet meer antwoordt wordt niet aangemaakt zolang een modelreparatie open is.
+De eerste drie reparaties zijn de modelreparaties. De reparatie over vergrendelde bedieningselementen is geen modelreparatie, en een systeem kan die reparatie samen met andere reparaties hebben. Er is voor een systeem maar één modelreparatie tegelijk open, en de reparatie dat het systeem niet meer antwoordt wordt niet aangemaakt zolang een modelreparatie open is.
 
 Een reparatie verdwijnt wanneer de situatie van de reparatie eindigt, of wanneer u het systeem verwijdert. De reparatie over geweigerde metingen verdwijnt ook wanneer u een vermelde entiteit uitschakelt.
 

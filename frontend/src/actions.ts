@@ -25,6 +25,27 @@ export const fireMoreInfo = ({
     );
 };
 
+export const fireOpenUrl = ({
+    host,
+    url,
+}: {
+    host: EventTarget;
+    url: string;
+}): void => {
+    host.dispatchEvent(
+        new CustomEvent(ACTION_EVENT, {
+            bubbles: true,
+            composed: true,
+            detail: {
+                action: "tap",
+                config: {
+                    tap_action: { action: "url", url_path: url },
+                },
+            },
+        }),
+    );
+};
+
 export const fireNavigate = ({
     host,
     path,

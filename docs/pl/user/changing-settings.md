@@ -19,10 +19,21 @@ Potwierdzenie ostrzega, że błędne ustawienie może zatrzymać falownik, zmien
 - Włączenie funkcji EMS wyłącza ochronę falownika przed prądem zwrotnym.
 - Gdy Home Assistant się zatrzymuje albo system się przeładowuje, SAJ Local próbuje wyłączyć funkcje włączone z Home Assistanta. Wyłączenie jest działaniem w miarę możliwości, a nie gwarancją.
 - Zezwolenie na sterowanie włącza encje sterowania, a ich odczyt zwiększa obciążenie żądaniami. Okno pokazuje liczbę encji oraz obciążenie przed i po.
+- W falowniku, którego SAJ Local nie obsługuje, elementy sterowania pojawiają się, ale pozostają zablokowane, ponieważ SAJ Local nie zapisuje danych do falownika, którego nie obsługuje.
 
 Tylko HS3: potwierdzenie przy konfiguracji prosi też o sygnał życia EMS. W Skonfiguruj sygnał życia jest polem głównego formularza. Zobacz [EMS](#ems).
 
 Wyłączenie Zezwól na sterowanie nie wymaga potwierdzenia. Każdy system ma sensor binarny Sterowanie dozwolone, w kategorii diagnostycznej, który jest włączony, gdy system przyjmuje zmiany. [Karty pulpitu](cards/README.md) odczytują ten sensor i blokują elementy sterowania, gdy sensor jest wyłączony. Sensor jest tylko do odczytu, bo przełącznik na pulpicie włączałby zapis bez ostrzeżenia.
+
+Atrybut `reason` sensora mówi, dlaczego elementy sterowania są zablokowane:
+
+| Wartość | Znaczenie |
+| --- | --- |
+| `allowed` | System przyjmuje zmiany. |
+| `control_off` | Zezwól na sterowanie jest wyłączone. Włącz Zezwól na sterowanie w Skonfiguruj. |
+| `model_unverified` | Zezwól na sterowanie jest włączone, ale falownik nie jest obsługiwany. Włączenie Zezwól na sterowanie nie odblokowuje elementów sterowania. Zobacz [rozwiązywanie problemów](troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane). |
+
+Gdy przyczyną jest `model_unverified`, otwarte jest zgłoszenie naprawy, zobacz [usterki urządzeń i naprawy](faults-and-repairs.md#zgłoszenia-napraw).
 
 ## Zestaw sterowania
 
@@ -35,7 +46,7 @@ Większość przedziałów harmonogramu i wiele ustawień jest tworzonych jako w
 - przełączniki i wartości zadane sterowania mocą, zobacz [sterowanie mocą](power-control.md);
 - tryb LED, buzzer (tylko H2) oraz przyciski Synchronizuj zegar i Wyczyść bieżącą usterkę.
 
-Odczyty modułów baterii i inne encje tylko do odczytu nie należą do zestawu.
+Odczyty modułów baterii i inne encje tylko do odczytu nie należą do zestawu. W niezweryfikowanym modelu włączenie Zezwól na sterowanie włącza zestaw tak samo, a każdy element sterowania jest zablokowany.
 
 - **Encje pojawiają się po około 30 sekundach.** Home Assistant przeładowuje system 30 sekund po włączeniu encji systemu. Poczekaj, aż encje się pojawią, zanim cokolwiek zmienisz, bo przeładowanie wyłącza każdą funkcję sterowania mocą włączoną w międzyczasie. Kolejne przeładowanie następuje, gdy później pojawi się nowy element zestawu, na przykład przedziały ładowarki EV po wykryciu ładowarki EV.
 - **Wyłączenie Zezwól na sterowanie** wyłącza encje, które włączył SAJ Local, i żadne przeładowanie nie następuje.
@@ -46,7 +57,7 @@ Odczyty modułów baterii i inne encje tylko do odczytu nie należą do zestawu.
 SAJ Local sprawdza zmianę, zanim cokolwiek wyśle. SAJ Local odrzuca zmianę, z osobnym komunikatem dla każdego przypadku, gdy:
 
 - Zezwól na sterowanie jest wyłączone;
-- model jest niezweryfikowany. System z modelem, którego nie dało się zweryfikować, nigdy nie jest zapisywany, zobacz [zaczynamy](getting-started.md#gdy-falownik-nie-jest-rozpoznany);
+- model jest niezweryfikowany. System z modelem, którego nie dało się zweryfikować, nigdy nie jest zapisywany, zobacz [zaczynamy](getting-started.md#gdy-falownik-nie-jest-rozpoznany). Komunikat mówi, że falownik nie jest obsługiwany, podaje następny krok i prowadzi do [strony rozwiązywania problemów](troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane);
 - ustawienie jest ustawieniem uruchomieniowym;
 - wartość jest nieprawidłowa;
 - falownik jest nieosiągalny;

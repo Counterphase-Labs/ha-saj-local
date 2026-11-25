@@ -4,7 +4,7 @@
 
 Strona Sterowanie mocą wyjaśnia, jak utrzymywać baterię, punkt przyłączenia do sieci albo falownik na zadanej mocy, ręcznie lub według harmonogramu Home Assistanta. Pełna lista jest w sekcji [Sterowanie mocą](../../../custom_components/saj_local/docs/features.md#power-control) listy funkcji integracji. Przełączniki i wartości zadane są w [encjach dodawanych przez integrację](entities/added-by-the-integration.md) w opisie encji.
 
-Sterowanie mocą działa w jeden sposób na każdym modelu, który oferuje funkcję. Sterowanie mocą nic nie robi, gdy [Zezwól na sterowanie](changing-settings.md#zezwól-na-sterowanie) jest wyłączone albo model jest niezweryfikowany.
+Sterowanie mocą działa w jeden sposób na każdym modelu, który oferuje funkcję. Sterowanie mocą nic nie robi, gdy [Zezwól na sterowanie](changing-settings.md#zezwól-na-sterowanie) jest wyłączone albo model jest niezweryfikowany. W nieobsługiwanym falowniku przełączniki i wartości docelowe pojawiają się, ale pozostają zablokowane, zobacz [rozwiązywanie problemów](troubleshooting.md#zezwól-na-sterowanie-jest-włączone-ale-sterowanie-jest-zablokowane).
 
 | Funkcja | Co funkcja utrzymuje na zadanej mocy | HS3 | H2 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Blok pomocnika harmonogramu może zawierać dodatkowe dane `power`, w pełnych w
 
 - Każda funkcja podąża za jednym harmonogramem, a pomocnik harmonogramu steruje jedną funkcją systemu.
 - Harmonogram podąża za zmianą nazwy pomocnika. Pomocnik, którego nie ma w rejestrze encji, jest odrzucany, więc wybierz pomocnika utworzonego w interfejsie.
-- SAJ Local odrzuca harmonogram, gdy Zezwól na sterowanie jest wyłączone.
+- SAJ Local odrzuca harmonogram, gdy Sterowanie dozwolone jest wyłączone. Dotyczy to także nieobsługiwanego falownika z włączonym Zezwól na sterowanie, ponieważ harmonogram w zablokowanym systemie nigdy nie działa. Komunikat podaje przyczynę.
 - Zmień lub usuń harmonogram na stronie integracji. System przeładowuje się, gdy to robisz.
 
 ### Co robi harmonogram

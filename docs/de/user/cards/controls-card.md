@@ -21,7 +21,7 @@ Die Seite Steuerungs-Karte erklärt die Steuerungs-Karte, die die Einstellungen 
 
 ## Wenn die Steuerung nicht zugelassen ist
 
-Solange [Steuerung zulassen](../changing-settings.md#steuerung-zulassen) für das System aus ist, ist jedes Bedienelement deaktiviert. Ein Schloss über den Bedienelementen verweist auf die Einstellungen der Integration, wo du Steuerung zulassen einschaltest.
+Solange [Steuerung zulassen](../changing-settings.md#steuerung-zulassen) für das System aus ist, ist jedes Bedienelement deaktiviert. Ein Schloss über den Bedienelementen verweist auf die Einstellungen der Integration, wo du Steuerung zulassen einschaltest. Wenn die Steuerung gesperrt ist, weil der Wechselrichter nicht unterstützt wird, sagt das Schloss das und verweist stattdessen auf die [Fehlerbehebung](../troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt), weil die Einstellungen diese Sperre nicht lösen.
 
 ![Die Steuerungs-Karte mit einem Schloss, das sagt, dass die Steuerung für das System aus ist, und deaktivierten Bedienelementen](../../../images/de/cards-controls-card-locked.png)
 

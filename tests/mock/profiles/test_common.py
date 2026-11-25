@@ -53,6 +53,26 @@ def test_every_scaled_information_value_fits_its_register_once_unscaled():
             assert low <= round(field.initial / field.scale) <= high, field.name
 
 
+@pytest.mark.parametrize(
+    ("model", "device", "expected"),
+    [
+        ("hs3-one-phase", {}, 0x1410),
+        ("hs3", {"device_type": 0x1999}, 0x1999),
+        ("hs3-one-phase", {"device_type": 0x1610}, 0x1610),
+    ],
+)
+def test_information_reports_the_scenarios_device_type_or_the_models_own(
+    model, device, expected
+):
+    scenario = make_scenario(model=model, device=device)
+
+    fields = by_address(
+        fields=common.information_fields(scenario=scenario, spec=MODELS[model])
+    )
+
+    assert fields[0x8F00].initial == expected
+
+
 def test_information_identifies_the_device_and_its_rating():
     scenario = make_scenario(model="hs3", device={"serial_number": "SERIAL1"})
 

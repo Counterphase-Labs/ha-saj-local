@@ -38,6 +38,31 @@ describe("controlLock", () => {
         expect(lockOf(state).locked).toBe(locked);
     });
 
+    it.each([
+        { state: "off", reason: "model_unverified", modelUnverified: true },
+        { state: "off", reason: "control_off", modelUnverified: false },
+        { state: "off", reason: undefined, modelUnverified: false },
+        { state: "on", reason: "allowed", modelUnverified: false },
+        {
+            state: "unavailable",
+            reason: "model_unverified",
+            modelUnverified: false,
+        },
+    ])(
+        "is model unverified: $modelUnverified for state $state with reason $reason",
+        ({ state, reason, modelUnverified }) => {
+            const lock = controlLock(
+                entityMap([
+                    entity("control_allowed", "binary_sensor", state, {
+                        attributes: { reason },
+                    }),
+                ]),
+            );
+
+            expect(lock.modelUnverified).toBe(modelUnverified);
+        },
+    );
+
     it("exposes the control_allowed entity when it exists", () => {
         expect(lockOf("off").entity?.key).toBe("control_allowed");
         expect(lockOf(null).entity).toBeNull();

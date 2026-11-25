@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from .const import DOMAIN
+from .const import DOMAIN, LINK_PLACEHOLDERS
 from .saj.client import ModbusError, ModbusErrorMessage
 from .saj.device_type import format_device_type
 from .saj.errors import (
@@ -90,7 +90,10 @@ def _unsupported_device(error: UnsupportedDeviceError) -> Translation:
     return Translation(
         key="unsupported_device",
         concerns_model=True,
-        placeholders={"device_type": format_device_type(error.device_type)},
+        placeholders={
+            "device_type": format_device_type(error.device_type),
+            **LINK_PLACEHOLDERS,
+        },
     )
 
 
@@ -182,7 +185,7 @@ def _control_disabled(error: ControlDisabledError) -> HomeAssistantError:
 @_write_failure.register
 def _model_unverified(error: ModelUnverifiedError) -> HomeAssistantError:
     del error
-    return _refusal(key="model_unverified")
+    return _refusal(key="model_unverified", placeholders=dict(LINK_PLACEHOLDERS))
 
 
 @_write_failure.register

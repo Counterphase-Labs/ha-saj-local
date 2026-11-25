@@ -16,6 +16,17 @@ Cada lectura, ajuste y orden que SAJ Local conoce para tu modelo es una entidad 
 
 Cuando eliges el modelo a mano para un inversor que no se reconoce, el sistema recibe todas las entidades del modelo elegido, con las entidades que superan una fase y dos strings solares deshabilitadas. Consulta los [primeros pasos](getting-started.md#cuando-no-se-reconoce-el-inversor).
 
+### Entidades de un HS3 monofásico
+
+Un HS3-5K-S2 (tipo de dispositivo `0x1410`) tiene una fase y dos strings solares, así que el sistema no tiene entidades L2 ni L3. Las demás entidades, los nombres y el historial se conservan.
+
+En un sistema existente, la actualización elimina las entradas del registro de las entidades L2 y L3 cuando SAJ Local carga el sistema. La eliminación es un cambio incompatible.
+
+- Antes de la actualización, haz una copia de seguridad de Home Assistant. Restaurar la copia devuelve las entradas eliminadas.
+- Actualiza las automatizaciones, los scripts y los paneles que usan una entidad L2 o L3 del sistema.
+- Una eliminación que falla se registra en el nivel de depuración con la entidad, y la carga continúa.
+- Un sistema con todas las fases, como un HS3 con tipo de dispositivo `0x1610`, no pierde ninguna entidad.
+
 ## Signo de la potencia
 
 La potencia de la batería y la potencia de la red usan un único signo en todos los modelos, así que una lectura tiene el mismo significado en un HS3 y en un H2.

@@ -119,6 +119,12 @@ faults:
 ```
 <!-- jscpd:ignore-end -->
 
+Drei Einstellungen wählen, welchen Wechselrichter der Simulator spielt:
+
+- **Das Szenario `hs3-one-phase.yaml`** spielt einen einphasigen HS3 mit 5 kW und dem Gerätetyp `0x1410`, wie ihn ein echter HS3-5K-S2 hat. Es hat eine Phase, zwei Solar-Strings und eine Batterie, damit ein Entwickler die automatische Erkennung und die Entitäten eines einphasigen HS3 prüfen kann.
+- **Das Szenario `hs3-unsupported.yaml`** spielt einen dreiphasigen HS3 mit 12 kW und dem Gerätetyp `0xF0F0`, den SAJ Local nicht erkennt. SAJ Local liest die Daten des Simulators, aber die Steuerung bleibt gesperrt. Der Compose-Dienst `mock-unsupported` führt das Szenario auf dem Host-Port 5023 für Modbus und dem Host-Port 5083 für die Simulatorseite aus.
+- **Die Szenario-Einstellung `device.device_type`** legt den Gerätetyp fest, den der simulierte Controller meldet. Ohne die Einstellung gilt der Gerätetyp des Modells. Setze einen Gerätetyp, den SAJ Local nicht erkennt, wähle dann das Modell von Hand und schalte Steuerung zulassen ein, um die gesperrten Bedienelemente, die Reparaturmeldung und die Meldung, dass der Wechselrichter nicht unterstützt wird, zu prüfen.
+
 Ein falscher Schlüssel oder eine unmögliche Kombination hält den Simulator beim Start an und nennt den Schlüssel. Der Simulator schreibt die Zeile auf die Fehlerausgabe und beendet sich:
 
 ```text

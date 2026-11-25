@@ -19,7 +19,7 @@ from .saj.budget import BUDGET_PER_MINUTE
 from .saj.catalogue import device_registers
 from .saj.definitions import Quantity
 from .saj.faults import decode
-from .saj.log import mask_serial
+from .saj.log import PRODUCT_CODE_KEY, mask_product_code, mask_serial
 
 REDACTED_PREFIX = "[redacted]"
 ADDRESS_FORMAT = "#06x"
@@ -121,11 +121,17 @@ def _register_entry(*, entry: RegisterEntry) -> dict[str, Any]:
     return {
         "address": format(entry.address, ADDRESS_FORMAT),
         "key": entry.key,
-        "words": REDACTED
-        if entry.private
-        else [format(word, WORD_FORMAT) for word in entry.words],
+        "words": _shown_words(entry=entry),
         "age_seconds": round(entry.age_seconds, AGE_DECIMALS),
     }
+
+
+def _shown_words(*, entry: RegisterEntry) -> str | list[str]:
+    if entry.private:
+        return REDACTED
+    if entry.key == PRODUCT_CODE_KEY:
+        return mask_product_code(words=entry.words)
+    return [format(word, WORD_FORMAT) for word in entry.words]
 
 
 def _failure_entry(*, entry: FailureEntry) -> dict[str, Any]:

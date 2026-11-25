@@ -44,7 +44,7 @@ const contextOf = (
     overrides: Partial<ControlContext> = {},
 ): ControlContext => ({
     hass,
-    lock: { locked: false, entity: null },
+    lock: { locked: false, modelUnverified: false, entity: null },
     tracker: new ControlTracker({} as never, () => undefined),
     ...overrides,
 });
@@ -291,7 +291,9 @@ describe("renderEntityControl state of every control", () => {
 
     it("disables the control while changes are off for the system", () => {
         const element = drawn({
-            context: contextOf({ lock: { locked: true, entity: null } }),
+            context: contextOf({
+                lock: { locked: true, modelUnverified: false, entity: null },
+            }),
             entity: entity("buzzer", "switch", "on"),
         });
 

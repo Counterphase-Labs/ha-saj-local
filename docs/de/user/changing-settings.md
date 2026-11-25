@@ -19,10 +19,21 @@ Die Bestätigung warnt, dass eine falsche Einstellung den Wechselrichter anhalte
 - Das Aktivieren von EMS-Funktionen schaltet den Rückstromschutz des Wechselrichters ab.
 - Wenn Home Assistant anhält oder das System neu geladen wird, versucht SAJ Local, die Funktionen auszuschalten, die du von Home Assistant aus eingeschaltet hast. Das Ausschalten geschieht nach bestem Bemühen und ist keine Garantie.
 - Das Zulassen der Steuerung aktiviert Steuerungsentitäten, und das Lesen der Entitäten erhöht die Anfragelast. Der Dialog zeigt die Anzahl der Entitäten und die Last davor und danach.
+- Bei einem Wechselrichter, den SAJ Local nicht unterstützt, erscheinen die Bedienelemente, bleiben aber gesperrt, weil SAJ Local nicht auf einen Wechselrichter schreibt, den SAJ Local nicht unterstützt.
 
 Nur HS3: Die Bestätigung bei der Einrichtung fragt außerdem nach dem EMS-Heartbeat. In Konfigurieren ist der Heartbeat ein Feld im Hauptformular. Siehe [EMS](#ems).
 
 Das Ausschalten von Steuerung zulassen braucht keine Bestätigung. Jedes System hat einen Binärsensor Steuerung zugelassen in der Kategorie Diagnose, der an ist, solange das System Änderungen annimmt. Die [Dashboard-Karten](cards/README.md) lesen den Sensor und sperren die Bedienelemente, solange der Sensor aus ist. Der Sensor ist nur lesbar, weil ein Schalter auf einem Dashboard das Schreiben ohne die Warnung einschalten würde.
+
+Das Attribut `reason` des Sensors sagt, warum die Bedienelemente gesperrt sind:
+
+| Wert | Bedeutung |
+| --- | --- |
+| `allowed` | Das System nimmt Änderungen an. |
+| `control_off` | Steuerung zulassen ist aus. Schalte Steuerung zulassen in Konfigurieren ein. |
+| `model_unverified` | Steuerung zulassen ist an, aber der Wechselrichter wird nicht unterstützt. Das Einschalten von Steuerung zulassen entsperrt die Bedienelemente nicht. Siehe [Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt). |
+
+Solange der Grund `model_unverified` ist, ist eine Reparaturmeldung offen, siehe [Gerätefehler und Reparaturen](faults-and-repairs.md#reparaturmeldungen).
 
 ## Der Steuerungssatz
 
@@ -35,7 +46,7 @@ Die meisten Zeitfenster und viele Einstellungen werden deaktiviert erstellt, dah
 - die Schalter und Ziele der Leistungssteuerung, siehe [Leistungssteuerung](power-control.md);
 - den LED-Modus, den Summer (nur H2) und die Schaltflächen Uhr synchronisieren und Aktuellen Fehler quittieren.
 
-Messwerte der Batteriepacks und andere nur lesbare Entitäten gehören nicht zum Satz.
+Messwerte der Batteriepacks und andere nur lesbare Entitäten gehören nicht zum Satz. Bei einem ungeprüften Modell aktiviert das Einschalten von Steuerung zulassen den Satz auf dieselbe Weise, und jedes Bedienelement ist gesperrt.
 
 - **Die Entitäten erscheinen nach etwa 30 Sekunden.** Home Assistant lädt ein System 30 Sekunden nach dem Aktivieren einer Entität des Systems neu. Warte, bis die Entitäten erscheinen, bevor du etwas änderst, denn das Neuladen schaltet jede Funktion der Leistungssteuerung aus, die du in der Zwischenzeit eingeschaltet hast. Ein weiteres Neuladen folgt, wenn später ein neues Mitglied des Satzes erscheint, etwa die Wallbox-Zeitfenster, nachdem eine Wallbox erkannt wurde.
 - **Das Ausschalten von Steuerung zulassen** deaktiviert die Entitäten, die SAJ Local aktiviert hat, und es folgt kein Neuladen.
@@ -46,7 +57,7 @@ Messwerte der Batteriepacks und andere nur lesbare Entitäten gehören nicht zum
 SAJ Local prüft eine Änderung, bevor SAJ Local etwas sendet. SAJ Local lehnt die Änderung ab, mit einer eigenen Meldung für jeden Fall, wenn:
 
 - Steuerung zulassen aus ist;
-- das Modell ungeprüft ist. Ein System mit einem Modell, das nicht geprüft werden konnte, wird nie beschrieben, siehe [Erste Schritte](getting-started.md#wenn-der-wechselrichter-nicht-erkannt-wird);
+- das Modell ungeprüft ist. Ein System mit einem Modell, das nicht geprüft werden konnte, wird nie beschrieben, siehe [Erste Schritte](getting-started.md#wenn-der-wechselrichter-nicht-erkannt-wird). Die Meldung sagt, dass der Wechselrichter nicht unterstützt wird, nennt den nächsten Schritt und verweist auf die [Seite Fehlerbehebung](troubleshooting.md#steuerung-zulassen-ist-an-aber-die-steuerung-ist-gesperrt);
 - die Einstellung eine Inbetriebnahme-Einstellung ist;
 - der Wert ungültig ist;
 - der Wechselrichter nicht erreichbar ist;

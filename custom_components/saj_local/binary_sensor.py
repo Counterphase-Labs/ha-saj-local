@@ -6,7 +6,7 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.const import EntityCategory
 
-from .const import CONF_PREFIX
+from .const import CONF_PREFIX, CONTROL_REASON_ATTRIBUTE
 from .entity import EntityIdentity, SajBaseEntity, SajEntity, platform_setup
 from .saj.definitions import EntityKind
 
@@ -43,6 +43,10 @@ class SajControlAllowedSensor(SajBaseEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return self.coordinator.control_allowed
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str]:
+        return {CONTROL_REASON_ATTRIBUTE: self.coordinator.control_reason.value}
 
 
 register_sensors = platform_setup(

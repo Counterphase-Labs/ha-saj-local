@@ -21,7 +21,7 @@ Sidan Styrkort förklarar styrkortet, som samlar ett systems inställningar i se
 
 ## När styrning inte är tillåten
 
-Medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet är varje styrning inaktiverad. Ett lås ovanför styrningarna länkar till integrationens inställningar, där du slår på Tillåt styrning.
+Medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet är varje styrning inaktiverad. Ett lås ovanför styrningarna länkar till integrationens inställningar, där du slår på Tillåt styrning. När styrningarna är låsta eftersom växelriktaren inte stöds säger låset det och länkar i stället till [felsökning](../troubleshooting.md#tillåt-styrning-är-på-men-styrningen-är-låst), eftersom inställningarna inte löser det här låset.
 
 ![Styrkortet med ett lås som säger att styrning är av för systemet, och inaktiverade styrningar](../../../images/sv/cards-controls-card-locked.png)
 

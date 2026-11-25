@@ -27,7 +27,7 @@ Entitets-ID:t i exemplet har inget prefix. Om du anger ett [prefix](../entities-
 - Sju namngivna dagknappar börjar på din första dag i veckan, som kommer från Home Assistants inställningar eller ditt språk.
 - SAJ Local skickar ändringen 1,5 sekunder efter det sista trycket, så att du kan välja flera dagar i en ändring.
 - Växelriktaren lagrar dagarna som ett tal som inte flyttar sig med din första dag i veckan. Måndag är den lägsta biten och söndag den högsta på varje modell, så måndag till fredag är 31, som i skärmbilden, och måndag, onsdag och fredag är 21.
-- Knapparna är inaktiverade medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet.
+- Knapparna är inaktiverade medan [Tillåt styrning](../changing-settings.md#tillåt-styrning) är av för systemet, eller medan styrningarna är låsta eftersom växelriktaren inte stöds. En rad under knapparna anger orsaken.
 
 [Schemakorten](schedule-cards.md) använder knapparna i tidsluckeditorn.
 

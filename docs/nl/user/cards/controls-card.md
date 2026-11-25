@@ -21,7 +21,7 @@ De pagina Bedieningskaart legt de bedieningskaart uit, die de instellingen van e
 
 ## Wanneer bediening niet is toegestaan
 
-Zolang [Bediening toestaan](../changing-settings.md#bediening-toestaan) uit staat voor het systeem, is elke bediening uitgeschakeld. Een slot boven de bediening verwijst naar de instellingen van de integratie, waar u Bediening toestaan inschakelt.
+Zolang [Bediening toestaan](../changing-settings.md#bediening-toestaan) uit staat voor het systeem, is elke bediening uitgeschakeld. Een slot boven de bediening verwijst naar de instellingen van de integratie, waar u Bediening toestaan inschakelt. Wanneer de bediening is vergrendeld omdat de omvormer niet wordt ondersteund, zegt het slot dat en verwijst het in plaats daarvan naar [probleemoplossing](../troubleshooting.md#bediening-toestaan-staat-aan-maar-de-bediening-is-vergrendeld), omdat de instellingen deze vergrendeling niet oplossen.
 
 ![De bedieningskaart met een slot dat zegt dat bediening is uitgeschakeld voor het systeem, en uitgeschakelde bediening](../../../images/nl/cards-controls-card-locked.png)
 

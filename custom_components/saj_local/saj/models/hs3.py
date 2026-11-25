@@ -118,7 +118,10 @@ FAULTS = FaultMap(
 PROFILE = Profile(
     key="hs3",
     display_name="HS3",
-    device_types={0x1610: Shape(phases=3, strings=2)},
+    device_types={
+        0x1610: Shape(phases=3, strings=2),
+        0x1410: Shape(phases=1, strings=2),
+    },
     hand_verified=True,
     maximum_shape=Shape(phases=3, strings=2),
     largest_request=32,
