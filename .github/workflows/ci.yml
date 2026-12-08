@@ -25,16 +25,16 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: roquerodrigo/workflows/actions/setup-python@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main
+        uses: roquerodrigo/workflows/actions/setup-python@75286768216631000d56a0ecc77bb6db5cd4a084 # main
         with:
-          python-version: "3.14"
+          python-version: "3.15"
           groups: dev lint
 
       - name: Use the project interpreter
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
@@ -53,7 +53,7 @@ jobs:
 
       - name: Upload browser failure details
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: browser-failure
           path: |
@@ -65,12 +65,12 @@ jobs:
           retention-days: 7
 
   lint:
-    uses: roquerodrigo/workflows/.github/workflows/python-lint.yml@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main
+    uses: roquerodrigo/workflows/.github/workflows/python-lint.yml@75286768216631000d56a0ecc77bb6db5cd4a084 # main
 
   tests:
     needs: lint
-    uses: roquerodrigo/workflows/.github/workflows/python-test.yml@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main
+    uses: roquerodrigo/workflows/.github/workflows/python-test.yml@75286768216631000d56a0ecc77bb6db5cd4a084 # main
 
   validate:
     needs: lint
-    uses: roquerodrigo/workflows/.github/workflows/home-assistant-validate.yml@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main
+    uses: roquerodrigo/workflows/.github/workflows/home-assistant-validate.yml@75286768216631000d56a0ecc77bb6db5cd4a084 # main
