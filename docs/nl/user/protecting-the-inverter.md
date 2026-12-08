@@ -26,6 +26,17 @@ Een weigering is een antwoord en geen mislukking. Alleen de entiteiten in het ge
 
 ## Wanneer de omvormer niet meer antwoordt
 
+Na één mislukte poll blijft elke entiteit beschikbaar. Een entiteit die een meting toont, wordt alleen niet beschikbaar als beide voorwaarden waar zijn:
+
+- de waarde van de entiteit is ouder dan twee van haar eigen intervallen, dat zijn het interval van haar pollinggroep of het standaardinterval;
+- ten minste twee pogingen achter elkaar waarin de entiteit zat, zijn mislukt na haar laatste goede meting.
+
+Een goede meting maakt de entiteit weer beschikbaar. Een mislukte snelle pollinggroep maakt een entiteit met een langzamer interval niet onbeschikbaar zolang haar waarde binnen haar eigen grens ligt. De schattingen van batterijtijd en batterij-energie volgen de meting van het batterijvermogen.
+
+Een entiteit die geen meting toont, zoals de sensor Bediening toegestaan, een knop of een schakelaar van de vermogensregeling, wordt niet beschikbaar als de laatste goede poll ouder is dan twee van het kortste interval en ten minste twee polls achter elkaar zijn mislukt. De wijziging gebeurt op het moment dat beide voorwaarden waar worden, ook tussen twee pogingen, en stuurt geen verzoek. SAJ Local gooit een verlopen waarde weg en gebruikt de waarde niet.
+
+Een gewijzigde omvormer of een modelprobleem maakt elke entiteit direct niet beschikbaar. De waarschuwing in het log voor een mislukte poll noemt het fouttype en de reden.
+
 Een reparatie meldt wanneer een omvormer 15 minuten niet heeft geantwoord. De reparatie verdwijnt bij de eerste goede meting. Controleer de stroom van de omvormer en van de communicatiemodule, het netwerk, en dat geen andere Modbus-client de verbinding vasthoudt.
 
 ## Nog niet ondersteund

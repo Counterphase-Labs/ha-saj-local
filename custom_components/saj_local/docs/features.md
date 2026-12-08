@@ -107,7 +107,7 @@ Requirements: [Polling](requirements.md#polling)
 
 The integration limits everything it sends, so the inverter's communication module is never overloaded. None of these limits can be configured away.
 
-Files: [client.py](../saj/client.py), [budget.py](../saj/budget.py), [guard.py](../saj/guard.py), [health.py](../saj/health.py), [telemetry.py](../saj/telemetry.py), [poller.py](../saj/poller.py), [issues.py](../issues.py), [repairs.py](../repairs.py)
+Files: [client.py](../saj/client.py), [budget.py](../saj/budget.py), [guard.py](../saj/guard.py), [health.py](../saj/health.py), [telemetry.py](../saj/telemetry.py), [poller.py](../saj/poller.py), [availability.py](../availability.py), [coordinator.py](../coordinator.py), [entity.py](../entity.py), [issues.py](../issues.py), [repairs.py](../repairs.py)
 
 Requirements: [Protecting the inverter](requirements.md#protecting-the-inverter)
 
@@ -117,6 +117,12 @@ Requirements: [Protecting the inverter](requirements.md#protecting-the-inverter)
 - Holding registers (Modbus function 03) and input registers (function 04) count against the same request limit. The two are narrowed, suspended and tracked apart, so a refusal of one never suspends the other.
 - A failed read is not retried in the same cycle. The wait before the next attempt doubles from the shortest interval, up to 5 minutes, and survives reloads.
 - Every wait has a time limit, so a stalled inverter ends a cycle as a failure instead of stopping polling. A late or stray answer is discarded.
+- An entity that shows a reading becomes unavailable only when both conditions are true: its value is older than two of its own intervals, and at least two attempts in a row that included the entity failed after its last good read. A good read makes the entity available again. One failed poll keeps every entity available, and a failed fast polling group does not make an entity on a slower interval unavailable while its value is inside its own limit.
+- The interval of an entity is the interval of its polling group, or the default interval. The battery time and energy estimates follow the battery power reading.
+- An entity that shows no reading, such as the Control allowed sensor, the buttons, the write-only controls and the power control switches and targets, becomes unavailable when the last good poll is older than two of the shortest interval and at least two polls in a row failed.
+- An entity becomes unavailable at the moment that both conditions become true, also between two attempts, and the change sends no request. An expired value is discarded and is not used.
+- A changed inverter identity or a model problem makes every entity unavailable at once, with a repair issue. A failed first poll after a load fails the load.
+- The warning in the log for a failed poll gives the error type and the reason, and is written once for each change of the error.
 - A connection the inverter closed is reopened once, and that cycle reads every enabled entity again.
 - When the inverter refuses a reading, only the entities in that request become unavailable. The request is split in halves over the next cycles until the refused entity is found.
 - An entity refused three times in a row is no longer read. The entity is tried again once a day and whenever the integration loads, and a repair issue lists the entities, with a fix that disables them.

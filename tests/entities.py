@@ -73,6 +73,8 @@ class FakeCoordinator:
         self.control_allowed = False
         self.control_reason = ControlReason.CONTROL_OFF
         self.unavailable_keys: frozenset[str] = frozenset()
+        self.expired_keys: frozenset[str] = frozenset()
+        self.system_expired = False
         self.last_read: frozenset[str] = frozenset()
         self.changed_keys: frozenset[str] = frozenset()
         self.assumed: dict[str, Value] = {}

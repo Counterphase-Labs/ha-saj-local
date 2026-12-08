@@ -10,6 +10,7 @@ from tests.coordinators import Recorder
 def recorder(monkeypatch) -> Recorder:
     recorded = Recorder()
     monkeypatch.setattr(coordinator_module, "async_track_time_interval", recorded.track)
+    monkeypatch.setattr(coordinator_module, "async_call_later", recorded.call_later)
     monkeypatch.setattr(
         coordinator_module, "async_track_state_change_event", recorded.listen
     )

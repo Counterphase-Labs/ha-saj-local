@@ -26,6 +26,17 @@ Un rechazo es una respuesta y no un fallo. Solo pasan a no disponibles las entid
 
 ## Cuando el inversor deja de responder
 
+Tras un solo sondeo fallido, cada entidad sigue disponible. Una entidad que muestra una lectura solo deja de estar disponible cuando se cumplen las dos condiciones:
+
+- el valor de la entidad es más antiguo que dos de sus propios intervalos, es decir, el intervalo de su grupo de sondeo o el intervalo predeterminado;
+- al menos dos intentos seguidos que incluían la entidad han fallado después de su última lectura correcta.
+
+Una lectura correcta vuelve a dejar la entidad disponible. Un grupo de sondeo rápido que falla no deja sin disponibilidad a una entidad de un intervalo más lento mientras su valor esté dentro de su propio límite. Las estimaciones de tiempo y energía de la batería siguen la lectura de la potencia de la batería.
+
+Una entidad que no muestra ninguna lectura, como el sensor Control permitido, un botón o un interruptor del control de potencia, deja de estar disponible cuando el último sondeo correcto es más antiguo que dos veces el intervalo más corto y al menos dos sondeos seguidos han fallado. El cambio ocurre en el momento en que se cumplen las dos condiciones, también entre dos intentos, y no envía ninguna petición. SAJ Local descarta un valor caducado y no lo usa.
+
+Un inversor cambiado o un problema de modelo deja todas las entidades no disponibles de inmediato. La advertencia del registro para un sondeo fallido indica el tipo de error y el motivo.
+
 Un aviso de reparación indica cuándo un inversor no ha respondido en 15 minutos. El aviso desaparece con la primera lectura correcta. Comprueba la alimentación del inversor y del módulo de comunicación, la red, y que ningún otro cliente Modbus mantenga la conexión.
 
 ## Aún no compatible

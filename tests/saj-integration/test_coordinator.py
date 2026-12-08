@@ -10,6 +10,10 @@ import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from custom_components.saj_local import coordinator as coordinator_module
+from custom_components.saj_local.availability import (
+    EXPIRY_SLACK_SECONDS,
+    Availability,
+)
 from custom_components.saj_local.const import DOMAIN, ControlReason
 from custom_components.saj_local.coordinator import (
     Installation,
@@ -32,7 +36,7 @@ from custom_components.saj_local.saj.errors import (
     UnsupportedDeviceError,
 )
 from custom_components.saj_local.saj.faults import FaultWatch
-from custom_components.saj_local.saj.models import ems_rows
+from custom_components.saj_local.saj.models import PowerFunction, ems_rows
 from custom_components.saj_local.saj.models.hs3 import PROFILE as HS3
 from custom_components.saj_local.saj.poller import (
     CadencePlan,
@@ -43,17 +47,21 @@ from custom_components.saj_local.saj.poller import (
 from custom_components.saj_local.saj.schedule import Cadence
 from custom_components.saj_local.saj.telemetry import Telemetry
 from tests.coordinators import (
+    ENABLE_KEYS,
     ROOF_ENTRY,
     ROOF_LABEL,
     FakeBatteryEstimates,
+    FakeFunctionControl,
     FakeStore,
+    Recorder,
+    RowNames,
     coordinator_logger,
     statements,
 )
 from tests.issues import IssueRecorder
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Collection, Iterator
 from tests.profiles import profile
 
 SUPPORTED_KEYS = frozenset(
@@ -70,6 +78,14 @@ OTHER_PROFILE = profile(
     base=HS3, key="beta", device_types={0x0010}, keys=(), hand_verified=False
 )
 SELECTION = "automatic"
+FAST_INTERVAL = 10
+SLOW_INTERVAL = 60
+FAST_KEYS = frozenset({"pv_power", "grid_power"})
+SLOW_KEYS = frozenset({"battery_soc", "pv_energy_today", "backup_reserve_soc"})
+CADENCES = (
+    Cadence(interval=FAST_INTERVAL, keys=FAST_KEYS),
+    Cadence(interval=SLOW_INTERVAL, keys=SLOW_KEYS, default=True),
+)
 DEVICE = Device("TEST-001", 0x1610, 12000, PROFILE, detected=True)
 NOW = 100.4
 
@@ -157,6 +173,13 @@ def every_supported_entity_is_enabled(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def delayed(monkeypatch) -> Recorder:
+    recorder = Recorder()
+    monkeypatch.setattr(coordinator_module, "async_call_later", recorder.call_later)
+    return recorder
+
+
+@pytest.fixture(autouse=True)
 def issues(monkeypatch) -> IssueRecorder:
     recorder = IssueRecorder()
     recorder.opened = frozenset()
@@ -204,6 +227,14 @@ def _coordinator(
     coordinator.last_error = None
     coordinator.last_read = frozenset()
     coordinator.unavailable_keys = frozenset()
+    coordinator.availability = Availability(
+        cadences=CADENCES, default_interval=SLOW_INTERVAL, estimate_keys=()
+    )
+    coordinator.data = Telemetry(values={})
+    coordinator.notified = []
+    coordinator.async_update_listeners = lambda: coordinator.notified.append(
+        coordinator.data
+    )
     coordinator.poller = poller
     coordinator.hass = SimpleNamespace(
         loop=SimpleNamespace(time=lambda: NOW),
@@ -234,8 +265,13 @@ def _coordinator(
     return coordinator, client, poller
 
 
-def _failure(cause: Exception, *, next_wakeup: float = NOW + 20) -> CycleFailedError:
-    return CycleFailedError(cause=cause, next_wakeup=next_wakeup)
+def _failure(
+    cause: Exception,
+    *,
+    next_wakeup: float = NOW + 20,
+    attempted: Collection[str] = (),
+) -> CycleFailedError:
+    return CycleFailedError(cause=cause, next_wakeup=next_wakeup, attempted=attempted)
 
 
 def _replace_framework_shutdown(monkeypatch) -> None:
@@ -314,7 +350,7 @@ def _construct(monkeypatch, entry, *, poller_class=RecordingPoller, device=DEVIC
             groups=list(groups),
             supported=supported,
         )
-        return ("built", default_interval)
+        return (Cadence(interval=default_interval, keys=SUPPORTED_KEYS, default=True),)
 
     monkeypatch.setattr(
         coordinator_module.DataUpdateCoordinator, "__init__", framework_init
@@ -382,7 +418,9 @@ def test_constructor_builds_the_poller_from_the_default_interval_and_polling_gro
     assert poller.target.client is client
     assert poller.target.device is DEVICE
     assert poller.target.selection == "alpha"
-    assert poller.tracking.schedule.cadences == ("built", 47)
+    assert poller.tracking.schedule.cadences == (
+        Cadence(interval=47, keys=SUPPORTED_KEYS, default=True),
+    )
     assert poller.tracking.schedule.origin == NOW
     assert poller.tracking.guard is captured["guard"]
     assert poller.services.clock() == NOW
@@ -617,11 +655,14 @@ async def test_the_battery_totals_are_saved_at_once_when_the_coordinator_shuts_d
     assert coordinator.battery.saves == [True]
 
 
-async def test_a_failed_cycle_never_lets_old_values_mix_with_new_ones():
+async def test_a_failure_that_clears_the_values_never_lets_old_ones_mix_with_new_ones(
+    issues,
+):
+    issues.finding = "finding"
     coordinator, _client, poller = _coordinator(contexts={"pv_power", "grid_power"})
     poller.outcomes = [
         _result({"pv_power": 1, "grid_power": 2}),
-        _failure(TimeoutError()),
+        _failure(IdentityChangedError(serial="OTHER")),
         _result({"pv_power": 7}),
     ]
     await coordinator._async_update_data()
@@ -1222,3 +1263,435 @@ async def test_a_hidden_word_left_in_the_issue_is_dropped_with_its_dependents(is
     await coordinator._async_update_data()
 
     assert [call["keys"] for call in issues.called("sync_refusals")] == [set()]
+
+
+READINGS = {
+    "pv_power": 1,
+    "grid_power": 2,
+    "battery_soc": 3,
+    "pv_energy_today": 4,
+    "backup_reserve_soc": 5,
+}
+ALL_KEYS = frozenset(READINGS)
+SLOW_READINGS = {key: READINGS[key] for key in SLOW_KEYS}
+FAST_LIMIT = 2 * FAST_INTERVAL
+SLOW_LIMIT = 2 * SLOW_INTERVAL
+
+
+async def _poll(coordinator):
+    coordinator.data = await coordinator._async_update_data()
+    return coordinator.data
+
+
+async def _held_installation(*, contexts=ALL_KEYS):
+    coordinator, _client, poller = _coordinator(contexts=set(contexts))
+    clock = SimpleNamespace(now=NOW)
+    coordinator.hass.loop.time = lambda: clock.now
+    poller.outcomes = [_result(dict(READINGS))]
+    await _poll(coordinator)
+    return coordinator, poller, clock
+
+
+async def _fail_with(coordinator, poller, clock, *, seconds, failure):
+    clock.now = NOW + seconds
+    poller.outcomes = [failure]
+    return await _poll(coordinator)
+
+
+async def _fail_after(coordinator, poller, clock, *, seconds, attempted):
+    return await _fail_with(
+        coordinator,
+        poller,
+        clock,
+        seconds=seconds,
+        failure=_failure(TimeoutError("private"), attempted=attempted),
+    )
+
+
+async def test_one_failed_poll_keeps_every_entity_available_and_writes_no_new_state():
+    coordinator, poller, clock = await _held_installation()
+    held = coordinator.data
+    recalculated = len(coordinator.battery.updates)
+
+    shown = await _fail_after(
+        coordinator, poller, clock, seconds=30, attempted=ALL_KEYS
+    )
+
+    assert shown is held
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+    assert coordinator.last_read == frozenset()
+    assert coordinator.notified == []
+    assert coordinator.always_update is False
+    assert len(coordinator.battery.updates) == recalculated
+    assert coordinator.last_error["type"] == "TimeoutError"
+
+
+async def test_a_good_poll_after_a_held_failure_notifies_again():
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+    poller.outcomes = [_result({"pv_power": 9})]
+
+    await _poll(coordinator)
+
+    assert coordinator.always_update is True
+
+
+@pytest.mark.parametrize(
+    ("attempted", "expired_after_two", "expired_after_three"),
+    [
+        (FAST_KEYS, FAST_KEYS, FAST_KEYS),
+        (ALL_KEYS, FAST_KEYS, ALL_KEYS),
+    ],
+    ids=["fast group fails alone", "every key is attempted"],
+)
+async def test_a_fast_group_failing_twice_expires_only_what_is_old_enough(
+    attempted, expired_after_two, expired_after_three
+):
+    coordinator, poller, clock = await _held_installation()
+
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=attempted)
+    await _fail_after(coordinator, poller, clock, seconds=45, attempted=attempted)
+
+    assert coordinator.expired_keys == expired_after_two
+    assert coordinator.data.values == {
+        key: value for key, value in READINGS.items() if key not in expired_after_two
+    }
+    assert len(coordinator.notified) == 1
+    assert coordinator.notified[0] is coordinator.data
+
+    await _fail_after(coordinator, poller, clock, seconds=130, attempted=attempted)
+
+    assert coordinator.expired_keys == expired_after_three
+    assert coordinator.data.values == {
+        key: value for key, value in READINGS.items() if key not in expired_after_three
+    }
+
+
+async def test_an_old_reading_with_one_failed_attempt_stays_available():
+    coordinator, poller, clock = await _held_installation()
+
+    await _fail_after(coordinator, poller, clock, seconds=100, attempted=ALL_KEYS)
+
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.data.values == READINGS
+
+
+async def test_a_reading_with_two_failed_attempts_inside_the_age_limit_stays(delayed):
+    coordinator, poller, clock = await _held_installation()
+
+    await _fail_after(coordinator, poller, clock, seconds=5, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=8, attempted=FAST_KEYS)
+
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+    assert coordinator.data.values == READINGS
+    assert [call["delay"] for call in delayed.delayed] == [
+        pytest.approx(FAST_LIMIT - 8 + EXPIRY_SLACK_SECONDS)
+    ]
+
+
+async def test_a_reading_expires_between_attempts_without_a_request(delayed):
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=5, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=8, attempted=FAST_KEYS)
+    requested = len(poller.enabled_seen)
+    clock.now = NOW + FAST_LIMIT + 1
+
+    delayed.delayed[-1]["action"](None)
+
+    assert coordinator.expired_keys == FAST_KEYS
+    assert coordinator.system_expired is True
+    assert coordinator.data.values == SLOW_READINGS
+    assert len(coordinator.notified) == 1
+    assert len(poller.enabled_seen) == requested
+    assert len(delayed.delayed) == 1
+
+
+async def test_a_timer_that_fires_before_the_deadline_changes_nothing(delayed):
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=5, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=8, attempted=FAST_KEYS)
+    clock.now = NOW + 10
+
+    delayed.delayed[-1]["action"](None)
+
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.notified == []
+    assert len(delayed.delayed) == 2
+
+
+async def test_a_good_poll_cancels_the_timer_and_restores_every_reading(delayed):
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=45, attempted=ALL_KEYS)
+    assert coordinator.expired_keys == FAST_KEYS
+    assert coordinator.system_expired is True
+    clock.now = NOW + 50
+    poller.outcomes = [_result(dict(READINGS))]
+
+    await _poll(coordinator)
+
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+    assert coordinator.data.values == READINGS
+    assert delayed.delayed_cancelled == len(delayed.delayed)
+
+    await _fail_after(coordinator, poller, clock, seconds=200, attempted=ALL_KEYS)
+
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+
+
+async def test_a_good_poll_restores_only_the_readings_it_read():
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=45, attempted=ALL_KEYS)
+    clock.now = NOW + 50
+    poller.outcomes = [_result({"pv_power": 7})]
+
+    await _poll(coordinator)
+
+    assert coordinator.expired_keys == frozenset({"grid_power"})
+    assert coordinator.data.values["pv_power"] == 7
+
+
+@pytest.mark.parametrize(
+    ("failures", "system_expired"),
+    [
+        ([100], False),
+        ([5, 8], False),
+        ([30, 45], True),
+    ],
+)
+async def test_an_entity_without_a_reading_follows_the_system_rule(
+    failures, system_expired
+):
+    coordinator, poller, clock = await _held_installation()
+
+    for seconds in failures:
+        await _fail_after(
+            coordinator, poller, clock, seconds=seconds, attempted=ALL_KEYS
+        )
+
+    assert coordinator.system_expired is system_expired
+
+
+async def test_the_battery_estimates_follow_the_battery_power_reading():
+    estimates = ("battery_time_to_full", "battery_stored_energy")
+    contexts = {"battery_power", "battery_soc", *estimates}
+    coordinator, _client, poller = _coordinator(contexts=contexts)
+    coordinator._initial_refresh = False
+    coordinator.availability = Availability(
+        cadences=(
+            Cadence(interval=FAST_INTERVAL, keys=frozenset({"battery_power"})),
+            Cadence(
+                interval=SLOW_INTERVAL, keys=frozenset({"battery_soc", *estimates})
+            ),
+        ),
+        default_interval=SLOW_INTERVAL,
+        estimate_keys=estimates,
+    )
+    coordinator.battery.estimates = dict.fromkeys(estimates, 7)
+    clock = SimpleNamespace(now=NOW)
+    coordinator.hass.loop.time = lambda: clock.now
+    poller.outcomes = [_result({"battery_power": 100, "battery_soc": 50})]
+    await _poll(coordinator)
+    assert set(coordinator.data.values) == contexts
+
+    await _fail_after(
+        coordinator, poller, clock, seconds=25, attempted={"battery_power"}
+    )
+    await _fail_after(
+        coordinator, poller, clock, seconds=45, attempted={"battery_power"}
+    )
+
+    assert coordinator.expired_keys == {"battery_power", *estimates}
+    assert coordinator.data.values == {"battery_soc": 50}
+
+
+async def test_an_expired_reading_is_discarded_and_power_control_does_not_use_it():
+    coordinator, poller, clock = await _held_installation()
+    coordinator.power_controls = {
+        PowerFunction.BATTERY: FakeFunctionControl(
+            PowerFunction.BATTERY,
+            names=RowNames(
+                enables={**ENABLE_KEYS, PowerFunction.BATTERY: "pv_power"},
+                alternates={},
+            ),
+        )
+    }
+    assert coordinator.power_running(function=PowerFunction.BATTERY) is True
+
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=45, attempted=FAST_KEYS)
+
+    assert "pv_power" not in coordinator._values
+    assert "pv_power" not in coordinator.power_values
+    assert coordinator.power_running(function=PowerFunction.BATTERY) is None
+
+
+async def test_a_held_failure_never_decides_that_a_function_was_switched_off(
+    monkeypatch,
+):
+    coordinator, poller, clock = await _held_installation()
+    released = []
+
+    async def release(*, fresh):
+        released.append(fresh)
+
+    monkeypatch.setattr(coordinator, "_release_switched_off", release)
+
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+
+    assert released == []
+
+
+async def test_a_refusal_makes_only_its_own_entities_unavailable():
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+    poller.outcomes = [_result({"grid_power": 3}, unavailable={"pv_power"})]
+
+    await _poll(coordinator)
+
+    assert coordinator.unavailable_keys == frozenset({"pv_power"})
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+
+
+@pytest.mark.parametrize(
+    "cause", [IdentityChangedError(serial="OTHER"), *MODEL_FAILURES]
+)
+async def test_an_identity_change_or_a_model_problem_fails_the_update_at_once(
+    issues, delayed, cause
+):
+    coordinator, poller, clock = await _held_installation()
+    await _fail_after(coordinator, poller, clock, seconds=5, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=8, attempted=FAST_KEYS)
+
+    issues.finding = "finding"
+    clock.now = NOW + 9
+    poller.outcomes = [_failure(cause, attempted=ALL_KEYS)]
+    with pytest.raises(UpdateFailed):
+        await coordinator._async_update_data()
+
+    assert coordinator._values == {}
+    assert coordinator.last_read == frozenset()
+    assert coordinator.expired_keys == frozenset()
+    assert coordinator.system_expired is False
+    assert [call["finding"] for call in issues.called("raise_model_issue")] == [
+        "finding"
+    ]
+    assert delayed.delayed_cancelled == 1
+
+
+async def test_a_failed_poll_after_a_cleared_state_fails_the_update_again(issues):
+    issues.finding = "finding"
+    coordinator, poller, _clock = await _held_installation()
+    poller.outcomes = [
+        _failure(IdentityChangedError(serial="OTHER"), attempted=ALL_KEYS),
+        _failure(TimeoutError(), attempted=ALL_KEYS),
+    ]
+    with pytest.raises(UpdateFailed):
+        await coordinator._async_update_data()
+    issues.finding = None
+
+    with pytest.raises(UpdateFailed):
+        await coordinator._async_update_data()
+
+
+async def test_a_failed_first_poll_fails_the_update_and_leaves_the_load_to_retry():
+    coordinator, _client, poller = _coordinator()
+    poller.outcomes = [_failure(TimeoutError(), attempted=ALL_KEYS)]
+
+    with pytest.raises(UpdateFailed):
+        await coordinator._async_update_data()
+
+    assert coordinator._initial_refresh
+    assert coordinator.update_interval == timedelta(seconds=21)
+
+
+async def test_a_held_failure_still_checks_the_endpoint_and_schedules_the_next_attempt(
+    issues,
+):
+    coordinator, poller, clock = await _held_installation()
+
+    await _fail_after(coordinator, poller, clock, seconds=30, attempted=ALL_KEYS)
+
+    assert [call["now"] for call in issues.called("check_unreachable")] == [NOW + 30]
+    assert coordinator.update_interval == timedelta(seconds=1)
+
+
+async def test_a_shutdown_cancels_the_expiry_timer(monkeypatch, delayed):
+    coordinator, poller, clock = await _held_installation()
+    _replace_framework_shutdown(monkeypatch)
+    await _fail_after(coordinator, poller, clock, seconds=5, attempted=FAST_KEYS)
+    await _fail_after(coordinator, poller, clock, seconds=8, attempted=FAST_KEYS)
+
+    await coordinator.async_shutdown()
+
+    assert delayed.delayed_cancelled == 1
+
+
+def _warnings(caplog) -> list[str]:
+    return _logged(caplog, logging.WARNING)
+
+
+async def test_two_failures_of_one_type_with_different_reasons_warn_twice(caplog):
+    first = ModbusError(ModbusErrorMessage.REQUEST_TIMEOUT)
+    second = ModbusError(ModbusErrorMessage.MISMATCHED_HEADER)
+    coordinator, poller, clock = await _held_installation()
+
+    with caplog.at_level(logging.WARNING):
+        for seconds, cause in ((5, first), (8, second)):
+            await _fail_with(
+                coordinator,
+                poller,
+                clock,
+                seconds=seconds,
+                failure=_failure(cause, attempted=FAST_KEYS),
+            )
+
+    assert _warnings(caplog) == [
+        f"{ROOF_LABEL}: Update failed (ModbusError): {first}",
+        f"{ROOF_LABEL}: Update failed (ModbusError): {second}",
+    ]
+
+
+async def test_the_same_error_twice_warns_once_and_recovery_is_logged(caplog):
+    cause = ModbusError(ModbusErrorMessage.REQUEST_TIMEOUT)
+    coordinator, poller, clock = await _held_installation()
+
+    with caplog.at_level(logging.INFO):
+        for seconds in (5, 8):
+            await _fail_with(
+                coordinator,
+                poller,
+                clock,
+                seconds=seconds,
+                failure=_failure(cause, attempted=FAST_KEYS),
+            )
+        poller.outcomes = [_result(dict(READINGS))]
+        await _poll(coordinator)
+
+    assert _warnings(caplog) == [f"{ROOF_LABEL}: Update failed (ModbusError): {cause}"]
+    assert caplog.text.count(f"{ROOF_LABEL}: Connection restored") == 1
+
+
+async def test_the_warning_never_carries_the_private_text_of_an_unsafe_error(caplog):
+    coordinator, poller, clock = await _held_installation()
+
+    with caplog.at_level(logging.WARNING):
+        await _fail_with(
+            coordinator,
+            poller,
+            clock,
+            seconds=5,
+            failure=_failure(
+                OSError("private host socket details"), attempted=FAST_KEYS
+            ),
+        )
+
+    assert _warnings(caplog) == [
+        f"{ROOF_LABEL}: Update failed (OSError): Device read failed"
+    ]

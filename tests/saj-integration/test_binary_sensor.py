@@ -41,6 +41,19 @@ def test_a_fault_is_unavailable_while_its_register_is_refused():
     assert sensor.available is False
 
 
+@pytest.mark.parametrize(
+    ("system_expired", "expected"),
+    [(False, True), (True, False)],
+)
+def test_control_allowed_follows_the_system_rule(system_expired, expected):
+    coordinator = FakeCoordinator()
+    coordinator.system_expired = system_expired
+
+    sensor = SajControlAllowedSensor(coordinator=coordinator, prefix="")
+
+    assert sensor.available is expected
+
+
 @pytest.mark.parametrize("allowed", [True, False])
 def test_control_allowed_follows_the_coordinator(allowed):
     coordinator = FakeCoordinator()

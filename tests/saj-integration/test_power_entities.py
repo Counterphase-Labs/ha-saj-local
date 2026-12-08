@@ -113,6 +113,15 @@ def test_power_control_entities_are_disabled_configuration_entities(built):
     assert built.device_info["identifiers"] == {("saj_local", ENTRY_ID)}
 
 
+@pytest.mark.parametrize("make", [_switch, _number], ids=["switch", "number"])
+@pytest.mark.parametrize(("system_expired", "expected"), [(False, True), (True, False)])
+def test_power_control_entities_follow_the_system_rule(make, system_expired, expected):
+    coordinator = _coordinator(BATTERY)
+    coordinator.system_expired = system_expired
+
+    assert make(coordinator).available is expected
+
+
 async def test_the_registry_is_checked_for_the_ids_of_the_new_entities(monkeypatch):
     asked = []
     monkeypatch.setattr(

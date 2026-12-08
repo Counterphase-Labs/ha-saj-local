@@ -26,6 +26,17 @@ Un rifiuto è una risposta e non un fallimento. Solo le entità nella richiesta 
 
 ## Quando l'inverter smette di rispondere
 
+Dopo un solo polling fallito, ogni entità resta disponibile. Un'entità che mostra una lettura diventa non disponibile solo quando entrambe le condizioni sono vere:
+
+- il valore dell'entità è più vecchio di due dei suoi intervalli, cioè l'intervallo del suo gruppo di polling o l'intervallo predefinito;
+- almeno due tentativi consecutivi che includevano l'entità sono falliti dopo la sua ultima lettura riuscita.
+
+Una lettura riuscita rende di nuovo disponibile l'entità. Un gruppo di polling veloce che fallisce non rende non disponibile un'entità con un intervallo più lento finché il suo valore rientra nel suo limite. Le stime del tempo e dell'energia della batteria seguono la lettura della potenza della batteria.
+
+Un'entità che non mostra alcuna lettura, come il sensore Controllo consentito, un pulsante o un interruttore del controllo della potenza, diventa non disponibile quando l'ultimo polling riuscito è più vecchio di due volte l'intervallo più breve e almeno due polling consecutivi sono falliti. Il cambiamento avviene nel momento in cui entrambe le condizioni diventano vere, anche tra due tentativi, e non invia alcuna richiesta. SAJ Local scarta un valore scaduto e non lo usa.
+
+Un inverter cambiato o un problema di modello rende subito non disponibili tutte le entità. L'avviso nel log per un polling fallito indica il tipo di errore e il motivo.
+
 Un problema da riparare indica quando un inverter non risponde da 15 minuti. Il problema scompare alla prima lettura riuscita. Controlla l'alimentazione dell'inverter e del modulo di comunicazione, la rete, e che nessun altro client Modbus occupi la connessione.
 
 ## Non ancora supportato

@@ -52,10 +52,13 @@ CYCLE_ERRORS: tuple[type[Exception], ...] = (
 
 
 class CycleFailedError(Exception):
-    def __init__(self, *, cause: Exception, next_wakeup: float) -> None:
+    def __init__(
+        self, *, cause: Exception, next_wakeup: float, attempted: Collection[str]
+    ) -> None:
         super().__init__(str(cause))
         self.cause = cause
         self.next_wakeup = next_wakeup
+        self.attempted = frozenset(attempted)
 
 
 @dataclass(frozen=True)
@@ -140,6 +143,7 @@ class _Poll:
     due: tuple[int, ...]
     started: float
     reconnect: bool
+    attempted: frozenset[str] = frozenset()
     requests: list[_Request] = field(default_factory=list)
 
 
@@ -301,6 +305,7 @@ class Poller:
         if not keys:
             self._schedule.mark_read(now=now)
             return self._result(enabled=enabled_keys, readout=None)
+        poll.attempted = keys
         narrowing = self._health.narrowing
         breaks = self._health.breaks
         full_keys = (enabled_keys - self._health.suspended()) | (
@@ -369,6 +374,7 @@ class Poller:
         self.stale_reconnects += 1
         self._log.debug("Reopening a stale connection")
         await self._reopen(poll=poll, reason=ConnectionReason.STALE)
+        poll.attempted = frozenset(full_keys)
         return await self._services.read(
             client=_CountingReader(self._client, poll=poll),
             device=self._device,
@@ -394,7 +400,9 @@ class Poller:
         else:
             next_wakeup = await self.link_failed()
         self._log_poll(poll=poll, next_wakeup=next_wakeup)
-        raise CycleFailedError(cause=error, next_wakeup=next_wakeup) from error
+        raise CycleFailedError(
+            cause=error, next_wakeup=next_wakeup, attempted=poll.attempted
+        ) from error
 
     async def link_failed(self) -> float:
         await self._client.close(reason=ConnectionReason.RECONNECT)

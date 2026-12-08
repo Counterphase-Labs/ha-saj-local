@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, NoReturn
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import (
+    async_call_later,
     async_track_entity_registry_updated_event,
     async_track_state_change_event,
     async_track_time_interval,
@@ -19,6 +20,7 @@ from homeassistant.helpers.update_coordinator import (
     UpdateFailed,
 )
 
+from .availability import EXPIRY_SLACK_SECONDS, Availability
 from .battery import BatteryEstimates
 from .const import (
     CONF_ALLOW_CONTROL,
@@ -119,6 +121,7 @@ if TYPE_CHECKING:
     from .saj.guard import EndpointGuard
     from .saj.models import PowerMethod
     from .saj.power_control import FunctionControl
+    from .saj.schedule import Cadence
 
 _LOGGER = logging.getLogger(__name__)
 BLOCKER_MESSAGES: dict[Blocker | None, str] = {
@@ -166,7 +169,21 @@ class Installation:
     control: Control
 
 
+def _scan_interval(*, entry: ConfigEntry) -> int:
+    return entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+
+
+def _build_cadences(*, entry: ConfigEntry, device: Device) -> tuple[Cadence, ...]:
+    return build_cadences(
+        default_interval=_scan_interval(entry=entry),
+        groups=group_cadences(entry=entry),
+        supported=device_keys(fit=device.fit),
+    )
+
+
 class SajCoordinator(DataUpdateCoordinator[Telemetry]):
+    _stop_expiry: Callable[[], None] | None = None
+
     def __init__(
         self,
         hass: HomeAssistant,
@@ -219,19 +236,11 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
         self.last_read: frozenset[str] = frozenset()
         self.unavailable_keys: frozenset[str] = frozenset()
         self._initial_refresh = True
+        cadences = _build_cadences(entry=entry, device=device)
         self.poller = Poller(
             target=Target(client=client, device=device, selection=self.model_selection),
             tracking=Tracking(
-                schedule=Schedule(
-                    cadences=build_cadences(
-                        default_interval=entry.options.get(
-                            CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
-                        ),
-                        groups=group_cadences(entry=entry),
-                        supported=device_keys(fit=device.fit),
-                    ),
-                    origin=hass.loop.time(),
-                ),
+                schedule=Schedule(cadences=cadences, origin=hass.loop.time()),
                 health=ReadHealth(),
                 guard=guard,
             ),
@@ -242,6 +251,11 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
         self._values: dict[str, Value] = {}
         self.battery = BatteryEstimates(
             hass=hass, entry_id=entry.entry_id, device=device, log=self._log
+        )
+        self.availability = Availability(
+            cadences=cadences,
+            default_interval=_scan_interval(entry=entry),
+            estimate_keys=self.battery.keys,
         )
         self._cycle_lock = asyncio.Lock()
         self._update_task: asyncio.Task[object] | None = None
@@ -283,12 +297,13 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
     async def _async_update_data(self) -> Telemetry:
         async with self._cycle_lock:
             self._update_task = asyncio.current_task()
+            self.always_update = True
             try:
                 enabled = self.enabled_keys
                 try:
                     result = await self.poller.run(enabled=enabled)
                 except CycleFailedError as failure:
-                    self._fail(failure=failure)
+                    return self._failed(failure=failure)
                 telemetry = self._publish(result=result, enabled=enabled)
                 await self._release_switched_off(fresh=result.values)
                 await self.battery.async_save()
@@ -296,10 +311,73 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
             finally:
                 self._update_task = None
 
-    def _fail(self, *, failure: CycleFailedError) -> NoReturn:
+    def _failed(self, *, failure: CycleFailedError) -> Telemetry:
         err = failure.cause
+        now = self.hass.loop.time()
+        self._record_error(err=err)
+        finding = model_finding(error=err)
+        if finding is not None:
+            raise_model_issue(hass=self.hass, entry=self._entry, finding=finding)
+        check_unreachable(hass=self.hass, entry=self._entry, guard=self.guard, now=now)
+        self._schedule_wakeup(target=failure.next_wakeup)
+        if finding is not None or not self.availability.has_good_poll:
+            self._discard_values()
+            _raise_update_failed(err)
+        self.availability.failed(attempted=failure.attempted)
+        self.last_read = frozenset()
+        self.always_update = False
+        if self._sync_expiry(now=now):
+            self.data = Telemetry(values=dict(self._values))
+            self.async_update_listeners()
+        return self.data
+
+    def _discard_values(self) -> None:
         self._values = {}
         self.last_read = frozenset()
+        self.availability.reset()
+        self._cancel_expiry()
+
+    @property
+    def expired_keys(self) -> frozenset[str]:
+        return self.availability.expired
+
+    @property
+    def system_expired(self) -> bool:
+        return self.availability.system_expired
+
+    def _sync_expiry(self, *, now: float) -> bool:
+        before = (self.expired_keys, self.system_expired)
+        self.availability.evaluate(now=now)
+        changed = before != (self.expired_keys, self.system_expired)
+        self._values = {
+            key: value
+            for key, value in self._values.items()
+            if key not in self.expired_keys
+        }
+        self._cancel_expiry()
+        deadline = self.availability.next_expiry(now=now)
+        if deadline is not None:
+            self._stop_expiry = async_call_later(
+                self.hass,
+                deadline - now + EXPIRY_SLACK_SECONDS,
+                self._expire_between_attempts,
+            )
+        return changed
+
+    def _cancel_expiry(self) -> None:
+        if self._stop_expiry is not None:
+            self._stop_expiry()
+            self._stop_expiry = None
+
+    @callback
+    def _expire_between_attempts(self, now: datetime) -> None:
+        del now
+        self._stop_expiry = None
+        if self._sync_expiry(now=self.hass.loop.time()):
+            self.data = Telemetry(values=dict(self._values))
+            self.async_update_listeners()
+
+    def _record_error(self, *, err: Exception) -> None:
         error = {
             "type": type(err).__name__,
             "reason": str(err)
@@ -310,25 +388,16 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
             else None,
         }
         if self.last_error != error:
-            self._log.warning("Update failed (%s)", error["type"])
+            self._log.warning("Update failed (%s): %s", error["type"], error["reason"])
         self.last_error = error
-        finding = model_finding(error=err)
-        if finding is not None:
-            raise_model_issue(hass=self.hass, entry=self._entry, finding=finding)
-        check_unreachable(
-            hass=self.hass,
-            entry=self._entry,
-            guard=self.guard,
-            now=self.hass.loop.time(),
-        )
-        self._schedule_wakeup(target=failure.next_wakeup)
-        _raise_update_failed(err)
 
     def _publish(self, *, result: CycleResult, enabled: Collection[str]) -> Telemetry:
+        now = self.hass.loop.time()
         if self.last_error is not None:
             self._log.info("Connection restored for configured device")
         self.last_error = None
         self._initial_refresh = False
+        self.availability.succeeded(now=now, read=result.read)
         merged = {**self._values, **result.values}
         estimated = self.battery.update(
             read=result.read, values=merged, enabled=enabled
@@ -341,6 +410,7 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
         }
         self.last_read = result.read | estimated.keys()
         self.unavailable_keys = result.unavailable
+        self._sync_expiry(now=now)
         self._sync_issues(result=result, enabled=enabled)
         self._log_faults()
         self._schedule_wakeup(target=result.next_wakeup)
@@ -1095,6 +1165,7 @@ class SajCoordinator(DataUpdateCoordinator[Telemetry]):
     async def async_shutdown(self) -> None:
         self._stop_following()
         self._cancel_heartbeat()
+        self._cancel_expiry()
         await self.async_save_battery()
         await super().async_shutdown()
         task = self._update_task

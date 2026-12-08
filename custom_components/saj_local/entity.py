@@ -22,7 +22,7 @@ from .coordinator import SajCoordinator
 from .errors import WRITE_ERRORS, write_failure
 from .label import entry_logger
 from .saj.catalogue import device_registers
-from .saj.definitions import Access, Quantity
+from .saj.definitions import Access, EntityKind, Quantity
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Mapping
@@ -33,7 +33,6 @@ if TYPE_CHECKING:
 
     from .saj.catalogue import Register
     from .saj.codec import Value
-    from .saj.definitions import EntityKind
     from .saj.device import Device
     from .saj.models import PowerFunction
 
@@ -119,6 +118,14 @@ class SajBaseEntity(CoordinatorEntity[SajCoordinator]):
             serial_number=coordinator.device.serial,
         )
 
+    @property
+    def available(self) -> bool:
+        return super().available and not self._withheld
+
+    @property
+    def _withheld(self) -> bool:
+        return self.coordinator.system_expired
+
 
 class SajEntity(SajBaseEntity):
     def __init__(
@@ -149,8 +156,19 @@ class SajEntity(SajBaseEntity):
             raise write_failure(error=error) from error
 
     @property
-    def available(self) -> bool:
-        return super().available and self.key not in self.coordinator.unavailable_keys
+    def shows_reading(self) -> bool:
+        return (
+            self.register.access is not Access.WRITE_ONLY
+            and self.register.kind is not EntityKind.BUTTON
+        )
+
+    @property
+    def _withheld(self) -> bool:
+        if self.key in self.coordinator.unavailable_keys:
+            return True
+        if self.shows_reading:
+            return self.key in self.coordinator.expired_keys
+        return super()._withheld
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

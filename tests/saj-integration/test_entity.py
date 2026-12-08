@@ -180,6 +180,65 @@ def test_availability_combines_the_installation_and_the_row_itself(
     assert _build(kind=EntityKind.SENSOR, coordinator=coordinator).available is expected
 
 
+@pytest.mark.parametrize(
+    ("expired", "system_expired", "expected"),
+    [
+        (frozenset(), False, True),
+        (frozenset({"other_row"}), False, True),
+        (frozenset({"test_row"}), False, False),
+        (frozenset(), True, True),
+        (frozenset({"test_row"}), True, False),
+    ],
+)
+@pytest.mark.parametrize(
+    "kind",
+    [EntityKind.SENSOR, EntityKind.BINARY_SENSOR, EntityKind.NUMBER, EntityKind.SELECT],
+)
+def test_an_entity_showing_a_reading_follows_the_expiry_of_its_own_key(
+    kind, expired, system_expired, expected
+):
+    coordinator = FakeCoordinator()
+    coordinator.expired_keys = expired
+    coordinator.system_expired = system_expired
+
+    assert _build(kind=kind, coordinator=coordinator).available is expected
+
+
+@pytest.mark.parametrize(
+    ("expired", "system_expired", "expected"),
+    [
+        (frozenset(), False, True),
+        (frozenset({"test_row"}), False, True),
+        (frozenset(), True, False),
+    ],
+)
+@pytest.mark.parametrize(
+    ("kind", "changes"),
+    [
+        (EntityKind.BUTTON, {}),
+        (EntityKind.NUMBER, {"access": Access.WRITE_ONLY}),
+        (EntityKind.SWITCH, {"access": Access.WRITE_ONLY}),
+    ],
+)
+def test_an_entity_showing_no_reading_follows_the_system_rule(
+    kind, changes, expired, system_expired, expected
+):
+    coordinator = FakeCoordinator()
+    coordinator.expired_keys = expired
+    coordinator.system_expired = system_expired
+
+    built = _build(kind=kind, coordinator=coordinator, **changes)
+
+    assert built.available is expected
+
+
+def test_an_entity_showing_no_reading_is_unavailable_while_its_register_is_refused():
+    coordinator = FakeCoordinator()
+    coordinator.unavailable_keys = frozenset({"test_row"})
+
+    assert _build(kind=EntityKind.BUTTON, coordinator=coordinator).available is False
+
+
 @pytest.fixture
 def writes(monkeypatch):
     recorded = []

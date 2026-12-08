@@ -26,6 +26,17 @@ A refusal is an answer and not a failure. Only the entities in the refused reque
 
 ## When the inverter stops answering
 
+One failed poll does not make an entity unavailable. An entity that shows a reading becomes unavailable only when both conditions are true:
+
+- the value of the entity is older than two of its own intervals, which are the interval of its polling group, or the default interval;
+- at least two attempts in a row that included the entity failed after its last good read.
+
+A good read makes the entity available again. A failed fast polling group does not make an entity on a slower interval unavailable while its value is inside its own limit. The battery time and energy estimates follow the battery power reading.
+
+An entity that shows no reading, such as the Control allowed sensor, a button or a power control switch, becomes unavailable when the last good poll is older than two of the shortest interval and at least two polls in a row failed. The change happens at the moment that both conditions become true, also between two attempts, and sends no request. SAJ Local discards an expired value and does not use the value.
+
+A changed inverter or a model problem makes every entity unavailable at once. The log warning for a failed poll gives the error type and the reason.
+
 A repair issue says when an inverter has not answered for 15 minutes. The issue goes away at the first good reading. Check the power of the inverter and of the communication module, the network, and that no other Modbus client holds the connection.
 
 ## Not supported yet

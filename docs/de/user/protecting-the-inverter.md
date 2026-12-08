@@ -26,6 +26,17 @@ Eine Verweigerung ist eine Antwort und kein Fehlschlag. Nur die Entitäten in de
 
 ## Wenn der Wechselrichter nicht mehr antwortet
 
+Nach einer einzelnen fehlgeschlagenen Abfrage bleibt jede Entität verfügbar. Eine Entität, die einen Messwert zeigt, wird nur dann nicht verfügbar, wenn beide Bedingungen zutreffen:
+
+- Der Wert der Entität ist älter als zwei ihrer eigenen Intervalle, also des Intervalls ihrer Abfragegruppe oder des Standardintervalls;
+- mindestens zwei Versuche in Folge, die die Entität einschlossen, sind nach ihrem letzten guten Lesen fehlgeschlagen.
+
+Ein gutes Lesen macht die Entität wieder verfügbar. Eine fehlgeschlagene schnelle Abfragegruppe lässt eine Entität mit einem langsameren Intervall verfügbar, solange ihr Wert innerhalb ihrer eigenen Grenze liegt. Die Schätzungen für Batteriezeit und Batterieenergie folgen dem Messwert der Batterieleistung.
+
+Eine Entität, die keinen Messwert zeigt, wie der Sensor Steuerung zugelassen, eine Schaltfläche oder ein Schalter der Leistungssteuerung, wird nicht verfügbar, wenn die letzte gute Abfrage älter als zwei des kürzesten Intervalls ist und mindestens zwei Abfragen in Folge fehlgeschlagen sind. Die Änderung geschieht in dem Moment, in dem beide Bedingungen zutreffen, auch zwischen zwei Versuchen, und sendet keine Anfrage. SAJ Local verwirft einen abgelaufenen Wert und verwendet ihn nicht.
+
+Ein geänderter Wechselrichter oder ein Modellproblem macht jede Entität sofort nicht verfügbar. Die Warnung im Log für eine fehlgeschlagene Abfrage nennt den Fehlertyp und den Grund.
+
 Eine Reparaturmeldung sagt, wenn ein Wechselrichter 15 Minuten lang nicht geantwortet hat. Die Meldung verschwindet beim ersten guten Messwert. Prüfe die Stromversorgung des Wechselrichters und des Kommunikationsmoduls, das Netzwerk und ob kein anderer Modbus-Client die Verbindung hält.
 
 ## Noch nicht unterstützt

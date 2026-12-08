@@ -54,6 +54,14 @@ Features: [Polling](features.md#polling)
 
 - Ability to create one or more different sensor reading cadences
 
+- One failed read of an entity MUST NOT make the entity unavailable.
+
+- An entity MUST become unavailable when its value is older than two of its own polling intervals and the last two reads of the entity failed.
+
+- An entity that shows no reading MUST become unavailable when the system has not answered for two of its shortest polling intervals and the last two reads failed.
+
+- A changed inverter identity or a model problem MUST make every entity of the system unavailable at once.
+
 ## Protecting the inverter
 
 Features: [Protecting the inverter](features.md#protecting-the-inverter)

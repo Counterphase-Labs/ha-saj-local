@@ -26,6 +26,17 @@ Un refus est une réponse et non un échec. Seules les entités de la requête r
 
 ## Quand l'onduleur cesse de répondre
 
+Après une seule interrogation échouée, chaque entité reste disponible. Une entité qui affiche une lecture ne devient indisponible que lorsque les deux conditions sont vraies :
+
+- la valeur de l'entité est plus ancienne que deux de ses propres intervalles, c'est-à-dire l'intervalle de son groupe d'interrogation ou l'intervalle par défaut ;
+- au moins deux tentatives de suite qui incluaient l'entité ont échoué après sa dernière bonne lecture.
+
+Une bonne lecture rend l'entité de nouveau disponible. Un groupe d'interrogation rapide en échec ne rend pas indisponible une entité d'un intervalle plus lent tant que sa valeur reste dans sa propre limite. Les estimations de durée et d'énergie de la batterie suivent la lecture de la puissance de la batterie.
+
+Une entité qui n'affiche aucune lecture, comme le capteur Contrôle autorisé, un bouton ou un interrupteur du pilotage de puissance, devient indisponible lorsque la dernière bonne interrogation est plus ancienne que deux fois le plus court intervalle et qu'au moins deux interrogations de suite ont échoué. Le changement a lieu au moment où les deux conditions deviennent vraies, aussi entre deux tentatives, et n'envoie aucune requête. SAJ Local écarte une valeur expirée et ne l'utilise pas.
+
+Un onduleur changé ou un problème de modèle rend toutes les entités indisponibles aussitôt. L'avertissement du journal pour une interrogation échouée donne le type d'erreur et la raison.
+
 Un problème de réparation indique quand un onduleur n'a pas répondu depuis 15 minutes. Le problème disparaît à la première bonne lecture. Vérifiez l'alimentation de l'onduleur et du module de communication, le réseau, et qu'aucun autre client Modbus ne tient la connexion.
 
 ## Pas encore pris en charge

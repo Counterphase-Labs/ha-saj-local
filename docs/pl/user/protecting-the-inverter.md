@@ -26,6 +26,17 @@ Odmowa to odpowiedź, a nie niepowodzenie. Tylko encje z odrzuconego żądania s
 
 ## Gdy falownik przestaje odpowiadać
 
+Po jednym nieudanym odpytaniu każda encja pozostaje dostępna. Encja, która pokazuje odczyt, staje się niedostępna tylko wtedy, gdy oba warunki są spełnione:
+
+- wartość encji jest starsza niż dwa jej własne interwały, czyli interwał jej grupy odpytywania lub interwał domyślny;
+- co najmniej dwie próby z rzędu, które obejmowały encję, nie powiodły się po jej ostatnim dobrym odczycie.
+
+Dobry odczyt znów czyni encję dostępną. Nieudana szybka grupa odpytywania nie czyni niedostępną encji o wolniejszym interwale, dopóki jej wartość mieści się w jej własnym limicie. Szacunki czasu i energii baterii podążają za odczytem mocy baterii.
+
+Encja, która nie pokazuje odczytu, taka jak sensor Sterowanie dozwolone, przycisk lub przełącznik sterowania mocą, staje się niedostępna, gdy ostatnie dobre odpytanie jest starsze niż dwa najkrótsze interwały i co najmniej dwa odpytania z rzędu nie powiodły się. Zmiana następuje w chwili, gdy oba warunki stają się prawdziwe, także między dwiema próbami, i nie wysyła żadnego żądania. SAJ Local odrzuca wygasłą wartość i jej nie używa.
+
+Zmieniony falownik lub problem z modelem czyni wszystkie encje niedostępnymi od razu. Ostrzeżenie w logu o nieudanym odpytaniu podaje typ błędu i powód.
+
 Problem do naprawy informuje, że falownik nie odpowiada od 15 minut. Problem znika przy pierwszym poprawnym odczycie. Sprawdź zasilanie falownika i modułu komunikacyjnego, sieć oraz to, czy żaden inny klient Modbus nie zajmuje połączenia.
 
 ## Jeszcze nieobsługiwane

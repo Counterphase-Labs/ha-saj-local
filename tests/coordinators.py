@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 from custom_components.saj_local import coordinator as coordinator_module
+from custom_components.saj_local.availability import Availability
 from custom_components.saj_local.coordinator import (
     SajCoordinator,
     WriteStatistics,
@@ -178,6 +179,8 @@ class FakeStore:
 
 
 class FakeBatteryEstimates:
+    keys: frozenset[str] = frozenset()
+
     def __init__(self, **_) -> None:
         self.estimates: dict[str, object] = {}
         self.updates: list[dict] = []
@@ -277,6 +280,16 @@ class Recorder:
         self.registry_listeners: list[dict] = []
         self.registry_listeners_cancelled = 0
         self.tasks: list = []
+        self.delayed: list[dict] = []
+        self.delayed_cancelled = 0
+
+    def call_later(self, hass, delay, action):
+        self.delayed.append({"hass": hass, "delay": delay, "action": action})
+
+        def cancel() -> None:
+            self.delayed_cancelled += 1
+
+        return cancel
 
     def track(self, hass, action, interval, *, name):
         self.timers.append(
@@ -390,6 +403,9 @@ def build(recorder, *, contexts=READ_KEYS, functions=None, rows=None):
     coordinator.data = Telemetry(values={})
     coordinator.last_read = frozenset()
     coordinator.unavailable_keys = frozenset()
+    coordinator.availability = Availability(
+        cadences=(), default_interval=INTERVAL, estimate_keys=()
+    )
     coordinator.last_error = None
     coordinator.entry_id = "entry"
     coordinator._entry = ROOF_ENTRY
@@ -473,5 +489,7 @@ def cycle(values=None):
     )
 
 
-def failed_cycle():
-    return CycleFailedError(cause=TimeoutError(), next_wakeup=WAKEUP)
+def failed_cycle(*, attempted=()):
+    return CycleFailedError(
+        cause=TimeoutError(), next_wakeup=WAKEUP, attempted=attempted
+    )

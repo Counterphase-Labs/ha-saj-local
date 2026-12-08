@@ -730,9 +730,10 @@ def test_the_identity_error_carries_a_fixed_message_and_the_serial_found():
 
 
 def test_a_failed_cycle_error_reads_like_its_cause():
-    error = CycleFailedError(cause=ValueError("bad"), next_wakeup=1)
+    error = CycleFailedError(cause=ValueError("bad"), next_wakeup=1, attempted={"a"})
 
     assert str(error) == "bad"
+    assert error.attempted == frozenset({"a"})
 
 
 LOAD_DEVICE = Device(

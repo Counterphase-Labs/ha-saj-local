@@ -26,6 +26,17 @@ En nekad avläsning är ett svar och inte ett misslyckande. Bara entiteterna i d
 
 ## När växelriktaren slutar svara
 
+Efter en enda misslyckad avfrågning förblir varje entitet tillgänglig. En entitet som visar en avläsning blir otillgänglig först när båda villkoren är uppfyllda:
+
+- entitetens värde är äldre än två av entitetens egna intervall, alltså intervallet för dess avfrågningsgrupp eller standardintervallet;
+- minst två försök i rad som omfattade entiteten har misslyckats efter dess senaste lyckade avläsning.
+
+En lyckad avläsning gör entiteten tillgänglig igen. En misslyckad snabb avfrågningsgrupp gör inte en entitet med ett långsammare intervall otillgänglig så länge dess värde ligger inom dess egen gräns. Uppskattningarna av batteritid och batterienergi följer avläsningen av batteriets effekt.
+
+En entitet som inte visar någon avläsning, till exempel sensorn Styrning tillåten, en knapp eller en brytare för effektstyrning, blir otillgänglig när den senaste lyckade avfrågningen är äldre än två av det kortaste intervallet och minst två avfrågningar i rad har misslyckats. Ändringen sker i det ögonblick då båda villkoren blir uppfyllda, också mellan två försök, och skickar ingen begäran. SAJ Local kastar ett utgånget värde och använder det inte.
+
+En ändrad växelriktare eller ett modellproblem gör alla entiteter otillgängliga direkt. Varningen i loggen för en misslyckad avfrågning anger felets typ och orsaken.
+
 Ett reparationsärende anger när en växelriktare inte har svarat på 15 minuter. Ärendet försvinner vid den första lyckade avläsningen. Kontrollera strömmen till växelriktaren och kommunikationsmodulen, nätverket och att ingen annan Modbus-klient håller anslutningen.
 
 ## Stöds inte ännu
