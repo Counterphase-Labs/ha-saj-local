@@ -64,7 +64,7 @@ Never exclude `.github/work/` (requirements, code style, plans and done work) or
 
 Use the make target where one exists. A covered tool may be run directly for anything else; the tool configuration and the agent environment keep the tool as sparse as the make target. Agent shells get the quiet git, docker compose and uv settings from the `env` block of the user-level Claude Code settings (`~/.claude/settings.json`), which applies to every project and is not stored in this repository. The runner sets the docker compose and uv settings for its own steps, so make targets are quiet without the block.
 
-Allowed, because none of the following adds output: filtering, piping or redirecting any output, make targets included (`| grep`, `| tail`, `> file`). Allowed because the agent chose to see more of its own run: selecting tests or stopping early with a test path or node ID, `-k`, `-x`, `--lf` and `-s`. A long target such as `make ci` or a full `make test-python` may be given a longer shell timeout or run in the background.
+Allowed, because none of the following adds output: filtering, piping or redirecting any output, make targets included (`| grep`, `| tail`, `> file`). Allowed because the agent chose to see more of its own run: selecting tests or stopping early with a test path or node ID, `-k`, `-x`, `--lf` and `-s`.
 
 Forbidden: any way of getting verbose output out of the trimmed output, that is `V=1`, options such as `--cov-report=term`, `-v` or `--reporter=verbose`, environment or configuration overrides, and unsetting the agent environment. `--no-cov` is forbidden too. Run `make complexipy` and never `uv run complexipy` without `--plain`, because complexipy has no setting that removes the banner.
 
