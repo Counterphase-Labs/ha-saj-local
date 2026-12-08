@@ -10,7 +10,7 @@
     },
     {
       "groupName": "Integration",
-      "matchManagers": ["pep621", "uv"]
+      "matchManagers": ["pep621"]
     },
     {
       "groupName": "UI",
