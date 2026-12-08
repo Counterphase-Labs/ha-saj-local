@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "schedule": ["before 6am on monday"],
-  "separateMajorMinor": false,
   "packageRules": [
     {
       "groupName": "Everything else",
@@ -10,7 +9,7 @@
     },
     {
       "groupName": "Integration",
-      "matchManagers": ["pep621"]
+      "matchManagers": ["pep621", "pip_requirements"]
     },
     {
       "groupName": "UI",
@@ -24,7 +23,9 @@
       "matchPackageNames": [
         "homeassistant",
         "pytest-homeassistant-custom-component",
-        "ghcr.io/home-assistant/home-assistant"
+        "ghcr.io/home-assistant/home-assistant",
+        "aiohttp",
+        "home-assistant-frontend"
       ],
       "enabled": false
     }
