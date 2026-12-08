@@ -9,26 +9,26 @@ package = false
 
 [dependency-groups]
 test = [
-    "pytest==9.0.3",
-    "pytest-asyncio==1.4.0",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
-    "PyYAML==6.0.3",
+    "PyYAML==6.0.4",
     "aiohttp==3.14.3",
 ]
 dev = [
     { include-group = "test" },
     "home-assistant-frontend==20260826.7",
     "homeassistant==2026.9.3",
-    "pre-commit==4.6.2",
+    "pre-commit==4.7.0",
     "pytest-homeassistant-custom-component==0.13.366",
 ]
 lint = [
-    "complexipy==8.0.1",
-    "import-linter==2.15",
-    "jscpd==5.2.0",
-    "mypy==2.3.1",
-    "ruff==0.16.4",
-    "types-PyYAML==6.0.12.20260906",
+    "complexipy==8.3.0",
+    "import-linter==2.17",
+    "jscpd==5.4.3",
+    "mypy==2.4.1",
+    "ruff==0.17.6",
+    "types-PyYAML==6.0.12.20261206",
 ]
 
 [tool.pytest.ini_options]
