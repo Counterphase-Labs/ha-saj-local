@@ -25,8 +25,15 @@
         "pytest-homeassistant-custom-component",
         "ghcr.io/home-assistant/home-assistant",
         "aiohttp",
-        "home-assistant-frontend"
+        "home-assistant-frontend",
+        "PyYAML",
+        "pyyaml"
       ],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["python"],
       "enabled": false
     }
   ]

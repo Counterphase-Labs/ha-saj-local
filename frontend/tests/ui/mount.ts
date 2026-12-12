@@ -1,10 +1,15 @@
-import type { LitElement } from "lit";
+import { LitElement } from "lit";
 
 export const mount = async <Element extends LitElement>(
     tag: string,
     properties: Partial<Element> = {},
 ): Promise<Element> => {
-    const element = document.createElement(tag) as Element;
+    const isElement = (value: unknown): value is Element =>
+        value instanceof LitElement;
+    const element = document.createElement(tag);
+    if (!isElement(element)) {
+        throw new Error(`<${tag}> is not a LitElement`);
+    }
     Object.assign(element, properties);
     document.body.append(element);
     await element.updateComplete;

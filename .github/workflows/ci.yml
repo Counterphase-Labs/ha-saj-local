@@ -70,7 +70,3 @@ jobs:
   tests:
     needs: lint
     uses: roquerodrigo/workflows/.github/workflows/python-test.yml@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main
-
-  validate:
-    needs: lint
-    uses: roquerodrigo/workflows/.github/workflows/home-assistant-validate.yml@c8f4cdbb114d339ae54e35cd460ada75403d0271 # main

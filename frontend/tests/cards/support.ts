@@ -1,4 +1,4 @@
-import type { LitElement } from "lit";
+import { LitElement } from "lit";
 import { describe, expect, it, vi } from "vitest";
 
 import { registerCard } from "../../src/registration";
@@ -32,8 +32,16 @@ export interface MountOptions {
     hass?: ReturnType<typeof createFakeHass>;
 }
 
-export const createCard = (tag: string): CardUnderTest =>
-    document.createElement(tag) as CardUnderTest;
+const isCardUnderTest = (value: unknown): value is CardUnderTest =>
+    value instanceof LitElement;
+
+export const createCard = (tag: string): CardUnderTest => {
+    const created = document.createElement(tag);
+    if (!isCardUnderTest(created)) {
+        throw new Error(`<${tag}> is not a LitElement`);
+    }
+    return created;
+};
 
 export const mountCard = async ({
     tag,

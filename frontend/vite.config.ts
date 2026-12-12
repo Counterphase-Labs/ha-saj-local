@@ -15,10 +15,10 @@ export default defineConfig({
             import.meta.dirname,
             "../custom_components/saj_local/frontend",
         ),
-        rollupOptions: {
+        rolldownOptions: {
             output: {
                 entryFileNames: "saj-local-[hash].js",
-                inlineDynamicImports: true,
+                codeSplitting: false,
             },
         },
     },
