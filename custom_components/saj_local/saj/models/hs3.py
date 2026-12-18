@@ -480,6 +480,7 @@ PROFILE = Profile(
                 2: "backup",
                 6: "ems",
                 11: "time_of_use_bms",
+                12: "ai_saving",
             },
         ),
         Replacement(key="load_power", sum_of=_phase_keys("grid_output_l{}_power")),
